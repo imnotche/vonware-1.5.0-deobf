@@ -26,7 +26,8 @@ extends Feature {
     }
 
     public static void sendMessage(String message) {
-        Command.sendSilentMessage(Vonware.commandManager.getClientMessage() + " " + ChatFormatting.GRAY + message);
+        String clientMessage = Vonware.commandManager == null ? "" : Vonware.commandManager.getClientMessage();
+        Command.sendSilentMessage(clientMessage + " " + ChatFormatting.GRAY + message);
     }
 
     public static void sendSilentMessage(String message, int id) {
@@ -44,6 +45,9 @@ extends Feature {
     }
 
     public static String getCommandPrefix() {
+        if (Vonware.commandManager == null || Vonware.commandManager.getPrefix() == null || Vonware.commandManager.getPrefix().isEmpty()) {
+            return "*";
+        }
         return Vonware.commandManager.getPrefix();
     }
 
@@ -79,7 +83,7 @@ extends Feature {
         }
 
         public ITextComponent createCopy() {
-            return null;
+            return new ChatMessage(this.text);
         }
 
         public ITextComponent shallowCopy() {

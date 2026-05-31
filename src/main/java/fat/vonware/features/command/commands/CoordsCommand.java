@@ -12,8 +12,9 @@ extends Command {
 
     @Override
     public void execute(String[] args) {
-        if (args.length == 1) {
+        if (args.length == 0) {
             Command.sendMessage("Please enter a player name");
+            return;
         }
         CoordsCommand.mc.player.connection.sendPacket(new CPacketChatMessage("/msg " + args[0] + " My coordinates are X: " + Math.round(CoordsCommand.mc.player.posX) + " Y: " + Math.round(CoordsCommand.mc.player.posY) + " Z: " + Math.round(CoordsCommand.mc.player.posZ) + " in the " + (CoordsCommand.mc.player.dimension == 0 ? "OverWorld" : (CoordsCommand.mc.player.dimension == 1 ? "End" : (CoordsCommand.mc.player.dimension == -1 ? "Nether" : "failed to detect dimension")))));
     }

@@ -35,6 +35,9 @@ extends Module {
 
     @Override
     public void onUpdate() {
+        if (SwingSpeed.mc.world == null || SwingSpeed.mc.player == null || SwingSpeed.mc.entityRenderer == null || SwingSpeed.mc.entityRenderer.itemRenderer == null) {
+            return;
+        }
         if (playersDisableAnimations.getValue().booleanValue()) {
             for (EntityPlayer player : SwingSpeed.mc.world.playerEntities) {
                 player.limbSwing = Float.intBitsToFloat(Float.floatToIntBits(1.8755627E38f) ^ 0x7F0D1A06);
@@ -53,9 +56,6 @@ extends Module {
         if (AnimationsVersion.getValue() == AnimationVersion.OneDotEight && (double)SwingSpeed.mc.entityRenderer.itemRenderer.prevEquippedProgressMainHand >= 0.9) {
             SwingSpeed.mc.entityRenderer.itemRenderer.equippedProgressMainHand = 1.0f;
             SwingSpeed.mc.entityRenderer.itemRenderer.itemStackMainHand = SwingSpeed.mc.player.getHeldItemMainhand();
-        }
-        if (SwingSpeed.mc.world == null) {
-            return;
         }
         if (hand.getValue().equals(Hand.OFFHAND)) {
             SwingSpeed.mc.player.swingingHand = EnumHand.OFF_HAND;

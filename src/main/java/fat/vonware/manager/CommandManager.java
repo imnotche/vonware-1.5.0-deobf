@@ -50,7 +50,7 @@ extends Feature {
             if (i == indexToDelete) continue;
             result.add(input[i]);
         }
-        return result.toArray(input);
+        return result.toArray(new String[0]);
     }
 
     private static String strip(String str, String key) {
@@ -61,8 +61,18 @@ extends Feature {
     }
 
     public void executeCommand(String command) {
-        String[] parts = command.split(" (?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)");
-        String name = parts[0].substring(1);
+        String prefix = this.getPrefix();
+        if (prefix == null || prefix.isEmpty()) {
+            prefix = "*";
+        }
+        String rawCommand = command.startsWith(prefix) ? command.substring(prefix.length()) : command;
+        rawCommand = rawCommand.trim();
+        if (rawCommand.isEmpty()) {
+            Command.sendMessage("Please enter a command.");
+            return;
+        }
+        String[] parts = rawCommand.split(" (?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)");
+        String name = parts[0];
         String[] args = CommandManager.removeElement(parts, 0);
         for (int i = 0; i < args.length; ++i) {
             if (args[i] == null) continue;
@@ -70,7 +80,7 @@ extends Feature {
         }
         for (Command c : this.commands) {
             if (!c.getName().equalsIgnoreCase(name)) continue;
-            c.execute(parts);
+            c.execute(args);
             return;
         }
         Command.sendMessage(ChatFormatting.GRAY + "Command not found, type 'help' for the commands list.");

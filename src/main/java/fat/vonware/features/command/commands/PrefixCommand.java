@@ -12,7 +12,7 @@ extends Command {
 
     @Override
     public void execute(String[] commands) {
-        if (commands.length == 1) {
+        if (commands.length == 0) {
             Command.sendMessage(ChatFormatting.GREEN + "Current prefix is " + Vonware.commandManager.getPrefix());
             return;
         }

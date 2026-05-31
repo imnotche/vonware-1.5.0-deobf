@@ -16,15 +16,20 @@ extends Command {
 
     @Override
     public void execute(String[] commands) {
-        if (commands.length == 1) {
+        if (commands.length == 0) {
             ConfigCommand.sendMessage("You`ll find the config files in your gameProfile directory under vonware/config");
             return;
         }
-        if (commands.length == 2) {
+        if (commands.length == 1) {
             if ("list".equals(commands[0])) {
                 String configs = "Configs: ";
                 File file = new File("vonware/");
-                List<File> directories = Arrays.stream(file.listFiles()).filter(File::isDirectory).filter(f -> !f.getName().equals("util")).collect(Collectors.toList());
+                File[] listedFiles = file.listFiles();
+                if (listedFiles == null) {
+                    ConfigCommand.sendMessage(configs);
+                    return;
+                }
+                List<File> directories = Arrays.stream(listedFiles).filter(File::isDirectory).filter(f -> !f.getName().equals("util")).collect(Collectors.toList());
                 StringBuilder builder = new StringBuilder(configs);
                 for (File file1 : directories) {
                     builder.append(file1.getName() + ", ");
@@ -35,7 +40,7 @@ extends Command {
                 ConfigCommand.sendMessage("Not a valid command... Possible usage: <list>");
             }
         }
-        if (commands.length >= 3) {
+        if (commands.length >= 2) {
             switch (commands[0]) {
                 case "save": {
                     Vonware.configManager.saveConfig(commands[1]);

@@ -46,11 +46,17 @@ public abstract class MixinMinecraft {
 
     @Redirect(method={"sendClickBlockToController"}, at=@At(value="INVOKE", target="Lnet/minecraft/client/entity/EntityPlayerSP;isHandActive()Z"))
     private boolean isHandActiveWrapper(EntityPlayerSP playerSP) {
-        return !MultiTask.getInstance().isOn() && playerSP.isHandActive();
+        MultiTask multiTask = this.getMultiTask();
+        return (multiTask == null || !multiTask.isOn()) && playerSP.isHandActive();
     }
 
     @Redirect(method={"rightClickMouse"}, at=@At(value="INVOKE", target="Lnet/minecraft/client/multiplayer/PlayerControllerMP;getIsHittingBlock()Z", ordinal=0))
     private boolean isHittingBlockHook(PlayerControllerMP playerControllerMP) {
-        return !MultiTask.getInstance().isOn() && playerControllerMP.getIsHittingBlock();
+        MultiTask multiTask = this.getMultiTask();
+        return (multiTask == null || !multiTask.isOn()) && playerControllerMP.getIsHittingBlock();
+    }
+
+    private MultiTask getMultiTask() {
+        return Vonware.moduleManager == null ? null : Vonware.moduleManager.getModuleByClass(MultiTask.class);
     }
 }

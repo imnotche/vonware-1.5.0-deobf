@@ -49,7 +49,7 @@ extends Feature {
 
     @SubscribeEvent
     public void onUpdate(LivingEvent.LivingUpdateEvent event) {
-        if (!EventManager.fullNullCheck() && event.getEntity().getEntityWorld().isRemote && event.getEntityLiving().equals(EventManager.mc.player)) {
+        if (Vonware.moduleManager != null && !EventManager.fullNullCheck() && event.getEntity().getEntityWorld().isRemote && event.getEntityLiving().equals(EventManager.mc.player)) {
             Vonware.moduleManager.onUpdate();
         }
     }
@@ -57,17 +57,21 @@ extends Feature {
     @SubscribeEvent
     public void onClientConnect(FMLNetworkEvent.ClientConnectedToServerEvent event) {
         this.logoutTimer.reset();
-        Vonware.moduleManager.onLogin();
+        if (Vonware.moduleManager != null) {
+            Vonware.moduleManager.onLogin();
+        }
     }
 
     @SubscribeEvent
     public void onClientDisconnect(FMLNetworkEvent.ClientDisconnectionFromServerEvent event) {
-        Vonware.moduleManager.onLogout();
+        if (Vonware.moduleManager != null) {
+            Vonware.moduleManager.onLogout();
+        }
     }
 
     @SubscribeEvent
     public void onTick(TickEvent.ClientTickEvent event) {
-        if (EventManager.fullNullCheck()) {
+        if (EventManager.fullNullCheck() || Vonware.moduleManager == null) {
             return;
         }
         Vonware.moduleManager.onTick();
@@ -79,7 +83,7 @@ extends Feature {
 
     @SubscribeEvent
     public void onUpdateWalkingPlayer(UpdateWalkingPlayerEvent event) {
-        if (EventManager.fullNullCheck()) {
+        if (EventManager.fullNullCheck() || Vonware.speedManager == null || Vonware.rotationManager == null || Vonware.positionManager == null) {
             return;
         }
         if (event.getStage() == 0) {
@@ -99,7 +103,12 @@ extends Feature {
         if (event.getStage() != 0) {
             return;
         }
-        Vonware.serverManager.onPacketReceived();
+        if (Vonware.serverManager != null) {
+            Vonware.serverManager.onPacketReceived();
+        }
+        if (EventManager.fullNullCheck()) {
+            return;
+        }
         if (event.getPacket() instanceof SPacketEntityStatus && (statusPacket = event.getPacket()).getOpCode() == 35 && statusPacket.getEntity(Util.mc.world) instanceof EntityPlayer) {
             EntityPlayer player = (EntityPlayer)statusPacket.getEntity(Util.mc.world);
             MinecraftForge.EVENT_BUS.post(new TotemPopEvent(player));
@@ -116,14 +125,14 @@ extends Feature {
                 EventManager.handlePlayerListUpdate(packet, data);
             }
         }
-        if (event.getPacket() instanceof SPacketTimeUpdate) {
+        if (event.getPacket() instanceof SPacketTimeUpdate && Vonware.serverManager != null) {
             Vonware.serverManager.update();
         }
     }
 
     @SubscribeEvent
     public void onWorldRender(RenderWorldLastEvent event) {
-        if (event.isCanceled()) {
+        if (event.isCanceled() || EventManager.fullNullCheck() || Vonware.moduleManager == null) {
             return;
         }
         Util.mc.profiler.startSection("vonware");
@@ -153,14 +162,14 @@ extends Feature {
 
     @SubscribeEvent
     public void renderHUD(RenderGameOverlayEvent.Post event) {
-        if (event.getType() == RenderGameOverlayEvent.ElementType.HOTBAR) {
+        if (event.getType() == RenderGameOverlayEvent.ElementType.HOTBAR && Vonware.textManager != null) {
             Vonware.textManager.updateResolution();
         }
     }
 
     @SubscribeEvent(priority=EventPriority.LOW)
     public void onRenderGameOverlayEvent(RenderGameOverlayEvent.Text event) {
-        if (event.getType().equals(RenderGameOverlayEvent.ElementType.TEXT)) {
+        if (event.getType().equals(RenderGameOverlayEvent.ElementType.TEXT) && Vonware.moduleManager != null && !EventManager.fullNullCheck()) {
             ScaledResolution resolution = new ScaledResolution(Util.mc);
             Render2DEvent render2DEvent = new Render2DEvent(event.getPartialTicks(), resolution);
             Vonware.moduleManager.onRender2D(render2DEvent);
@@ -170,19 +179,22 @@ extends Feature {
 
     @SubscribeEvent(priority=EventPriority.NORMAL, receiveCanceled=true)
     public void onKeyInput(InputEvent.KeyInputEvent event) {
-        if (Keyboard.getEventKeyState()) {
+        if (Keyboard.getEventKeyState() && Vonware.moduleManager != null) {
             Vonware.moduleManager.onKeyPressed(Keyboard.getEventKey());
         }
     }
 
     @SubscribeEvent(priority=EventPriority.HIGHEST)
     public void onChatSent(ClientChatEvent event) {
+        if (Vonware.commandManager == null) {
+            return;
+        }
         if (event.getMessage().startsWith(Command.getCommandPrefix())) {
             event.setCanceled(true);
             try {
                 Util.mc.ingameGUI.getChatGUI().addToSentMessages(event.getMessage());
-                if (event.getMessage().length() > 1) {
-                    Vonware.commandManager.executeCommand(event.getMessage().substring(Command.getCommandPrefix().length() - 1));
+                if (event.getMessage().length() > Command.getCommandPrefix().length()) {
+                    Vonware.commandManager.executeCommand(event.getMessage());
                 } else {
                     Command.sendMessage("Please enter a command.");
                 }

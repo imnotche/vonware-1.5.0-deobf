@@ -86,9 +86,6 @@ public abstract class MixinEntity {
     protected Random rand;
 
     @Shadow
-    public abstract boolean isSprinting();
-
-    @Shadow
     public abstract boolean isRiding();
 
     @Shadow

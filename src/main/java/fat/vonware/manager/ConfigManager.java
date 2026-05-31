@@ -136,7 +136,9 @@ implements Util {
         if (!path.exists()) {
             path.mkdir();
         }
-        Vonware.friendManager.saveFriends();
+        if (Vonware.friendManager != null) {
+            Vonware.friendManager.saveFriends();
+        }
         for (Feature feature : this.features) {
             try {
                 this.saveSettings(feature);
@@ -236,7 +238,7 @@ implements Util {
         try {
             ConfigManager.loadFile(new JsonParser().parse(new InputStreamReader(stream)).getAsJsonObject(), feature);
         }
-        catch (IllegalStateException e) {
+        catch (RuntimeException e) {
             Vonware.LOGGER.error("Bad Config File for: " + feature.getName() + ". Resetting...");
             ConfigManager.loadFile(new JsonObject(), feature);
         }
@@ -254,13 +256,14 @@ implements Util {
             }
             if (setting.isStringSetting()) {
                 String str = (String)setting.getValue();
-                setting.setValue(str.replace(" ", "_"));
+                object.addProperty(setting.getName(), str.replace(" ", "_"));
+                continue;
             }
             try {
                 object.add(setting.getName(), jp.parse(setting.getValueAsString()));
             }
             catch (Exception e) {
-                e.printStackTrace();
+                object.addProperty(setting.getName(), setting.getValueAsString());
             }
         }
         return object;

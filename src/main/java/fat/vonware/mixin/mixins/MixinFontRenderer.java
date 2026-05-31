@@ -1,5 +1,6 @@
 package fat.vonware.mixin.mixins;
 
+import fat.vonware.Vonware;
 import fat.vonware.features.modules.misc.NameHider;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
@@ -15,6 +16,11 @@ public abstract class MixinFontRenderer {
 
     @Redirect(method={"renderString(Ljava/lang/String;FFIZ)I"}, at=@At(value="INVOKE", target="Lnet/minecraft/client/gui/FontRenderer;renderStringAtPos(Ljava/lang/String;Z)V"))
     public void renderStringAtPosHook(FontRenderer renderer, String text, boolean shadow) {
-        this.renderStringAtPos(NameHider.INSTANCE != null && NameHider.INSTANCE.isEnabled() ? text.replace(Minecraft.getMinecraft().getSession().getUsername(), NameHider.INSTANCE.newName.getValue()) : text, shadow);
+        NameHider nameHider = Vonware.moduleManager == null ? null : Vonware.moduleManager.getModuleByClass(NameHider.class);
+        if (nameHider != null && nameHider.isEnabled() && Minecraft.getMinecraft().getSession() != null) {
+            this.renderStringAtPos(text.replace(Minecraft.getMinecraft().getSession().getUsername(), nameHider.newName.getValue()), shadow);
+            return;
+        }
+        this.renderStringAtPos(text, shadow);
     }
 }

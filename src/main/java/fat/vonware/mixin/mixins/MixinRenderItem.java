@@ -22,13 +22,22 @@ public class MixinRenderItem {
 
     @ModifyArg(method={"renderEffect"}, at=@At(value="INVOKE", target="net/minecraft/client/renderer/RenderItem.renderModel(Lnet/minecraft/client/renderer/block/model/IBakedModel;I)V"))
     private int renderEffect(int glintVal) {
+        if (Vonware.moduleManager == null) {
+            return glintVal;
+        }
         GlintModify GLINT_MODIFY = Vonware.moduleManager.getModuleByClass(GlintModify.class);
-        return GLINT_MODIFY.isEnabled() ? GLINT_MODIFY.getEnchantColor().getRGB() : glintVal;
+        return GLINT_MODIFY != null && GLINT_MODIFY.isEnabled() ? GLINT_MODIFY.getEnchantColor().getRGB() : glintVal;
     }
 
     @ModifyArgs(method={"renderEffect"}, at=@At(value="INVOKE", target="Lnet/minecraft/client/renderer/GlStateManager;scale(FFF)V"))
     public void scaleArgsHook(Args args) {
+        if (Vonware.moduleManager == null) {
+            return;
+        }
         GlintModify GLINT_MODIFY = Vonware.moduleManager.getModuleByClass(GlintModify.class);
+        if (GLINT_MODIFY == null) {
+            return;
+        }
         float scale = GLINT_MODIFY.getGlintScale();
         if (GLINT_MODIFY.isEnabled() && scale != 0.0f) {
             args.set(0, Float.valueOf(scale));
@@ -39,16 +48,22 @@ public class MixinRenderItem {
 
     @ModifyArgs(method={"renderEffect"}, at=@At(value="INVOKE", target="Lnet/minecraft/client/renderer/GlStateManager;translate(FFF)V"))
     public void translateHook(Args args) {
+        if (Vonware.moduleManager == null) {
+            return;
+        }
         GlintModify GLINT_MODIFY = Vonware.moduleManager.getModuleByClass(GlintModify.class);
-        if (GLINT_MODIFY.isEnabled()) {
+        if (GLINT_MODIFY != null && GLINT_MODIFY.isEnabled()) {
             args.set(0, Float.valueOf(((Float)args.get(0)).floatValue() * GLINT_MODIFY.getFactor()));
         }
     }
 
     @ModifyArgs(method={"renderEffect"}, at=@At(value="INVOKE", target="Lnet/minecraft/client/renderer/GlStateManager;rotate(FFFF)V"))
     public void rotateHook(Args args) {
+        if (Vonware.moduleManager == null) {
+            return;
+        }
         GlintModify GLINT_MODIFY = Vonware.moduleManager.getModuleByClass(GlintModify.class);
-        if (GLINT_MODIFY.isEnabled()) {
+        if (GLINT_MODIFY != null && GLINT_MODIFY.isEnabled()) {
             args.set(0, Float.valueOf(((Float)args.get(0)).floatValue() * GLINT_MODIFY.getGlintRotate()));
         }
     }

@@ -83,7 +83,7 @@ public class Vonware {
         eventManager.init();
         LOGGER.info("EventManager loaded.");
         moduleManager.onLoad();
-        if (RPC.INSTANCE.isEnabled()) {
+        if (RPC.INSTANCE != null && RPC.INSTANCE.isEnabled()) {
             LOGGER.info("RPC for my kitten has been successfully fixed on load!");
             DiscordPresence.start();
         }
@@ -122,11 +122,19 @@ public class Vonware {
 
     public static void onUnload() {
         if (!unloaded) {
-            eventManager.onUnload();
-            moduleManager.onUnload();
-            configManager.saveConfig(Vonware.configManager.config.replaceFirst("vonware/", ""));
-            moduleManager.onUnloadPost();
             unloaded = true;
+            if (eventManager != null) {
+                eventManager.onUnload();
+            }
+            if (moduleManager != null) {
+                moduleManager.onUnload();
+            }
+            if (configManager != null && configManager.config != null) {
+                configManager.saveConfig(configManager.config.replaceFirst("vonware/", ""));
+            }
+            if (moduleManager != null) {
+                moduleManager.onUnloadPost();
+            }
         }
     }
 

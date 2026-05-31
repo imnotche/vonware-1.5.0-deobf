@@ -1,5 +1,6 @@
 package fat.vonware.mixin.mixins;
 
+import fat.vonware.Vonware;
 import fat.vonware.features.modules.render.CrystalChams;
 import fat.vonware.features.modules.render.CrystalOptimizer;
 import fat.vonware.util.ColorUtil;
@@ -23,7 +24,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class MixinRenderEnderCrystal {
     @Redirect(method={"doRender(Lnet/minecraft/entity/item/EntityEnderCrystal;DDDFF)V"}, at=@At(value="INVOKE", target="Lnet/minecraft/client/model/ModelBase;render(Lnet/minecraft/entity/Entity;FFFFFF)V"))
     public void renderModelBaseHook(ModelBase model, Entity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, float scale) {
-        CrystalChams mod = CrystalChams.INSTANCE;
+        CrystalChams mod = Vonware.moduleManager == null ? null : Vonware.moduleManager.getModuleByClass(CrystalChams.class);
+        if (mod == null) {
+            model.render(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale);
+            return;
+        }
         float newLimbSwingAmount = mod.changeSpeed.getValue() != false ? limbSwingAmount * mod.spinSpeed.getValue().floatValue() : limbSwingAmount;
         float newAgeInTicks = mod.changeSpeed.getValue() != false ? ageInTicks * mod.floatFactor.getValue().floatValue() : ageInTicks;
         if (mod.isOn()) {
@@ -132,7 +137,8 @@ public class MixinRenderEnderCrystal {
     @Inject(method={"doRender(Lnet/minecraft/entity/item/EntityEnderCrystal;DDDFF)V"}, at={@At(value="HEAD")}, cancellable=true)
     private void onDoRender(EntityEnderCrystal entity, double x, double y, double z, float entityYaw, float partialTicks, CallbackInfo ci) {
         double distance;
-        if (CrystalOptimizer.INSTANCE != null && CrystalOptimizer.INSTANCE.isEnabled() && (distance = entity.getDistance(Util.mc.player)) > (double)CrystalOptimizer.getRange()) {
+        CrystalOptimizer crystalOptimizer = Vonware.moduleManager == null ? null : Vonware.moduleManager.getModuleByClass(CrystalOptimizer.class);
+        if (crystalOptimizer != null && crystalOptimizer.isEnabled() && Util.mc.player != null && (distance = entity.getDistance(Util.mc.player)) > (double)CrystalOptimizer.getRange()) {
             ci.cancel();
         }
     }

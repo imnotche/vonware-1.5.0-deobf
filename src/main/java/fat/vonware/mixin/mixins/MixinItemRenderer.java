@@ -1,5 +1,6 @@
 package fat.vonware.mixin.mixins;
 
+import fat.vonware.Vonware;
 import fat.vonware.features.modules.render.SmallShield;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.AbstractClientPlayer;
@@ -27,21 +28,25 @@ public abstract class MixinItemRenderer {
     public void renderItemInFirstPersonHook(AbstractClientPlayer player, float p_187457_2_, float p_187457_3_, EnumHand hand, float p_187457_5_, ItemStack stack, float p_187457_7_, CallbackInfo info) {
         if (this.injection) {
             info.cancel();
-            SmallShield offset = SmallShield.getINSTANCE();
+            SmallShield offset = this.getSmallShield();
             float xOffset = 0.0f;
             float yOffset = 0.0f;
             this.injection = false;
             if (hand == EnumHand.MAIN_HAND) {
-                if (offset.isOn() && player.getHeldItemMainhand() != ItemStack.EMPTY) {
+                if (offset != null && offset.isOn() && player.getHeldItemMainhand() != ItemStack.EMPTY) {
                     xOffset = offset.mainX.getValue().floatValue();
                     yOffset = offset.mainY.getValue().floatValue();
                 }
-            } else if (!offset.normalOffset.getValue().booleanValue() && offset.isOn() && player.getHeldItemOffhand() != ItemStack.EMPTY) {
+            } else if (offset != null && !offset.normalOffset.getValue().booleanValue() && offset.isOn() && player.getHeldItemOffhand() != ItemStack.EMPTY) {
                 xOffset = offset.offX.getValue().floatValue();
                 yOffset = offset.offY.getValue().floatValue();
             }
             this.renderItemInFirstPerson(player, p_187457_2_, p_187457_3_, hand, p_187457_5_ + xOffset, stack, p_187457_7_ + yOffset);
             this.injection = true;
         }
+    }
+
+    private SmallShield getSmallShield() {
+        return Vonware.moduleManager == null ? null : Vonware.moduleManager.getModuleByClass(SmallShield.class);
     }
 }

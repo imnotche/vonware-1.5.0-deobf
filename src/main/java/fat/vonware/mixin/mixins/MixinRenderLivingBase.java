@@ -45,8 +45,11 @@ extends Render<T> {
 
     @Inject(method={"renderLayers"}, at={@At(value="RETURN")})
     public void renderLayersHook(T entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch, float scaleIn, CallbackInfo ci) {
+        if (Vonware.moduleManager == null) {
+            return;
+        }
         Skeleton SKELETON = Vonware.moduleManager.getModuleByClass(Skeleton.class);
-        if (SKELETON.isEnabled()) {
+        if (SKELETON != null && SKELETON.isEnabled()) {
             SKELETON.onRenderModel(this.mainModel, entitylivingbaseIn);
         }
     }
@@ -54,13 +57,16 @@ extends Render<T> {
     @Inject(method={"renderModel"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/model/ModelBase;render(Lnet/minecraft/entity/Entity;FFFFFF)V", shift=At.Shift.BEFORE)}, cancellable=true)
     private void renderModelHook(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, float scale, CallbackInfo info) {
         Chams mod = Chams.INSTANCE;
+        if (mod == null) {
+            return;
+        }
         RenderLivingBase renderLiving = RenderLivingBase.class.cast(this);
         ModelBase model = renderLiving.getMainModel();
         if (mod.isOn() && entity instanceof EntityPlayer) {
             Color color;
             Color rainbowColor;
             info.cancel();
-            boolean isFriend = Vonware.friendManager.isFriend(entity.getName());
+            boolean isFriend = Vonware.friendManager != null && Vonware.friendManager.isFriend(entity.getName());
             float newLimbSwing = mod.noInterp.getValue() != false ? 0.0f : limbSwing;
             float newLimbSwingAmount = mod.noInterp.getValue() != false ? 0.0f : limbSwingAmount;
             if (!mod.self.getValue().booleanValue() && entity instanceof EntityPlayerSP) {

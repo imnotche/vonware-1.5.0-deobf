@@ -252,7 +252,9 @@ extends Feature {
     }
 
     public Module getModuleByName(String name) {
-        for (Module module : this.modules) {
+        int size = this.modules.size();
+        for (int i = 0; i < size; ++i) {
+            Module module = this.modules.get(i);
             if (!module.getName().equalsIgnoreCase(name)) continue;
             return module;
         }
@@ -260,7 +262,9 @@ extends Feature {
     }
 
     public <T extends Module> T getModuleByClass(Class<T> clazz) {
-        for (Module module : this.modules) {
+        int size = this.modules.size();
+        for (int i = 0; i < size; ++i) {
+            Module module = this.modules.get(i);
             if (!clazz.isInstance(module)) continue;
             return (T)module;
         }

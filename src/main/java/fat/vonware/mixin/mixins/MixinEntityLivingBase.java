@@ -12,7 +12,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class MixinEntityLivingBase {
     @Inject(method={"getArmSwingAnimationEnd"}, at={@At(value="HEAD")}, cancellable=true)
     public void getArmSwingAnimationEndHook(CallbackInfoReturnable<Integer> cir) {
-        int stuff = Vonware.moduleManager.getModuleByClass(SwingSpeed.class).isEnabled() ? SwingSpeed.changeSwing.getValue() : 6;
-        cir.setReturnValue(stuff);
+        EntityLivingBase entity = (EntityLivingBase)(Object)this;
+        if (entity.getEntityWorld() == null || !entity.getEntityWorld().isRemote || Vonware.moduleManager == null) {
+            return;
+        }
+        SwingSpeed swingSpeed = Vonware.moduleManager.getModuleByClass(SwingSpeed.class);
+        if (swingSpeed != null && swingSpeed.isEnabled()) {
+            cir.setReturnValue(SwingSpeed.changeSwing.getValue());
+        }
     }
 }

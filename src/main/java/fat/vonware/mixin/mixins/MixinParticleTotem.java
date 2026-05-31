@@ -1,5 +1,6 @@
 package fat.vonware.mixin.mixins;
 
+import fat.vonware.Vonware;
 import fat.vonware.features.modules.render.PopParticles;
 import net.minecraft.client.particle.ParticleSimpleAnimated;
 import net.minecraft.client.particle.ParticleTotem;
@@ -24,7 +25,8 @@ extends ParticleSimpleAnimated {
 
     @Inject(method={"<init>"}, at={@At(value="RETURN")})
     public void onParticleTotem(World worldIn, double xCoordIn, double yCoordIn, double zCoordIn, double xSpeedIn, double ySpeedIn, double zSpeedIn, CallbackInfo info) {
-        if (PopParticles.INSTANCE.isEnabled()) {
+        PopParticles popParticles = Vonware.moduleManager == null ? null : Vonware.moduleManager.getModuleByClass(PopParticles.class);
+        if (popParticles != null && popParticles.isEnabled()) {
             if (PopParticles.mode.getValue().equals(PopParticles.ParticleType.TRANS)) {
                 int rand = (int)(1.0 + Math.random() * 3.0);
                 switch (rand) {

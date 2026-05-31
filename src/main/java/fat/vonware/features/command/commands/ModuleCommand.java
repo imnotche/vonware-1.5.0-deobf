@@ -17,7 +17,7 @@ extends Command {
     @Override
     public void execute(String[] commands) {
         Setting setting;
-        if (commands.length == 1) {
+        if (commands.length == 0) {
             ModuleCommand.sendMessage("Modules: ");
             for (Module.Category category : Vonware.moduleManager.getCategories()) {
                 String modules = category.getName() + ": ";
@@ -38,14 +38,14 @@ extends Command {
             ModuleCommand.sendMessage(" This is the original name of the module. Its current name is: " + module.getDisplayName());
             return;
         }
-        if (commands.length == 2) {
+        if (commands.length == 1) {
             ModuleCommand.sendMessage(module.getDisplayName() + " : " + module.getDescription());
             for (Setting setting2 : module.getSettings()) {
                 ModuleCommand.sendMessage(setting2.getName() + " : " + setting2.getValue() + ", " + setting2.getDescription());
             }
             return;
         }
-        if (commands.length == 3) {
+        if (commands.length == 2) {
             if (commands[1].equalsIgnoreCase("set")) {
                 ModuleCommand.sendMessage("Please specify a setting.");
             } else if (commands[1].equalsIgnoreCase("reset")) {
@@ -57,11 +57,11 @@ extends Command {
             }
             return;
         }
-        if (commands.length == 4) {
+        if (commands.length == 3) {
             ModuleCommand.sendMessage("Please specify a value.");
             return;
         }
-        if (commands.length == 5 && (setting = module.getSettingByName(commands[2])) != null) {
+        if (commands.length == 4 && (setting = module.getSettingByName(commands[2])) != null) {
             JsonParser jp = new JsonParser();
             if (setting.getType().equalsIgnoreCase("String")) {
                 setting.setValue(commands[3]);

@@ -38,28 +38,38 @@ public class MixinEntityRenderer {
 
     @Inject(method={"renderWorldPass"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/renderer/EntityRenderer;renderRainSnow(F)V")})
     public void weatherHook(int pass, float partialTicks, long finishTimeNano, CallbackInfo ci) {
-        if (Vonware.moduleManager.getModuleByClass(Weather.class).isOn()) {
-            Vonware.moduleManager.getModuleByClass(Weather.class).render(partialTicks);
+        if (Vonware.moduleManager == null) {
+            return;
+        }
+        Weather weather = Vonware.moduleManager.getModuleByClass(Weather.class);
+        if (weather != null && weather.isOn()) {
+            weather.render(partialTicks);
         }
     }
 
     @Inject(method={"drawNameplate"}, at={@At(value="HEAD")}, cancellable=true)
     private static void renderName(FontRenderer fontRendererIn, String str, float x, float y, float z, int verticalShift, float viewerYaw, float viewerPitch, boolean isThirdPersonFrontal, boolean isSneaking, CallbackInfo ci) {
-        if (Vonware.moduleManager.getModuleByClass(Nametags.class).isEnabled()) {
+        if (Vonware.moduleManager == null) {
+            return;
+        }
+        Nametags nametags = Vonware.moduleManager.getModuleByClass(Nametags.class);
+        if (nametags != null && nametags.isEnabled()) {
             ci.cancel();
         }
     }
 
     @Inject(method={"setupFog"}, at={@At(value="HEAD")}, cancellable=true)
     public void setupFogHook(int startCoords, float partialTicks, CallbackInfo info) {
-        if (NoRender.getInstance().isOn() && NoRender.getInstance().fog.getValue() == NoRender.Fog.NOFOG) {
+        NoRender noRender = this.getNoRender();
+        if (noRender != null && noRender.isOn() && noRender.fog.getValue() == NoRender.Fog.NOFOG) {
             info.cancel();
         }
     }
 
     @Redirect(method={"setupFog"}, at=@At(value="INVOKE", target="Lnet/minecraft/client/renderer/ActiveRenderInfo;getBlockStateAtEntityViewpoint(Lnet/minecraft/world/World;Lnet/minecraft/entity/Entity;F)Lnet/minecraft/block/state/IBlockState;"))
     public IBlockState getBlockStateAtEntityViewpointHook(World worldIn, Entity entityIn, float p_186703_2_) {
-        if (NoRender.getInstance().isOn() && NoRender.getInstance().fog.getValue() == NoRender.Fog.AIR) {
+        NoRender noRender = this.getNoRender();
+        if (noRender != null && noRender.isOn() && noRender.fog.getValue() == NoRender.Fog.AIR) {
             return Blocks.AIR.defaultBlockState;
         }
         return ActiveRenderInfo.getBlockStateAtEntityViewpoint(worldIn, entityIn, p_186703_2_);
@@ -68,8 +78,11 @@ public class MixinEntityRenderer {
     @Inject(method={"updateLightmap"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/renderer/texture/DynamicTexture;updateDynamicTexture()V", shift=At.Shift.BEFORE)})
     private void updateTextureHook(float partialTicks, CallbackInfo ci) {
         try {
+            if (Vonware.moduleManager == null) {
+                return;
+            }
             Ambience ambience = Vonware.moduleManager.getModuleByClass(Ambience.class);
-            if (ambience.isEnabled()) {
+            if (ambience != null && ambience.isEnabled()) {
                 for (int i = 0; i < this.lightmapColors.length; ++i) {
                     Color ambientColor = new Color(Ambience.red.getValue(), Ambience.green.getValue(), Ambience.blue.getValue(), Ambience.alpha.getValue());
                     int alpha = ambientColor.getAlpha();
@@ -89,5 +102,9 @@ public class MixinEntityRenderer {
         catch (Exception exception) {
             // empty catch block
         }
+    }
+
+    private NoRender getNoRender() {
+        return Vonware.moduleManager == null ? null : Vonware.moduleManager.getModuleByClass(NoRender.class);
     }
 }

@@ -12,7 +12,7 @@ extends Command {
 
     @Override
     public void execute(String[] commands) {
-        if (commands.length == 2) {
+        if (commands.length == 1) {
             String name = commands[0].replaceAll("_", " ");
             Module module = Vonware.moduleManager.getModuleByName(name);
             if (module != null) {

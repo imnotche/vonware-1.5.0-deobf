@@ -13,7 +13,7 @@ extends Command {
 
     @Override
     public void execute(String[] commands) {
-        if (commands.length == 1) {
+        if (commands.length == 0) {
             if (Vonware.friendManager.getFriends().isEmpty()) {
                 FriendCommand.sendMessage("Friend list empty D:.");
             } else {
@@ -28,7 +28,7 @@ extends Command {
             }
             return;
         }
-        if (commands.length == 2) {
+        if (commands.length == 1) {
             switch (commands[0]) {
                 case "reset": {
                     Vonware.friendManager.onLoad();

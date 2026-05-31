@@ -1,5 +1,6 @@
 package fat.vonware.mixin.mixins;
 
+import fat.vonware.Vonware;
 import fat.vonware.features.modules.render.ShulkerViewer;
 import fat.vonware.util.RenderUtil;
 import net.minecraft.client.Minecraft;
@@ -24,7 +25,8 @@ extends Gui {
 
     @Inject(method={"renderToolTip"}, at={@At(value="HEAD")}, cancellable=true)
     public void renderToolTip(ItemStack stack, int x, int y, CallbackInfo ci) {
-        if (stack.getItem() instanceof ItemShulkerBox && ShulkerViewer.INSTANCE != null && ShulkerViewer.INSTANCE.isEnabled()) {
+        ShulkerViewer shulkerViewer = Vonware.moduleManager == null ? null : Vonware.moduleManager.getModuleByClass(ShulkerViewer.class);
+        if (stack.getItem() instanceof ItemShulkerBox && shulkerViewer != null && shulkerViewer.isEnabled()) {
             ci.cancel();
             NBTTagCompound tagCompound = stack.getTagCompound();
             if (tagCompound != null && tagCompound.hasKey("BlockEntityTag", 10) && tagCompound.getCompoundTag("BlockEntityTag").hasKey("Items", 9)) {
@@ -33,7 +35,7 @@ extends Gui {
                 GlStateManager.pushMatrix();
                 GlStateManager.disableLighting();
                 GlStateManager.disableDepth();
-                RenderUtil.drawRect((float)x - 2.0f, y, (float)x + 156.0f, (float)y + 54.0f, ShulkerViewer.INSTANCE.getColor().hashCode());
+                RenderUtil.drawRect((float)x - 2.0f, y, (float)x + 156.0f, (float)y + 54.0f, shulkerViewer.getColor().hashCode());
                 this.mc.fontRenderer.drawString(stack.getDisplayName(), (float)x + 2.0f, (float)(y - this.mc.fontRenderer.FONT_HEIGHT) - 2.0f, -1, true);
                 GlStateManager.enableDepth();
                 this.mc.getRenderItem().zLevel = 150.0f;

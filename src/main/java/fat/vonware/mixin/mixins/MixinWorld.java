@@ -31,8 +31,11 @@ public class MixinWorld {
     @Inject(method={"getSkyColorBody"}, at={@At(value="RETURN")}, cancellable=true, remap=false)
     public void getSkyColorBody(Entity entityIn, float partialTicks, CallbackInfoReturnable<Vec3d> cir) {
         Color color;
+        if (Vonware.moduleManager == null) {
+            return;
+        }
         CustomSky CUSTOM_SKY = Vonware.moduleManager.getModuleByClass(CustomSky.class);
-        if (CUSTOM_SKY.isEnabled() && CUSTOM_SKY.sky.getValue().booleanValue() && (color = CUSTOM_SKY.getSkyColor()) != null) {
+        if (CUSTOM_SKY != null && CUSTOM_SKY.isEnabled() && CUSTOM_SKY.sky.getValue().booleanValue() && (color = CUSTOM_SKY.getSkyColor()) != null) {
             cir.setReturnValue(new Vec3d((float)color.getRed() / 255.0f, (float)color.getGreen() / 255.0f, (float)color.getBlue() / 255.0f));
         }
     }
