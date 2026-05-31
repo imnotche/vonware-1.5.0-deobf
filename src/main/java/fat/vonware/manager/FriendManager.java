@@ -20,7 +20,7 @@ extends Feature {
 
     public boolean isFriend(String name) {
         this.cleanFriends();
-        return this.friends.stream().anyMatch(friend -> ((Friend)friend).username.equalsIgnoreCase(name));
+        return this.friends.stream().anyMatch(friend -> friend.username.equalsIgnoreCase(name));
     }
 
     public boolean isFriend(EntityPlayer player) {

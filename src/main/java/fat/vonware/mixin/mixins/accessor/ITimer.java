@@ -7,8 +7,8 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(value={Timer.class})
 public interface ITimer {
     @Accessor(value="tickLength")
-    public float getTickLength();
+    float getTickLength();
 
     @Accessor(value="tickLength")
-    public void setTickLength(float var1);
+    void setTickLength(float var1);
 }

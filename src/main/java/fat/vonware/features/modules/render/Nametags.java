@@ -155,11 +155,11 @@ extends Module {
         Frustum frustum = Interpolation.createFrustum(renderEntity);
         Vec3d interp = Interpolation.interpolateEntity(renderEntity);
         List<EntityPlayer> playerList = Nametags.mc.world.playerEntities;
-        playerList.sort(Comparator.comparing(player -> Float.valueOf(Nametags.mc.player.getDistance((Entity)player))));
+        playerList.sort(Comparator.comparing(player -> Float.valueOf(Nametags.mc.player.getDistance(player))));
         for (EntityPlayer player2 : playerList) {
             AxisAlignedBB bb = player2.getEntityBoundingBox();
-            Vec3d vec = Interpolation.interpolateEntity((Entity)player2);
-            if (!frustum.isBoundingBoxInFrustum(bb.expand(0.75, 0.75, 0.75)) || player2 == renderEntity || EntityUtil.isDead((Entity)player2) || player2.isInvisible() && !this.invisibles.getValue().booleanValue()) continue;
+            Vec3d vec = Interpolation.interpolateEntity(player2);
+            if (!frustum.isBoundingBoxInFrustum(bb.expand(0.75, 0.75, 0.75)) || player2 == renderEntity || EntityUtil.isDead(player2) || player2.isInvisible() && !this.invisibles.getValue().booleanValue()) continue;
             this.renderNameTag(player2, vec.x, vec.y, vec.z, interp);
         }
     }
@@ -169,7 +169,7 @@ extends Module {
         double xDist = mcPlayerInterpolation.x - x;
         double yDist = mcPlayerInterpolation.y - y;
         double zDist = mcPlayerInterpolation.z - z;
-        y = MathHelper.sqrt((double)(xDist * xDist + yDist * yDist + zDist * zDist));
+        y = MathHelper.sqrt(xDist * xDist + yDist * yDist + zDist * zDist);
         String displayTag = this.getDisplayTag(player);
         int width = Vonware.textManager.getStringWidth(displayTag) / 2;
         double scale = 0.0018 + (double)MathUtil.fixedNametagScaling(this.scaling.getValue().floatValue()) * y;
@@ -179,13 +179,13 @@ extends Module {
         GlStateManager.pushMatrix();
         RenderHelper.enableStandardItemLighting();
         GlStateManager.enablePolygonOffset();
-        GlStateManager.doPolygonOffset((float)1.0f, (float)-1500000.0f);
+        GlStateManager.doPolygonOffset(1.0f, -1500000.0f);
         GlStateManager.disableLighting();
-        GlStateManager.translate((float)((float)x), (float)((float)tempY + 1.4f), (float)((float)z));
-        GlStateManager.rotate((float)(-Nametags.mc.getRenderManager().playerViewY), (float)0.0f, (float)1.0f, (float)0.0f);
+        GlStateManager.translate((float)x, (float)tempY + 1.4f, (float)z);
+        GlStateManager.rotate(-Nametags.mc.getRenderManager().playerViewY, 0.0f, 1.0f, 0.0f);
         float xRot = Nametags.mc.gameSettings.thirdPersonView == 2 ? -1.0f : 1.0f;
-        GlStateManager.rotate((float)Nametags.mc.getRenderManager().playerViewX, (float)xRot, (float)0.0f, (float)0.0f);
-        GlStateManager.scale((double)(-scale), (double)(-scale), (double)scale);
+        GlStateManager.rotate(Nametags.mc.getRenderManager().playerViewX, xRot, 0.0f, 0.0f);
+        GlStateManager.scale(-scale, -scale, scale);
         GlStateManager.disableDepth();
         GlStateManager.enableBlend();
         GlStateManager.enableBlend();
@@ -207,11 +207,11 @@ extends Module {
         int armorSize = 3;
         int i = 3;
         while (i >= 0) {
-            ItemStack itemStack = (ItemStack)player.inventory.armorInventory.get(armorSize);
+            ItemStack itemStack = player.inventory.armorInventory.get(armorSize);
             if (!itemStack.isEmpty()) {
                 int size;
                 xOffset -= 8;
-                if (this.enchants.getValue().booleanValue() && !this.simple.getValue().booleanValue() && (size = EnchantmentHelper.getEnchantments((ItemStack)itemStack).size()) > enchantOffset) {
+                if (this.enchants.getValue().booleanValue() && !this.simple.getValue().booleanValue() && (size = EnchantmentHelper.getEnchantments(itemStack).size()) > enchantOffset) {
                     enchantOffset = size;
                 }
             }
@@ -220,13 +220,13 @@ extends Module {
         if (!heldItemOffhand.isEmpty() && this.armor.getValue().booleanValue() || this.durability.getValue().booleanValue() && heldItemOffhand.isItemStackDamageable()) {
             int size2;
             xOffset -= 8;
-            if (this.enchants.getValue().booleanValue() && !this.simple.getValue().booleanValue() && (size2 = EnchantmentHelper.getEnchantments((ItemStack)heldItemOffhand).size()) > enchantOffset) {
+            if (this.enchants.getValue().booleanValue() && !this.simple.getValue().booleanValue() && (size2 = EnchantmentHelper.getEnchantments(heldItemOffhand).size()) > enchantOffset) {
                 enchantOffset = size2;
             }
         }
         if (!heldItemMainhand.isEmpty()) {
             int size3;
-            if (this.enchants.getValue().booleanValue() && !this.simple.getValue().booleanValue() && (size3 = EnchantmentHelper.getEnchantments((ItemStack)heldItemMainhand).size()) > enchantOffset) {
+            if (this.enchants.getValue().booleanValue() && !this.simple.getValue().booleanValue() && (size3 = EnchantmentHelper.getEnchantments(heldItemMainhand).size()) > enchantOffset) {
                 enchantOffset = size3;
             }
             int armorOffset = this.getOffset(enchantOffset);
@@ -251,7 +251,7 @@ extends Module {
         int armorSizeI = 3;
         int i2 = 3;
         while (i2 >= 0) {
-            ItemStack itemStack2 = (ItemStack)player.inventory.armorInventory.get(armorSizeI);
+            ItemStack itemStack2 = player.inventory.armorInventory.get(armorSizeI);
             if (!itemStack2.isEmpty()) {
                 int fixedEnchantOffset = this.getOffset(enchantOffset);
                 if (this.armor.getValue().booleanValue()) {
@@ -281,7 +281,7 @@ extends Module {
         GlStateManager.enableDepth();
         GlStateManager.disableBlend();
         GlStateManager.disablePolygonOffset();
-        GlStateManager.doPolygonOffset((float)1.0f, (float)1500000.0f);
+        GlStateManager.doPolygonOffset(1.0f, 1500000.0f);
         GlStateManager.popMatrix();
     }
 
@@ -296,8 +296,8 @@ extends Module {
 
     protected void renderStack(ItemStack stack, int x, int y, int enchHeight) {
         GlStateManager.pushMatrix();
-        GlStateManager.depthMask((boolean)true);
-        GlStateManager.clear((int)256);
+        GlStateManager.depthMask(true);
+        GlStateManager.clear(256);
         RenderHelper.enableStandardItemLighting();
         Nametags.mc.getRenderItem().zLevel = -150.0f;
         GlStateManager.disableAlpha();
@@ -310,22 +310,22 @@ extends Module {
         RenderHelper.disableStandardItemLighting();
         GlStateManager.enableCull();
         GlStateManager.enableAlpha();
-        GlStateManager.scale((float)0.5f, (float)0.5f, (float)0.5f);
+        GlStateManager.scale(0.5f, 0.5f, 0.5f);
         GlStateManager.disableDepth();
         if (this.enchants.getValue().booleanValue()) {
             this.renderEnchants(stack, x, y - 24);
         }
         GlStateManager.enableDepth();
-        GlStateManager.scale((float)2.0f, (float)2.0f, (float)2.0f);
+        GlStateManager.scale(2.0f, 2.0f, 2.0f);
         GlStateManager.popMatrix();
     }
 
     private void renderEnchants(ItemStack stack, int xOffset, int yOffset) {
-        Set<Enchantment> e = EnchantmentHelper.getEnchantments((ItemStack)stack).keySet();
+        Set<Enchantment> e = EnchantmentHelper.getEnchantments(stack).keySet();
         ArrayList<String> enchantTexts = new ArrayList<String>(e.size());
         for (Enchantment enchantment : e) {
             if (!(this.simple.getValue() == false || enchantment.getName().contains("all") || enchantment.getName().contains("knockback") && this.simpleSwords.getValue() == false || enchantment.getName().contains("fire") && this.simpleSwords.getValue() == false || enchantment.getName().contains("arrowDamage") || enchantment.getName().contains("explosion") || enchantment.getName().contains("fall") && this.superSimple.getValue() == false || enchantment.getName().contains("durability") && this.superSimple.getValue() == false || enchantment.getName().contains("mending") && this.superSimple.getValue() == false)) continue;
-            enchantTexts.add(this.getEnchantText(enchantment, EnchantmentHelper.getEnchantmentLevel((Enchantment)enchantment, (ItemStack)stack)));
+            enchantTexts.add(this.getEnchantText(enchantment, EnchantmentHelper.getEnchantmentLevel(enchantment, stack)));
         }
         for (String enchantment2 : enchantTexts) {
             if (enchantment2 == null) continue;
@@ -352,21 +352,21 @@ extends Module {
     }
 
     protected void renderText(ItemStack stack, float y) {
-        GlStateManager.scale((float)0.5f, (float)0.5f, (float)0.5f);
+        GlStateManager.scale(0.5f, 0.5f, 0.5f);
         GlStateManager.disableDepth();
         String name = stack.getDisplayName();
         Vonware.textManager.drawStringWithShadow(name, -Vonware.textManager.getStringWidth(name) >> 1, y, -1);
         GlStateManager.enableDepth();
-        GlStateManager.scale((float)2.0f, (float)2.0f, (float)2.0f);
+        GlStateManager.scale(2.0f, 2.0f, 2.0f);
     }
 
     protected void renderDurability(ItemStack stack, float x, float y) {
         int percent = (int)DamageUtil.getDamageInPercent(stack);
-        GlStateManager.scale((float)0.5f, (float)0.5f, (float)0.5f);
+        GlStateManager.scale(0.5f, 0.5f, 0.5f);
         GlStateManager.disableDepth();
         Vonware.textManager.drawStringWithShadow(percent + "%", x * 2.0f, y, stack.getItem().getRGBDurabilityForDisplay(stack));
         GlStateManager.enableDepth();
-        GlStateManager.scale((float)2.0f, (float)2.0f, (float)2.0f);
+        GlStateManager.scale(2.0f, 2.0f, 2.0f);
     }
 
     protected String getDisplayTag(EntityPlayer player) {
@@ -383,7 +383,7 @@ extends Module {
                 displayName = "You";
             }
         }
-        String color = (health = Math.ceil(EntityUtil.getHealth((Entity)player))) > 18.0 ? TextFormatting.GREEN.toString() : (health > 16.0 ? TextFormatting.DARK_GREEN.toString() : (health > 12.0 ? TextFormatting.YELLOW.toString() : (health > 8.0 ? TextFormatting.GOLD.toString() : (health > 5.0 ? TextFormatting.RED.toString() : TextFormatting.DARK_RED.toString()))));
+        String color = (health = Math.ceil(EntityUtil.getHealth(player))) > 18.0 ? TextFormatting.GREEN.toString() : (health > 16.0 ? TextFormatting.DARK_GREEN.toString() : (health > 12.0 ? TextFormatting.YELLOW.toString() : (health > 8.0 ? TextFormatting.GOLD.toString() : (health > 5.0 ? TextFormatting.RED.toString() : TextFormatting.DARK_RED.toString()))));
         String idString = "";
         if (this.entityId.getValue().booleanValue()) {
             idString = idString + " ID: " + player.getEntityId();
@@ -424,7 +424,7 @@ extends Module {
         if (Vonware.friendManager.isFriend(player)) {
             return this.getFriendColour().getRGB();
         }
-        if (this.burrow.getValue().booleanValue() && this.burrowList.contains((state = Nametags.mc.world.getBlockState(pos = PositionUtil.getPosition((Entity)player))).getBlock()) && state.getBoundingBox((IBlockAccess)Nametags.mc.world, (BlockPos)pos).offset((BlockPos)pos).maxY > player.posY) {
+        if (this.burrow.getValue().booleanValue() && this.burrowList.contains((state = Nametags.mc.world.getBlockState(pos = PositionUtil.getPosition(player))).getBlock()) && state.getBoundingBox(Nametags.mc.world, pos).offset(pos).maxY > player.posY) {
             return this.getBurrowColor().getRGB();
         }
         if (player.isInvisible()) {
@@ -478,17 +478,17 @@ extends Module {
         return TextFormatting.GREEN.toString();
     }
 
-    public static enum SneakEnum {
+    public enum SneakEnum {
         NONE,
         DARK,
-        LIGHT;
+        LIGHT
 
     }
 
-    public static enum PingEnum {
+    public enum PingEnum {
         NORMAL,
         COLORED,
-        NONE;
+        NONE
 
     }
 }

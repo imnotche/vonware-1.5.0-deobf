@@ -42,20 +42,20 @@ extends Module {
             return;
         }
         WorldClient world = Util.mc.world;
-        int i = MathHelper.floor((double)entity.posX);
-        int j = MathHelper.floor((double)entity.posY);
-        int k = MathHelper.floor((double)entity.posZ);
+        int i = MathHelper.floor(entity.posX);
+        int j = MathHelper.floor(entity.posY);
+        int k = MathHelper.floor(entity.posZ);
         Tessellator tessellator = Tessellator.getInstance();
         BufferBuilder bufferbuilder = tessellator.getBuffer();
         GlStateManager.disableCull();
-        GlStateManager.glNormal3f((float)0.0f, (float)1.0f, (float)0.0f);
+        GlStateManager.glNormal3f(0.0f, 1.0f, 0.0f);
         GlStateManager.enableBlend();
-        GlStateManager.tryBlendFuncSeparate((GlStateManager.SourceFactor)GlStateManager.SourceFactor.SRC_ALPHA, (GlStateManager.DestFactor)GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, (GlStateManager.SourceFactor)GlStateManager.SourceFactor.ONE, (GlStateManager.DestFactor)GlStateManager.DestFactor.ZERO);
-        GlStateManager.alphaFunc((int)516, (float)0.1f);
+        GlStateManager.tryBlendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
+        GlStateManager.alphaFunc(516, 0.1f);
         double d0 = entity.lastTickPosX + (entity.posX - entity.lastTickPosX) * (double)partialTicks;
         double d1 = entity.lastTickPosY + (entity.posY - entity.lastTickPosY) * (double)partialTicks;
         double d2 = entity.lastTickPosZ + (entity.posZ - entity.lastTickPosZ) * (double)partialTicks;
-        int l = MathHelper.floor((double)d1);
+        int l = MathHelper.floor(d1);
         int i1 = 5;
         if (Util.mc.gameSettings.fancyGraphics) {
             i1 = 10;
@@ -70,7 +70,7 @@ extends Module {
                 double d3 = (double)((IEntityRenderer)renderer).getRainXCoords()[i2] * 0.5;
                 double d4 = (double)((IEntityRenderer)renderer).getRainYCoords()[i2] * 0.5;
                 blockpos$mutableblockpos.setPos(l1, 0, k1);
-                Biome biome = world.getBiome((BlockPos)blockpos$mutableblockpos);
+                Biome biome = world.getBiome(blockpos$mutableblockpos);
                 int j2 = this.height.getValue();
                 int k2 = j - i1;
                 int l2 = j + i1;
@@ -84,7 +84,7 @@ extends Module {
                 if (k2 == l2) continue;
                 RANDOM.setSeed((long)l1 * (long)l1 * 3121L + (long)l1 * 45238971L ^ (long)k1 * (long)k1 * 418711L + (long)k1 * 13761L);
                 blockpos$mutableblockpos.setPos(l1, k2, k1);
-                float f2 = biome.getTemperature((BlockPos)blockpos$mutableblockpos);
+                float f2 = biome.getTemperature(blockpos$mutableblockpos);
                 if (!this.snow.getValue().booleanValue()) {
                     if (j1 != 0) {
                         if (j1 >= 0) {
@@ -97,16 +97,16 @@ extends Module {
                     double d5 = -((double)(((IEntityRenderer)renderer).getRendererUpdateCount() + l1 * l1 * 3121 + l1 * 45238971 + k1 * k1 * 418711 + k1 * 13761 & 0x1F) + (double)partialTicks) / 32.0 * (3.0 + RANDOM.nextDouble());
                     double d6 = (double)((float)l1 + 0.5f) - entity.posX;
                     double d7 = (double)((float)k1 + 0.5f) - entity.posZ;
-                    float f3 = MathHelper.sqrt((double)(d6 * d6 + d7 * d7)) / (float)i1;
+                    float f3 = MathHelper.sqrt(d6 * d6 + d7 * d7) / (float)i1;
                     float f4 = ((1.0f - f3 * f3) * 0.5f + 0.5f) * f;
                     blockpos$mutableblockpos.setPos(l1, i3, k1);
-                    int j3 = world.getCombinedLight((BlockPos)blockpos$mutableblockpos, 0);
+                    int j3 = world.getCombinedLight(blockpos$mutableblockpos, 0);
                     int k3 = j3 >> 16 & 0xFFFF;
                     int l3 = j3 & 0xFFFF;
-                    bufferbuilder.pos((double)l1 - d3 + 0.5, (double)l2, (double)k1 - d4 + 0.5).tex(0.0, (double)k2 * 0.25 + d5).color(1.0f, 1.0f, 1.0f, f4).lightmap(k3, l3).endVertex();
-                    bufferbuilder.pos((double)l1 + d3 + 0.5, (double)l2, (double)k1 + d4 + 0.5).tex(1.0, (double)k2 * 0.25 + d5).color(1.0f, 1.0f, 1.0f, f4).lightmap(k3, l3).endVertex();
-                    bufferbuilder.pos((double)l1 + d3 + 0.5, (double)k2, (double)k1 + d4 + 0.5).tex(1.0, (double)l2 * 0.25 + d5).color(1.0f, 1.0f, 1.0f, f4).lightmap(k3, l3).endVertex();
-                    bufferbuilder.pos((double)l1 - d3 + 0.5, (double)k2, (double)k1 - d4 + 0.5).tex(0.0, (double)l2 * 0.25 + d5).color(1.0f, 1.0f, 1.0f, f4).lightmap(k3, l3).endVertex();
+                    bufferbuilder.pos((double)l1 - d3 + 0.5, l2, (double)k1 - d4 + 0.5).tex(0.0, (double)k2 * 0.25 + d5).color(1.0f, 1.0f, 1.0f, f4).lightmap(k3, l3).endVertex();
+                    bufferbuilder.pos((double)l1 + d3 + 0.5, l2, (double)k1 + d4 + 0.5).tex(1.0, (double)k2 * 0.25 + d5).color(1.0f, 1.0f, 1.0f, f4).lightmap(k3, l3).endVertex();
+                    bufferbuilder.pos((double)l1 + d3 + 0.5, k2, (double)k1 + d4 + 0.5).tex(1.0, (double)l2 * 0.25 + d5).color(1.0f, 1.0f, 1.0f, f4).lightmap(k3, l3).endVertex();
+                    bufferbuilder.pos((double)l1 - d3 + 0.5, k2, (double)k1 - d4 + 0.5).tex(0.0, (double)l2 * 0.25 + d5).color(1.0f, 1.0f, 1.0f, f4).lightmap(k3, l3).endVertex();
                     continue;
                 }
                 if (j1 != 1) {
@@ -122,16 +122,16 @@ extends Module {
                 double d10 = RANDOM.nextDouble() + (double)(f1 * (float)RANDOM.nextGaussian()) * 0.001;
                 double d11 = (double)((float)l1 + 0.5f) - entity.posX;
                 double d12 = (double)((float)k1 + 0.5f) - entity.posZ;
-                float f6 = MathHelper.sqrt((double)(d11 * d11 + d12 * d12)) / (float)i1;
+                float f6 = MathHelper.sqrt(d11 * d11 + d12 * d12) / (float)i1;
                 float f5 = ((1.0f - f6 * f6) * 0.3f + 0.5f) * f;
                 blockpos$mutableblockpos.setPos(l1, i3, k1);
-                int i4 = (world.getCombinedLight((BlockPos)blockpos$mutableblockpos, 0) * 3 + 0xF000F0) / 4;
+                int i4 = (world.getCombinedLight(blockpos$mutableblockpos, 0) * 3 + 0xF000F0) / 4;
                 int j4 = i4 >> 16 & 0xFFFF;
                 int k4 = i4 & 0xFFFF;
-                bufferbuilder.pos((double)l1 - d3 + 0.5, (double)l2, (double)k1 - d4 + 0.5).tex(0.0 + d9, (double)k2 * 0.25 + d8 + d10).color(1.0f, 1.0f, 1.0f, f5).lightmap(j4, k4).endVertex();
-                bufferbuilder.pos((double)l1 + d3 + 0.5, (double)l2, (double)k1 + d4 + 0.5).tex(1.0 + d9, (double)k2 * 0.25 + d8 + d10).color(1.0f, 1.0f, 1.0f, f5).lightmap(j4, k4).endVertex();
-                bufferbuilder.pos((double)l1 + d3 + 0.5, (double)k2, (double)k1 + d4 + 0.5).tex(1.0 + d9, (double)l2 * 0.25 + d8 + d10).color(1.0f, 1.0f, 1.0f, f5).lightmap(j4, k4).endVertex();
-                bufferbuilder.pos((double)l1 - d3 + 0.5, (double)k2, (double)k1 - d4 + 0.5).tex(0.0 + d9, (double)l2 * 0.25 + d8 + d10).color(1.0f, 1.0f, 1.0f, f5).lightmap(j4, k4).endVertex();
+                bufferbuilder.pos((double)l1 - d3 + 0.5, l2, (double)k1 - d4 + 0.5).tex(0.0 + d9, (double)k2 * 0.25 + d8 + d10).color(1.0f, 1.0f, 1.0f, f5).lightmap(j4, k4).endVertex();
+                bufferbuilder.pos((double)l1 + d3 + 0.5, l2, (double)k1 + d4 + 0.5).tex(1.0 + d9, (double)k2 * 0.25 + d8 + d10).color(1.0f, 1.0f, 1.0f, f5).lightmap(j4, k4).endVertex();
+                bufferbuilder.pos((double)l1 + d3 + 0.5, k2, (double)k1 + d4 + 0.5).tex(1.0 + d9, (double)l2 * 0.25 + d8 + d10).color(1.0f, 1.0f, 1.0f, f5).lightmap(j4, k4).endVertex();
+                bufferbuilder.pos((double)l1 - d3 + 0.5, k2, (double)k1 - d4 + 0.5).tex(0.0 + d9, (double)l2 * 0.25 + d8 + d10).color(1.0f, 1.0f, 1.0f, f5).lightmap(j4, k4).endVertex();
             }
         }
         if (j1 >= 0) {
@@ -140,7 +140,7 @@ extends Module {
         bufferbuilder.setTranslation(0.0, 0.0, 0.0);
         GlStateManager.enableCull();
         GlStateManager.disableBlend();
-        GlStateManager.alphaFunc((int)516, (float)0.1f);
+        GlStateManager.alphaFunc(516, 0.1f);
         renderer.disableLightmap();
     }
 }

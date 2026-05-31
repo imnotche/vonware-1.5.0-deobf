@@ -42,7 +42,7 @@ public class ColorUtil {
     public static double fade(double value, double max) {
         double fadeAmount = ColorUtil.normalize((double)System.currentTimeMillis() - value, max);
         int alpha = (int)(fadeAmount * 255.0);
-        alpha = MathHelper.clamp((int)alpha, (int)0, (int)255);
+        alpha = MathHelper.clamp(alpha, 0, 255);
         alpha = 255 - alpha;
         return alpha;
     }
@@ -91,7 +91,7 @@ public class ColorUtil {
 
     private Color getTransColorGradient(long time, int counter) {
         float speed = 0.001f;
-        float hue = (float)((time + (long)(counter * 100)) % 360L) / 360.0f;
+        float hue = (float)((time + (long)(counter * 100L)) % 360L) / 360.0f;
         Color[] transColors = new Color[]{new Color(85, 205, 252), new Color(247, 168, 184), new Color(255, 255, 255)};
         int index = (int)(hue * (float)transColors.length % (float)transColors.length);
         int nextIndex = (index + 1) % transColors.length;

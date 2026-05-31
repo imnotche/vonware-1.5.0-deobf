@@ -37,8 +37,8 @@ extends HudModule {
                 this.rect.setX(364.0f);
                 this.rect.setY(236.0f);
             } else {
-                this.rect.setX(((Float)this.x.getValue()).floatValue());
-                this.rect.setY(((Float)this.y.getValue()).floatValue());
+                this.rect.setX(this.x.getValue().floatValue());
+                this.rect.setY(this.y.getValue().floatValue());
             }
             float posX = this.rect.getX();
             float posY = this.rect.getY();
@@ -50,8 +50,8 @@ extends HudModule {
             }
             float textScale = this.scale.getValue().floatValue();
             GlStateManager.pushMatrix();
-            GlStateManager.translate((float)posX, (float)posY, (float)0.0f);
-            GlStateManager.scale((float)textScale, (float)textScale, (float)1.0f);
+            GlStateManager.translate(posX, posY, 0.0f);
+            GlStateManager.scale(textScale, textScale, 1.0f);
             this.textManager.drawStringWithShadow("Currently Phased", 0.0f, 0.0f, color);
             GlStateManager.popMatrix();
         }

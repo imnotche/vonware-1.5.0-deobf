@@ -26,9 +26,9 @@ public class MixinLayerArmorBase {
     private static void renderEnchantedGlint(float red, float green, float blue, float alpha) {
         GlintModify GLINT_MODIFY = Vonware.moduleManager.getModuleByClass(GlintModify.class);
         if (GLINT_MODIFY.isArmorGlint()) {
-            GlStateManager.color((float)((float)GLINT_MODIFY.getEnchantColor().getRed() / 255.0f), (float)((float)GLINT_MODIFY.getEnchantColor().getGreen() / 255.0f), (float)((float)GLINT_MODIFY.getEnchantColor().getBlue() / 255.0f), (float)GLINT_MODIFY.getEnchantColor().getAlpha());
+            GlStateManager.color((float)GLINT_MODIFY.getEnchantColor().getRed() / 255.0f, (float)GLINT_MODIFY.getEnchantColor().getGreen() / 255.0f, (float)GLINT_MODIFY.getEnchantColor().getBlue() / 255.0f, (float)GLINT_MODIFY.getEnchantColor().getAlpha());
         } else {
-            GlStateManager.color((float)red, (float)green, (float)blue, (float)alpha);
+            GlStateManager.color(red, green, blue, alpha);
         }
     }
 

@@ -19,7 +19,7 @@ implements Util {
         boolean isHole = false;
         int amount = 0;
         for (BlockPos p : holeOffsets) {
-            if (HoleUtil.mc.world.getBlockState(pos.add((Vec3i)p)).getMaterial().isReplaceable()) continue;
+            if (HoleUtil.mc.world.getBlockState(pos.add(p)).getMaterial().isReplaceable()) continue;
             ++amount;
         }
         if (amount == 5) {
@@ -32,8 +32,8 @@ implements Util {
         boolean isHole = true;
         int bedrock = 0;
         for (BlockPos off : holeOffsets) {
-            Block b = HoleUtil.mc.world.getBlockState(pos.add((Vec3i)off)).getBlock();
-            if (!HoleUtil.isSafeBlock(pos.add((Vec3i)off))) {
+            Block b = HoleUtil.mc.world.getBlockState(pos.add(off)).getBlock();
+            if (!HoleUtil.isSafeBlock(pos.add(off))) {
                 isHole = false;
                 continue;
             }
@@ -52,7 +52,7 @@ implements Util {
     public static boolean isBedrockHoles(BlockPos pos) {
         boolean isHole = true;
         for (BlockPos off : holeOffsets) {
-            Block b = HoleUtil.mc.world.getBlockState(pos.add((Vec3i)off)).getBlock();
+            Block b = HoleUtil.mc.world.getBlockState(pos.add(off)).getBlock();
             if (b == Blocks.BEDROCK) continue;
             isHole = false;
         }

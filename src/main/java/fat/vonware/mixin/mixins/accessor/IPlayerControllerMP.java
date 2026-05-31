@@ -8,14 +8,14 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 @Mixin(value={PlayerControllerMP.class})
 public interface IPlayerControllerMP {
     @Accessor(value="currentPlayerItem")
-    public void setCurrentPlayerItem(int var1);
+    void setCurrentPlayerItem(int var1);
 
     @Accessor(value="isHittingBlock")
-    public void setHittingBlock(boolean var1);
+    void setHittingBlock(boolean var1);
 
     @Accessor(value="blockHitDelay")
-    public void setBlockHitDelay(int var1);
+    void setBlockHitDelay(int var1);
 
     @Invoker(value="syncCurrentPlayItem")
-    public void syncItem();
+    void syncItem();
 }

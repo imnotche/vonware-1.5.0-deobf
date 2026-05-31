@@ -57,10 +57,10 @@ extends Module {
         if (SwingSpeed.mc.world == null) {
             return;
         }
-        if (hand.getValue().equals((Object)Hand.OFFHAND)) {
+        if (hand.getValue().equals(Hand.OFFHAND)) {
             SwingSpeed.mc.player.swingingHand = EnumHand.OFF_HAND;
         }
-        if (hand.getValue().equals((Object)Hand.MAINHAND)) {
+        if (hand.getValue().equals(Hand.MAINHAND)) {
             SwingSpeed.mc.player.swingingHand = EnumHand.MAIN_HAND;
         }
     }
@@ -75,16 +75,16 @@ extends Module {
         }
     }
 
-    public static enum Hand {
+    public enum Hand {
         OFFHAND,
         MAINHAND,
-        PACKETSWING;
+        PACKETSWING
 
     }
 
-    public static enum AnimationVersion {
+    public enum AnimationVersion {
         OneDotEight,
-        OneDotTwelve;
+        OneDotTwelve
 
     }
 }

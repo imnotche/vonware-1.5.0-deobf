@@ -25,19 +25,19 @@ public class MixinPlayerControllerMP {
     @Inject(method={"clickBlock"}, at={@At(value="HEAD")}, cancellable=true)
     private void clickBlockHook(BlockPos pos, EnumFacing face, CallbackInfoReturnable<Boolean> info) {
         BlockEvent event = new BlockEvent(3, pos, face);
-        MinecraftForge.EVENT_BUS.post((Event)event);
+        MinecraftForge.EVENT_BUS.post(event);
     }
 
     @Inject(method={"onPlayerDamageBlock"}, at={@At(value="HEAD")}, cancellable=true)
     private void onPlayerDamageBlockHook(BlockPos pos, EnumFacing face, CallbackInfoReturnable<Boolean> info) {
         BlockEvent event = new BlockEvent(4, pos, face);
-        MinecraftForge.EVENT_BUS.post((Event)event);
+        MinecraftForge.EVENT_BUS.post(event);
     }
 
     @Inject(method={"processRightClickBlock"}, at={@At(value="HEAD")}, cancellable=true)
     public void processRightClickBlock(EntityPlayerSP player, WorldClient worldIn, BlockPos pos, EnumFacing direction, Vec3d vec, EnumHand hand, CallbackInfoReturnable<EnumActionResult> cir) {
         ProcessRightClickBlockEvent event = new ProcessRightClickBlockEvent(pos, hand, Minecraft.instance.player.getHeldItem(hand));
-        MinecraftForge.EVENT_BUS.post((Event)event);
+        MinecraftForge.EVENT_BUS.post(event);
         if (event.isCanceled()) {
             cir.cancel();
         }

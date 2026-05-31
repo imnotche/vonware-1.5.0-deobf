@@ -38,7 +38,7 @@ extends Item {
     public void onMouseClick() {
         this.state = !this.state;
         this.toggle();
-        Util.mc.getSoundHandler().playSound((ISound)PositionedSoundRecord.getMasterRecord((SoundEvent)SoundEvents.UI_BUTTON_CLICK, (float)1.0f));
+        Util.mc.getSoundHandler().playSound(PositionedSoundRecord.getMasterRecord(SoundEvents.UI_BUTTON_CLICK, 1.0f));
     }
 
     public void toggle() {

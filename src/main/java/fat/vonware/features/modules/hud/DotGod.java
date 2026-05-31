@@ -45,8 +45,8 @@ extends HudModule {
             this.rect.setX(1.0f);
             this.rect.setY(267.0f);
         } else {
-            this.rect.setX(((Float)this.x.getValue()).floatValue());
-            this.rect.setY(((Float)this.y.getValue()).floatValue());
+            this.rect.setX(this.x.getValue().floatValue());
+            this.rect.setY(this.y.getValue().floatValue());
         }
         float x = this.rect.getX();
         float y = this.rect.getY();
@@ -94,9 +94,9 @@ extends HudModule {
         return -1;
     }
 
-    public static enum ColorMode {
+    public enum ColorMode {
         CUSTOM,
-        GLOBAL;
+        GLOBAL
 
     }
 }

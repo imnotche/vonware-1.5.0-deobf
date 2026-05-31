@@ -30,9 +30,9 @@ extends Event {
         return this.type;
     }
 
-    public static enum Type {
+    public enum Type {
         INCOMING,
-        OUTGOING;
+        OUTGOING
 
     }
 }

@@ -248,11 +248,11 @@ extends Module {
         return new Color(Color.HSBtoRGB(hsb[0], hsb[1], hsb[2]));
     }
 
-    private static enum ColorMode {
+    private enum ColorMode {
         Custom,
         Pulse,
         Rainbow,
-        PulseRainbow;
+        PulseRainbow
 
     }
 

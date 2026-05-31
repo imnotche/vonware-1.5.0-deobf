@@ -65,15 +65,15 @@ extends Module {
             BlockPos pos = ray.getBlockPos();
             if (this.lastPos == null) {
                 this.lastPos = pos;
-                this.renderBB = BlockHighlight.mc.world.getBlockState(pos).getSelectedBoundingBox((World)BlockHighlight.mc.world, pos).grow(0.002);
+                this.renderBB = BlockHighlight.mc.world.getBlockState(pos).getSelectedBoundingBox(BlockHighlight.mc.world, pos).grow(0.002);
             }
-            if (!this.lastPos.equals((Object)ray.getBlockPos())) {
+            if (!this.lastPos.equals(ray.getBlockPos())) {
                 this.lastPos = ray.getBlockPos();
                 if (this.slide.getValue().booleanValue()) {
                     this.fade = new SlideUtil((long)(this.animationTime.getValue().floatValue() * 1000.0f));
                 }
             }
-            AxisAlignedBB bb2 = BlockHighlight.mc.world.getBlockState(pos).getSelectedBoundingBox((World)BlockHighlight.mc.world, pos).grow(0.002);
+            AxisAlignedBB bb2 = BlockHighlight.mc.world.getBlockState(pos).getSelectedBoundingBox(BlockHighlight.mc.world, pos).grow(0.002);
             this.renderBB = this.slide.getValue() != false ? new AxisAlignedBB(this.renderBB.minX - (this.renderBB.minX - bb2.minX) * this.fade.easeOutQuad(), this.renderBB.minY - (this.renderBB.minY - bb2.minY) * this.fade.easeOutQuad(), this.renderBB.minZ - (this.renderBB.minZ - bb2.minZ) * this.fade.easeOutQuad(), this.renderBB.maxX - (this.renderBB.maxX - bb2.maxX) * this.fade.easeOutQuad(), this.renderBB.maxY - (this.renderBB.maxY - bb2.maxY) * this.fade.easeOutQuad(), this.renderBB.maxZ - (this.renderBB.maxZ - bb2.maxZ) * this.fade.easeOutQuad()) : bb2;
             Color outlineColor = this.getOutlineColor();
             Color boxColor = this.getBoxColor();

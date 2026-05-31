@@ -97,7 +97,7 @@ extends HudModule {
         }
         if (this.pulse.getValue().booleanValue()) {
             color = this.pulseColor(Global.getGlobalColor(), 0).getRGB();
-            this.pulseProgress += (long)this.pulseSpeed.getValue().intValue();
+            this.pulseProgress += this.pulseSpeed.getValue().intValue();
         }
         if (ClickGui.getInstance().rainbow.getValue().booleanValue()) {
             if (ClickGui.getInstance().rainbowModeHud.getValue() == ClickGui.rainbowMode.Static) {
@@ -117,20 +117,20 @@ extends HudModule {
         }
     }
 
-    public static enum Mode {
+    public enum Mode {
         CUSTOM,
-        GLOBAL;
+        GLOBAL
 
     }
 
-    public static enum WatermarkMode {
+    public enum WatermarkMode {
         VONWARE,
         FUTURE_BETA,
         BlazyCC,
         CARTEL,
         CARTELTWO,
         KEN_CARSON,
-        CUSTOM;
+        CUSTOM
 
     }
 }

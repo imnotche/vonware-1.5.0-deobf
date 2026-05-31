@@ -202,9 +202,9 @@ extends Module {
         return AutoCity.mc.world.getBlockState(blockPos.up()).getBlock() == Blocks.AIR || AutoCity.mc.world.getBlockState(blockPos.offset(direction)).getBlock() == Blocks.AIR && AutoCity.mc.world.getBlockState(blockPos.offset(direction).up()).getBlock() == Blocks.AIR && (AutoCity.mc.world.getBlockState(blockPos.offset(direction).down()).getBlock() == Blocks.OBSIDIAN || AutoCity.mc.world.getBlockState(blockPos.offset(direction).down()).getBlock() == Blocks.BEDROCK);
     }
 
-    public static enum RotationType {
+    public enum RotationType {
         Packet,
-        Normal;
+        Normal
 
     }
 }

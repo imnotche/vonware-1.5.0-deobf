@@ -47,9 +47,9 @@ extends Feature {
         this.tpsCounts[0] = tps;
         double total = 0.0;
         for (float f2 : this.tpsCounts) {
-            total += (double)f2;
+            total += f2;
         }
-        total /= (double)this.tpsCounts.length;
+        total /= this.tpsCounts.length;
         if (total > 20.0) {
             total = 20.0;
         }

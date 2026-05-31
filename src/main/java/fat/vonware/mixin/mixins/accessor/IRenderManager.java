@@ -7,11 +7,11 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(value={RenderManager.class})
 public interface IRenderManager {
     @Accessor(value="renderPosX")
-    public double getRenderPosX();
+    double getRenderPosX();
 
     @Accessor(value="renderPosY")
-    public double getRenderPosY();
+    double getRenderPosY();
 
     @Accessor(value="renderPosZ")
-    public double getRenderPosZ();
+    double getRenderPosZ();
 }

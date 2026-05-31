@@ -5,6 +5,6 @@ public enum SafetyEnum {
     MIXED,
     OBBY,
     TRAPPED,
-    TERRAIN;
+    TERRAIN
 
 }

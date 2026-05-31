@@ -87,16 +87,16 @@ extends Module {
         if (event.hand == EnumHand.MAIN_HAND && event.stack.getItem() == Items.END_CRYSTAL && Offhand.mc.player.getHeldItemOffhand().getItem() == Items.GOLDEN_APPLE && Offhand.mc.objectMouseOver != null && event.pos == Offhand.mc.objectMouseOver.getBlockPos()) {
             event.setCanceled(true);
             Offhand.mc.player.setActiveHand(EnumHand.OFF_HAND);
-            Offhand.mc.playerController.processRightClick((EntityPlayer)Offhand.mc.player, (World)Offhand.mc.world, EnumHand.OFF_HAND);
+            Offhand.mc.playerController.processRightClick(Offhand.mc.player, Offhand.mc.world, EnumHand.OFF_HAND);
         }
     }
 
     @Override
     public void onUpdate() {
         if (this.timer.passedMs(50L)) {
-            if (Offhand.mc.player != null && Offhand.mc.player.getHeldItemOffhand().getItem() == Items.GOLDEN_APPLE && Offhand.mc.player.getHeldItemMainhand().getItem() == Items.END_CRYSTAL && Mouse.isButtonDown((int)1)) {
+            if (Offhand.mc.player != null && Offhand.mc.player.getHeldItemOffhand().getItem() == Items.GOLDEN_APPLE && Offhand.mc.player.getHeldItemMainhand().getItem() == Items.END_CRYSTAL && Mouse.isButtonDown(1)) {
                 Offhand.mc.player.setActiveHand(EnumHand.OFF_HAND);
-                Offhand.mc.gameSettings.keyBindUseItem.pressed = Mouse.isButtonDown((int)1);
+                Offhand.mc.gameSettings.keyBindUseItem.pressed = Mouse.isButtonDown(1);
             }
         } else if (Offhand.mc.player.getHeldItemOffhand().getItem() == Items.GOLDEN_APPLE && Offhand.mc.player.getHeldItemMainhand().getItem() == Items.END_CRYSTAL) {
             Offhand.mc.gameSettings.keyBindUseItem.pressed = false;
@@ -115,11 +115,11 @@ extends Module {
     public void onPacketSend(PacketEvent.Send event) {
         if (!Offhand.fullNullCheck() && Offhand.mc.player.getHeldItemOffhand().getItem() == Items.GOLDEN_APPLE && Offhand.mc.player.getHeldItemMainhand().getItem() == Items.END_CRYSTAL && Offhand.mc.gameSettings.keyBindUseItem.isKeyDown()) {
             if (event.getPacket() instanceof CPacketPlayerTryUseItemOnBlock) {
-                CPacketPlayerTryUseItemOnBlock packet2 = (CPacketPlayerTryUseItemOnBlock)event.getPacket();
+                CPacketPlayerTryUseItemOnBlock packet2 = event.getPacket();
                 if (packet2.getHand() == EnumHand.MAIN_HAND) {
                     if (this.timer.passedMs(50L)) {
                         Offhand.mc.player.setActiveHand(EnumHand.OFF_HAND);
-                        Offhand.mc.player.connection.sendPacket((Packet)new CPacketPlayerTryUseItem(EnumHand.OFF_HAND));
+                        Offhand.mc.player.connection.sendPacket(new CPacketPlayerTryUseItem(EnumHand.OFF_HAND));
                     }
                     event.setCanceled(true);
                 }
@@ -165,21 +165,21 @@ extends Module {
 
     public void doSwitch() {
         this.currentMode = Mode2.TOTEMS;
-        if (this.gapple.getValue().booleanValue() && Offhand.mc.player.getHeldItemMainhand().getItem() instanceof ItemSword && Offhand.mc.gameSettings.keyBindUseItem.isKeyDown() && !(Offhand.mc.world.getBlockState(Objects.requireNonNull(Offhand.mc.player.rayTrace(5.0, mc.getRenderPartialTicks())).getBlockPos()).getBlock() instanceof BlockContainer) && EntityUtil.getHealth((Entity)Offhand.mc.player, true) > this.gappleHealth.getValue().floatValue()) {
+        if (this.gapple.getValue().booleanValue() && Offhand.mc.player.getHeldItemMainhand().getItem() instanceof ItemSword && Offhand.mc.gameSettings.keyBindUseItem.isKeyDown() && !(Offhand.mc.world.getBlockState(Objects.requireNonNull(Offhand.mc.player.rayTrace(5.0, mc.getRenderPartialTicks())).getBlockPos()).getBlock() instanceof BlockContainer) && EntityUtil.getHealth(Offhand.mc.player, true) > this.gappleHealth.getValue().floatValue()) {
             this.currentMode = Mode2.GAPPLES;
-        } else if (this.currentMode != Mode2.CRYSTALS && this.crystal.getValue().booleanValue() && (EntityUtil.isSafe((Entity)Offhand.mc.player) && EntityUtil.getHealth((Entity)Offhand.mc.player, true) > this.crystalHoleHealth.getValue().floatValue() || EntityUtil.getHealth((Entity)Offhand.mc.player, true) > this.crystalHealth.getValue().floatValue())) {
+        } else if (this.currentMode != Mode2.CRYSTALS && this.crystal.getValue().booleanValue() && (EntityUtil.isSafe(Offhand.mc.player) && EntityUtil.getHealth(Offhand.mc.player, true) > this.crystalHoleHealth.getValue().floatValue() || EntityUtil.getHealth(Offhand.mc.player, true) > this.crystalHealth.getValue().floatValue())) {
             this.currentMode = Mode2.CRYSTALS;
         }
         if (this.currentMode == Mode2.CRYSTALS && this.crystals == 0) {
             this.setMode(Mode2.TOTEMS);
         }
-        if (this.currentMode == Mode2.CRYSTALS && (!EntityUtil.isSafe((Entity)Offhand.mc.player) && EntityUtil.getHealth((Entity)Offhand.mc.player, true) <= this.crystalHealth.getValue().floatValue() || EntityUtil.getHealth((Entity)Offhand.mc.player, true) <= this.crystalHoleHealth.getValue().floatValue())) {
+        if (this.currentMode == Mode2.CRYSTALS && (!EntityUtil.isSafe(Offhand.mc.player) && EntityUtil.getHealth(Offhand.mc.player, true) <= this.crystalHealth.getValue().floatValue() || EntityUtil.getHealth(Offhand.mc.player, true) <= this.crystalHoleHealth.getValue().floatValue())) {
             if (this.currentMode == Mode2.CRYSTALS) {
                 this.switchedForHealthReason = true;
             }
             this.setMode(Mode2.TOTEMS);
         }
-        if (this.switchedForHealthReason && (EntityUtil.isSafe((Entity)Offhand.mc.player) && EntityUtil.getHealth((Entity)Offhand.mc.player, true) > this.crystalHoleHealth.getValue().floatValue() || EntityUtil.getHealth((Entity)Offhand.mc.player, true) > this.crystalHealth.getValue().floatValue())) {
+        if (this.switchedForHealthReason && (EntityUtil.isSafe(Offhand.mc.player) && EntityUtil.getHealth(Offhand.mc.player, true) > this.crystalHoleHealth.getValue().floatValue() || EntityUtil.getHealth(Offhand.mc.player, true) > this.crystalHealth.getValue().floatValue())) {
             this.setMode(Mode2.CRYSTALS);
             this.switchedForHealthReason = false;
         }
@@ -259,10 +259,10 @@ extends Module {
         this.currentMode = this.currentMode == mode ? Mode2.TOTEMS : mode;
     }
 
-    public static enum Mode2 {
+    public enum Mode2 {
         TOTEMS,
         GAPPLES,
-        CRYSTALS;
+        CRYSTALS
 
     }
 }

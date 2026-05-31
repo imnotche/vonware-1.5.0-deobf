@@ -142,7 +142,7 @@ extends Module {
                 targetPos = new Vec3d((double)pos.getX() + 0.5, HoleSnap.mc.player.posY, (double)pos.getZ() + 0.5);
             }
             Vec3d playerPos = HoleSnap.mc.player.getPositionVector();
-            double yawRad = Math.toRadians(this.getRotationTo((Vec3d)playerPos, (Vec3d)targetPos).x);
+            double yawRad = Math.toRadians(this.getRotationTo(playerPos, targetPos).x);
             double dist = playerPos.distanceTo(targetPos);
             double speed = HoleSnap.mc.player.onGround ? -Math.min(0.2805, dist / 2.0) : -PlayerUtil.getDefaultMoveSpeed() + 0.02;
             event.setX(-Math.sin(yawRad) * speed);
@@ -152,7 +152,7 @@ extends Module {
                 if (this.stepMode.getValue() != StepMode.None && this.stepTimer.passedMs(200L)) {
                     HoleSnap.mc.player.stepHeight = this.stepHeight.getValue().floatValue();
                 }
-                if (this.stepMode.getValue().equals((Object)StepMode.NCP)) {
+                if (this.stepMode.getValue().equals(StepMode.NCP)) {
                     double sHeight = HoleSnap.mc.player.getEntityBoundingBox().minY - HoleSnap.mc.player.posY;
                     if (sHeight <= 0.0 || sHeight > (double)this.stepHeight.getValue().floatValue()) {
                         return;
@@ -160,7 +160,7 @@ extends Module {
                     double[] offsets = PlayerUtil.stepOffset(sHeight);
                     if (offsets != null && offsets.length > 1) {
                         for (double offset : offsets) {
-                            HoleSnap.mc.player.connection.sendPacket((Packet)new CPacketPlayer.Position(HoleSnap.mc.player.posX, HoleSnap.mc.player.posY + offset, HoleSnap.mc.player.posZ, false));
+                            HoleSnap.mc.player.connection.sendPacket(new CPacketPlayer.Position(HoleSnap.mc.player.posX, HoleSnap.mc.player.posY + offset, HoleSnap.mc.player.posZ, false));
                         }
                         this.stepTimer.reset();
                     }
@@ -212,11 +212,11 @@ extends Module {
         return new Vec2f(yaw, pitch);
     }
 
-    private static enum StepMode {
+    private enum StepMode {
         None,
         Vanilla,
         NCP,
-        Future;
+        Future
 
     }
 }

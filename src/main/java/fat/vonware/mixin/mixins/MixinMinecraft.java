@@ -34,7 +34,7 @@ public abstract class MixinMinecraft {
         int n = i;
         if (Keyboard.getEventKeyState()) {
             KeyEvent event = new KeyEvent(i);
-            MinecraftForge.EVENT_BUS.post((Event)event);
+            MinecraftForge.EVENT_BUS.post(event);
         }
     }
 

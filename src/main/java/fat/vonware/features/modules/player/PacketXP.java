@@ -30,13 +30,13 @@ extends Module {
 
     @Override
     public void onTick() {
-        if (!PacketXP.fullNullCheck() && this.mode.getValue() == Mode.MiddleClick && Mouse.isButtonDown((int)2)) {
+        if (!PacketXP.fullNullCheck() && this.mode.getValue() == Mode.MiddleClick && Mouse.isButtonDown(2)) {
             this.throwExp();
-        } else if (this.check() && this.mode.getValue() == Mode.Key && Keyboard.isKeyDown((int)((Bind)this.bind.getValue()).getKey())) {
+        } else if (this.check() && this.mode.getValue() == Mode.Key && Keyboard.isKeyDown(this.bind.getValue().getKey())) {
             this.enable();
             this.throwExp();
         }
-        if (this.check() && this.mode.getValue() == Mode.Key && !Keyboard.isKeyDown((int)((Bind)this.bind.getValue()).getKey())) {
+        if (this.check() && this.mode.getValue() == Mode.Key && !Keyboard.isKeyDown(this.bind.getValue().getKey())) {
             this.disable();
         }
     }
@@ -44,21 +44,21 @@ extends Module {
     private void throwExp() {
         int oldSlot = PacketXP.mc.player.inventory.currentItem;
         int newSlot = InventoryUtil.findHotbarBlock(ItemExpBottle.class);
-        if (newSlot != -1 && this.delayTimer.passedMs(this.delay.getValue() * 20)) {
-            PacketXP.mc.player.connection.sendPacket((Packet)new CPacketHeldItemChange(newSlot));
-            PacketXP.mc.player.connection.sendPacket((Packet)new CPacketPlayerTryUseItem(EnumHand.MAIN_HAND));
-            PacketXP.mc.player.connection.sendPacket((Packet)new CPacketHeldItemChange(oldSlot));
+        if (newSlot != -1 && this.delayTimer.passedMs(this.delay.getValue() * 20L)) {
+            PacketXP.mc.player.connection.sendPacket(new CPacketHeldItemChange(newSlot));
+            PacketXP.mc.player.connection.sendPacket(new CPacketPlayerTryUseItem(EnumHand.MAIN_HAND));
+            PacketXP.mc.player.connection.sendPacket(new CPacketHeldItemChange(oldSlot));
             this.delayTimer.reset();
         }
     }
 
     private boolean check() {
-        return !PacketXP.nullCheck() && !PacketXP.fullNullCheck() && ((Bind)this.bind.getValue()).getKey() != -1;
+        return !PacketXP.nullCheck() && !PacketXP.fullNullCheck() && this.bind.getValue().getKey() != -1;
     }
 
-    public static enum Mode {
+    public enum Mode {
         Key,
-        MiddleClick;
+        MiddleClick
 
     }
 }

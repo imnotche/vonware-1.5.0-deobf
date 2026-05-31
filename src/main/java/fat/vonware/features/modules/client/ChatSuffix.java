@@ -32,14 +32,14 @@ extends Module {
         }
     }
 
-    public static enum Mode {
+    public enum Mode {
         Original,
         CartelCC,
         Phobos,
         FakeDotGod,
         TripleSix,
         Catmi,
-        Beta;
+        Beta
 
     }
 }

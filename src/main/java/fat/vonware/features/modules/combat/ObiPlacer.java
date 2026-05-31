@@ -95,7 +95,7 @@ extends Module {
         if (!this.delayTimer.passedMs((long)this.placeDelay.getValue().intValue() * 100L) || target == null) {
             return;
         }
-        this.placePos = this.getPlaceTarget((Entity)target);
+        this.placePos = this.getPlaceTarget(target);
         if (this.placePos != null && BlockPlaceUtil.canPlace(this.placePos)) {
             this.shrinkTimer = new SlideUtil(this.shrinkTime.getValue().intValue());
             this.delayTimer.reset();
@@ -115,7 +115,7 @@ extends Module {
         if (ObiPlacer.mc.world.getBlockState(this.placePos).getBlock() == Blocks.FIRE) {
             return;
         }
-        AxisAlignedBB axisAlignedBB = ObiPlacer.mc.world.getBlockState(this.placePos).getSelectedBoundingBox((World)ObiPlacer.mc.world, this.placePos).grow(this.shrinkTimer.easeInQuad() / 2.0 - 1.0);
+        AxisAlignedBB axisAlignedBB = ObiPlacer.mc.world.getBlockState(this.placePos).getSelectedBoundingBox(ObiPlacer.mc.world, this.placePos).grow(this.shrinkTimer.easeInQuad() / 2.0 - 1.0);
         if (this.outline.getValue().booleanValue()) {
             RenderUtil.drawBBBox(axisAlignedBB, this.getColor(), this.outlineAlpha.getValue());
         }
@@ -174,7 +174,7 @@ extends Module {
 
     public static boolean behindWall(BlockPos pos) {
         RayTraceResult result = ObiPlacer.mc.world.rayTraceBlocks(new Vec3d(ObiPlacer.mc.player.posX, ObiPlacer.mc.player.posY + (double)ObiPlacer.mc.player.getEyeHeight(), ObiPlacer.mc.player.posZ), new Vec3d((double)pos.getX() + 0.5, (double)pos.getY() - 0.5, (double)pos.getZ() + 0.5));
-        return (result == null || result.sideHit == null || ObiPlacer.mc.world.rayTraceBlocks(new Vec3d(ObiPlacer.mc.player.posX, ObiPlacer.mc.player.posY + (double)ObiPlacer.mc.player.getEyeHeight(), ObiPlacer.mc.player.posZ), new Vec3d((double)pos.getX() + 0.5, (double)pos.getY(), (double)pos.getZ() + 0.5), false, true, false) != null) && ObiPlacer.mc.player.getDistance((double)pos.getX() + 0.5, (double)pos.getY(), (double)pos.getZ() + 0.5) > (double)ObiPlacer.INSTANCE.wallsRange.getValue().floatValue();
+        return (result == null || result.sideHit == null || ObiPlacer.mc.world.rayTraceBlocks(new Vec3d(ObiPlacer.mc.player.posX, ObiPlacer.mc.player.posY + (double)ObiPlacer.mc.player.getEyeHeight(), ObiPlacer.mc.player.posZ), new Vec3d((double)pos.getX() + 0.5, pos.getY(), (double)pos.getZ() + 0.5), false, true, false) != null) && ObiPlacer.mc.player.getDistance((double)pos.getX() + 0.5, pos.getY(), (double)pos.getZ() + 0.5) > (double)ObiPlacer.INSTANCE.wallsRange.getValue().floatValue();
     }
 
     private BlockPos getPlaceTarget(Entity target) {

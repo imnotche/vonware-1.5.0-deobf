@@ -15,6 +15,6 @@ extends Command {
         if (args.length == 1) {
             Command.sendMessage("Please enter a player name");
         }
-        CoordsCommand.mc.player.connection.sendPacket((Packet)new CPacketChatMessage("/msg " + args[0] + " My coordinates are X: " + Math.round(CoordsCommand.mc.player.posX) + " Y: " + Math.round(CoordsCommand.mc.player.posY) + " Z: " + Math.round(CoordsCommand.mc.player.posZ) + " in the " + (CoordsCommand.mc.player.dimension == 0 ? "OverWorld" : (CoordsCommand.mc.player.dimension == 1 ? "End" : (CoordsCommand.mc.player.dimension == -1 ? "Nether" : "failed to detect dimension")))));
+        CoordsCommand.mc.player.connection.sendPacket(new CPacketChatMessage("/msg " + args[0] + " My coordinates are X: " + Math.round(CoordsCommand.mc.player.posX) + " Y: " + Math.round(CoordsCommand.mc.player.posY) + " Z: " + Math.round(CoordsCommand.mc.player.posZ) + " in the " + (CoordsCommand.mc.player.dimension == 0 ? "OverWorld" : (CoordsCommand.mc.player.dimension == 1 ? "End" : (CoordsCommand.mc.player.dimension == -1 ? "Nether" : "failed to detect dimension")))));
     }
 }

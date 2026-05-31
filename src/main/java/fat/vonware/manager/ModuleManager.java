@@ -339,7 +339,7 @@ extends Feature {
         ArrayList<Module> modulesCategory = new ArrayList<Module>();
         this.modules.forEach(module -> {
             if (module.getCategory() == category) {
-                modulesCategory.add((Module)module);
+                modulesCategory.add(module);
             }
         });
         return modulesCategory;
@@ -350,7 +350,7 @@ extends Feature {
     }
 
     public void onLoad() {
-        this.modules.stream().filter(Module::listening).forEach(arg_0 -> ((EventBus)MinecraftForge.EVENT_BUS).register(arg_0));
+        this.modules.stream().filter(Module::listening).forEach(arg_0 -> MinecraftForge.EVENT_BUS.register(arg_0));
         this.modules.forEach(Module::onLoad);
     }
 
@@ -388,7 +388,7 @@ extends Feature {
     }
 
     public void onUnload() {
-        this.modules.forEach(arg_0 -> ((EventBus)MinecraftForge.EVENT_BUS).unregister(arg_0));
+        this.modules.forEach(arg_0 -> MinecraftForge.EVENT_BUS.unregister(arg_0));
         this.modules.forEach(Module::onUnload);
     }
 

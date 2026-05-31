@@ -116,7 +116,7 @@ extends Module {
             return item;
         }
         boolean inHole = HoleUtil.isHole(PositionUtil.getPosition());
-        if (EntityUtil.getHealth((Entity)Offhand2.mc.player) >= this.getHealth(inHole, gapple, this.gapOverride.getValue())) {
+        if (EntityUtil.getHealth(Offhand2.mc.player) >= this.getHealth(inHole, gapple, this.gapOverride.getValue())) {
             item = !gapple ? this.mode.getValue().getItem() : Items.GOLDEN_APPLE;
         }
         return item;
@@ -126,7 +126,7 @@ extends Module {
         return gapple ? (antigap ? 0.0f : (safe ? this.holeHealth.getValue().floatValue() : this.health.getValue().floatValue())) : (safe ? this.holeHealth.getValue().floatValue() : this.health.getValue().floatValue());
     }
 
-    public static enum OffhandMode {
+    public enum OffhandMode {
         TOTEMS(Items.TOTEM_OF_UNDYING),
         CRYSTALS(Items.END_CRYSTAL),
         GAPPLES(Items.GOLDEN_APPLE),
@@ -135,7 +135,7 @@ extends Module {
 
         private final Item item;
 
-        private OffhandMode(Item item) {
+        OffhandMode(Item item) {
             this.item = item;
         }
 

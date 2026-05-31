@@ -22,7 +22,7 @@ implements Util {
 
     public static void disconnect(String message) {
         if (mc.getConnection() != null) {
-            mc.getConnection().handleDisconnect(new SPacketDisconnect((ITextComponent)new TextComponentString(message)));
+            mc.getConnection().handleDisconnect(new SPacketDisconnect(new TextComponentString(message)));
         }
     }
 

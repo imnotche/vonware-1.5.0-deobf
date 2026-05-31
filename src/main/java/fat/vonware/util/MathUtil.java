@@ -26,7 +26,7 @@ implements Util {
         float f = (float)(MathUtil.mc.player.posX - x);
         float g = (float)(MathUtil.mc.player.posY - y);
         float h = (float)(MathUtil.mc.player.posZ - z);
-        return MathHelper.sqrt((float)(f * f + g * g + h * h));
+        return MathHelper.sqrt(f * f + g * g + h * h);
     }
 
     public static float rad(float angle) {
@@ -54,14 +54,14 @@ implements Util {
         double x = MathUtil.mc.player.posX - posX;
         double y = MathUtil.mc.player.posY - posY;
         double z = MathUtil.mc.player.posY - posZ;
-        return MathHelper.sqrt((double)(x * x + y * y + z * z));
+        return MathHelper.sqrt(x * x + y * y + z * z);
     }
 
     public static double getDistance(Entity entity) {
         double x = MathUtil.mc.player.posX - entity.posX;
         double y = MathUtil.mc.player.posY - entity.posY;
         double z = MathUtil.mc.player.posY - entity.posZ;
-        return MathHelper.sqrt((double)(x * x + y * y + z * z));
+        return MathHelper.sqrt(x * x + y * y + z * z);
     }
 
     public static int clamp(int num, int min, int max) {
@@ -113,7 +113,7 @@ implements Util {
         double difX = to.x - from.x;
         double difY = (to.y - from.y) * -1.0;
         double difZ = to.z - from.z;
-        double dist = MathHelper.sqrt((double)(difX * difX + difZ * difZ));
-        return new float[]{(float)MathHelper.wrapDegrees((double)(Math.toDegrees(Math.atan2(difZ, difX)) - 90.0)), (float)MathHelper.wrapDegrees((double)Math.toDegrees(Math.atan2(difY, dist)))};
+        double dist = MathHelper.sqrt(difX * difX + difZ * difZ);
+        return new float[]{(float)MathHelper.wrapDegrees(Math.toDegrees(Math.atan2(difZ, difX)) - 90.0), (float)MathHelper.wrapDegrees(Math.toDegrees(Math.atan2(difY, dist)))};
     }
 }

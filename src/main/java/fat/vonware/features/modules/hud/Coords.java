@@ -39,17 +39,17 @@ extends HudModule {
         }
         String directionString = this.getDirectionString();
         boolean chatOpen = Coords.mc.ingameGUI.getChatGUI().getChatOpen();
-        float x = ((Float)this.x.getValue()).floatValue();
-        float y = ((Float)this.y.getValue()).floatValue();
+        float x = this.x.getValue().floatValue();
+        float y = this.y.getValue().floatValue();
         if (chatOpen) {
             y -= 12.0f;
         }
         if (this.rotations.getValue().booleanValue()) {
             if (chatOpen) {
-                Vonware.textManager.drawString(this.getInfoColour(false) + "Yaw: " + this.getInfoColour(true) + String.format("%.2f", Float.valueOf(MathHelper.wrapDegrees((float)player.rotationYaw))) + this.getInfoColour(false) + " Pitch: " + this.getInfoColour(true) + String.format("%.2f", Float.valueOf(MathHelper.wrapDegrees((float)player.rotationPitch))), x, y - 10.0f, globalColorInt, true);
+                Vonware.textManager.drawString(this.getInfoColour(false) + "Yaw: " + this.getInfoColour(true) + String.format("%.2f", Float.valueOf(MathHelper.wrapDegrees(player.rotationYaw))) + this.getInfoColour(false) + " Pitch: " + this.getInfoColour(true) + String.format("%.2f", Float.valueOf(MathHelper.wrapDegrees(player.rotationPitch))), x, y - 10.0f, globalColorInt, true);
             } else {
-                Vonware.textManager.drawString(this.getInfoColour(false) + "Yaw: " + this.getInfoColour(true) + String.format("%.2f", Float.valueOf(MathHelper.wrapDegrees((float)player.rotationYaw))), x, y - 20.0f, globalColorInt, true);
-                Vonware.textManager.drawString(this.getInfoColour(false) + "Pitch: " + this.getInfoColour(true) + String.format("%.2f", Float.valueOf(MathHelper.wrapDegrees((float)player.rotationPitch))), x, y - 10.0f, globalColorInt, true);
+                Vonware.textManager.drawString(this.getInfoColour(false) + "Yaw: " + this.getInfoColour(true) + String.format("%.2f", Float.valueOf(MathHelper.wrapDegrees(player.rotationYaw))), x, y - 20.0f, globalColorInt, true);
+                Vonware.textManager.drawString(this.getInfoColour(false) + "Pitch: " + this.getInfoColour(true) + String.format("%.2f", Float.valueOf(MathHelper.wrapDegrees(player.rotationPitch))), x, y - 10.0f, globalColorInt, true);
             }
         }
         if (dir = this.direction.getValue().booleanValue()) {
@@ -96,14 +96,14 @@ extends HudModule {
         return TextFormatting.RESET.toString();
     }
 
-    public static enum Brackets {
+    public enum Brackets {
         WHITE(TextFormatting.WHITE.toString()),
         GRAY(TextFormatting.GRAY.toString()),
         DARK_GRAY(TextFormatting.DARK_GRAY.toString());
 
         final String s;
 
-        private Brackets(String s) {
+        Brackets(String s) {
             this.s = s;
         }
 

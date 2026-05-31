@@ -33,7 +33,7 @@ public class MixinWorld {
         Color color;
         CustomSky CUSTOM_SKY = Vonware.moduleManager.getModuleByClass(CustomSky.class);
         if (CUSTOM_SKY.isEnabled() && CUSTOM_SKY.sky.getValue().booleanValue() && (color = CUSTOM_SKY.getSkyColor()) != null) {
-            cir.setReturnValue(new Vec3d((double)((float)color.getRed() / 255.0f), (double)((float)color.getGreen() / 255.0f), (double)((float)color.getBlue() / 255.0f)));
+            cir.setReturnValue(new Vec3d((float)color.getRed() / 255.0f, (float)color.getGreen() / 255.0f, (float)color.getBlue() / 255.0f));
         }
     }
 }

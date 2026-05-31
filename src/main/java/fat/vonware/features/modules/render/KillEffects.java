@@ -49,7 +49,7 @@ extends Module {
                 if (this.lightning.getValue().booleanValue()) {
                     i.set(0);
                     while (i.get() < this.amount.getValue()) {
-                        KillEffects.mc.world.spawnEntity((Entity)new EntityLightningBolt((World)KillEffects.mc.world, entity.posX, entity.posY, entity.posZ, true));
+                        KillEffects.mc.world.spawnEntity(new EntityLightningBolt(KillEffects.mc.world, entity.posX, entity.posY, entity.posZ, true));
                         i.incrementAndGet();
                     }
                 }
@@ -60,7 +60,7 @@ extends Module {
                         j.incrementAndGet();
                     }
                 }
-                this.playersDead.add((EntityPlayer)entity);
+                this.playersDead.add(entity);
             }
         });
     }

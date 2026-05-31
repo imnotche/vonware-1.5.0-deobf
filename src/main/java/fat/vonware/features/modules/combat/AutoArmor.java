@@ -118,8 +118,8 @@ extends Module {
             int slot4;
             ItemStack helm;
             PacketXP packetExp = PacketXP.INSTANCE;
-            boolean throwingExp = InventoryUtil.holdingItem(ItemExpBottle.class) && AutoArmor.mc.gameSettings.keyBindUseItem.isKeyDown() || packetExp.mode.getValue() == PacketXP.Mode.Key && packetExp.isOn() && ((Bind)packetExp.bind.getValue()).getKey() != -1 || packetExp.isOn() && packetExp.mode.getValue() == PacketXP.Mode.MiddleClick && Mouse.isButtonDown((int)2);
-            if (this.autoMend.getValue().booleanValue() && throwingExp && (this.isSafe() || EntityUtil.isSafe((Entity)AutoArmor.mc.player, 1, false))) {
+            boolean throwingExp = InventoryUtil.holdingItem(ItemExpBottle.class) && AutoArmor.mc.gameSettings.keyBindUseItem.isKeyDown() || packetExp.mode.getValue() == PacketXP.Mode.Key && packetExp.isOn() && packetExp.bind.getValue().getKey() != -1 || packetExp.isOn() && packetExp.mode.getValue() == PacketXP.Mode.MiddleClick && Mouse.isButtonDown(2);
+            if (this.autoMend.getValue().booleanValue() && throwingExp && (this.isSafe() || EntityUtil.isSafe(AutoArmor.mc.player, 1, false))) {
                 ItemStack helm2 = AutoArmor.mc.player.inventoryContainer.getSlot(5).getStack();
                 if (!helm2.isEmpty && EntityUtil.getDamagePercent(helm2) >= this.helmetThreshold.getValue()) {
                     this.takeOffSlot(5);
@@ -198,9 +198,9 @@ extends Module {
                     this.elytraTimer.reset();
                 }
             } else if (!this.elytraOn && chest3.getItem() == Items.ELYTRA && this.elytraTimer.passedMs(500L) && this.queuedTaskList.isEmpty()) {
-                int slot5 = InventoryUtil.findItemInventorySlot((Item)Items.DIAMOND_CHESTPLATE, false, this.XCarry.getValue());
-                if (slot5 == -1 && (slot5 = InventoryUtil.findItemInventorySlot((Item)Items.IRON_CHESTPLATE, false, this.XCarry.getValue())) == -1 && (slot5 = InventoryUtil.findItemInventorySlot((Item)Items.GOLDEN_CHESTPLATE, false, this.XCarry.getValue())) == -1 && (slot5 = InventoryUtil.findItemInventorySlot((Item)Items.CHAINMAIL_CHESTPLATE, false, this.XCarry.getValue())) == -1) {
-                    slot5 = InventoryUtil.findItemInventorySlot((Item)Items.LEATHER_CHESTPLATE, false, this.XCarry.getValue());
+                int slot5 = InventoryUtil.findItemInventorySlot(Items.DIAMOND_CHESTPLATE, false, this.XCarry.getValue());
+                if (slot5 == -1 && (slot5 = InventoryUtil.findItemInventorySlot(Items.IRON_CHESTPLATE, false, this.XCarry.getValue())) == -1 && (slot5 = InventoryUtil.findItemInventorySlot(Items.GOLDEN_CHESTPLATE, false, this.XCarry.getValue())) == -1 && (slot5 = InventoryUtil.findItemInventorySlot(Items.CHAINMAIL_CHESTPLATE, false, this.XCarry.getValue())) == -1) {
+                    slot5 = InventoryUtil.findItemInventorySlot(Items.LEATHER_CHESTPLATE, false, this.XCarry.getValue());
                 }
                 if (slot5 != -1) {
                     this.queuedTaskList.add(new InventoryUtil.QueuedTask(slot5));
@@ -282,6 +282,6 @@ extends Module {
 
     private boolean isSafe() {
         EntityPlayer closest = EntityUtil.getClosestEnemy(this.closestEnemy.getValue().intValue());
-        return closest == null || AutoArmor.mc.player.getDistanceSq((Entity)closest) >= MathUtil.square(this.closestEnemy.getValue().intValue());
+        return closest == null || AutoArmor.mc.player.getDistanceSq(closest) >= MathUtil.square(this.closestEnemy.getValue().intValue());
     }
 }

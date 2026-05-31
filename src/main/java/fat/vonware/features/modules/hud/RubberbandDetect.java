@@ -51,7 +51,7 @@ extends HudModule {
             float elapsedTime = (float)this.rubberbandTimer.getPassedTimeMs() / 1000.0f;
             String displayMessage = String.format("%s (%.1f seconds)", message, Float.valueOf(elapsedTime));
             int gradientColor = this.getGradientColor(this.gradientColors);
-            Vonware.textManager.drawStringWithShadow(displayMessage, ((Float)this.x.getValue()).floatValue(), ((Float)this.y.getValue()).floatValue(), this.applyAlphaToColor(gradientColor, this.fadeAlpha));
+            Vonware.textManager.drawStringWithShadow(displayMessage, this.x.getValue().floatValue(), this.y.getValue().floatValue(), this.applyAlphaToColor(gradientColor, this.fadeAlpha));
             if (elapsedTime > 0.5f) {
                 this.fadeAlpha = 1.0f - (elapsedTime - 0.5f) * 2.0f;
                 if (this.fadeAlpha <= 0.0f) {

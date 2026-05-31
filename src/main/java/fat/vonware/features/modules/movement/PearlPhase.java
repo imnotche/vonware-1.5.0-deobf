@@ -68,9 +68,9 @@ extends Module {
 
     private void throwPearl() {
         if (PearlPhase.mc.player.getHeldItem(EnumHand.MAIN_HAND).getItem() == Items.ENDER_PEARL) {
-            PearlPhase.mc.playerController.processRightClick((EntityPlayer)PearlPhase.mc.player, (World)PearlPhase.mc.world, EnumHand.MAIN_HAND);
+            PearlPhase.mc.playerController.processRightClick(PearlPhase.mc.player, PearlPhase.mc.world, EnumHand.MAIN_HAND);
         } else if (PearlPhase.mc.player.getHeldItem(EnumHand.OFF_HAND).getItem() == Items.ENDER_PEARL) {
-            PearlPhase.mc.playerController.processRightClick((EntityPlayer)PearlPhase.mc.player, (World)PearlPhase.mc.world, EnumHand.OFF_HAND);
+            PearlPhase.mc.playerController.processRightClick(PearlPhase.mc.player, PearlPhase.mc.world, EnumHand.OFF_HAND);
         } else {
             Command.sendSilentMessage("No ender pearl found in hand.");
         }
@@ -108,15 +108,15 @@ extends Module {
         return -1;
     }
 
-    public static enum RotationMode {
+    public enum RotationMode {
         Packet,
-        Vanilla;
+        Vanilla
 
     }
 
-    public static enum SwitchMode {
+    public enum SwitchMode {
         Silent,
-        Vanilla;
+        Vanilla
 
     }
 }

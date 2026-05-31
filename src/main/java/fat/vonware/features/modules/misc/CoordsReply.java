@@ -29,7 +29,7 @@ extends Module {
         if (CoordsReply.fullNullCheck() || this.isDisabled()) {
             return;
         }
-        if (e.getPacket() instanceof SPacketChat && ((unformatted = (p = (SPacketChat)e.getPacket()).getChatComponent().getUnformattedText()).contains("says: ") || unformatted.contains("whispers: "))) {
+        if (e.getPacket() instanceof SPacketChat && ((unformatted = (p = e.getPacket()).getChatComponent().getUnformattedText()).contains("says: ") || unformatted.contains("whispers: "))) {
             String ign = unformatted.split(" ")[0];
             if (CoordsReply.mc.player.getName().equals(ign) || !Vonware.friendManager.isFriend(ign) || MathUtil.getDistance(CoordsReply.mc.player.posX, CoordsReply.mc.player.posY, CoordsReply.mc.player.posZ) > (double)this.maxDistance.getValue().intValue()) {
                 return;

@@ -41,7 +41,7 @@ public class Hole {
     }
 
     public String toString() {
-        return "Hole(" + this.first + ", " + this.second + ", " + (Object)((Object)this.safety) + ")";
+        return "Hole(" + this.first + ", " + this.second + ", " + this.safety + ")";
     }
 
     public boolean equals(Object obj) {
@@ -56,6 +56,6 @@ public class Hole {
     }
 
     public int hashCode() {
-        return new HashCodeBuilder(17, 31).append((Object)this.first).append((Object)this.first).append((Object)this.safety).toHashCode();
+        return new HashCodeBuilder(17, 31).append(this.first).append(this.first).append(this.safety).toHashCode();
     }
 }

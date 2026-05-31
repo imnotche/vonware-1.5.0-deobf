@@ -16,7 +16,7 @@ implements Util {
 
     public static void drawNameTagRect(float left, float top, float right, float bottom, int color, int border, float width) {
         Render2DMethods.quickDrawRect(left, top, right, bottom, color, false);
-        GL11.glLineWidth((float)width);
+        GL11.glLineWidth(width);
         Render2DMethods.quickDrawRect(left, top, right, bottom, border, true);
     }
 
@@ -29,12 +29,12 @@ implements Util {
         BufferBuilder bufferbuilder = tessellator.getBuffer();
         GlStateManager.enableBlend();
         GlStateManager.disableTexture2D();
-        GlStateManager.tryBlendFuncSeparate((int)770, (int)771, (int)1, (int)0);
+        GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);
         bufferbuilder.begin(line ? 2 : 7, DefaultVertexFormats.POSITION_COLOR);
-        bufferbuilder.pos((double)x, (double)y2, 0.0).color(r, g, b, a).endVertex();
-        bufferbuilder.pos((double)x2, (double)y2, 0.0).color(r, g, b, a).endVertex();
-        bufferbuilder.pos((double)x2, (double)y, 0.0).color(r, g, b, a).endVertex();
-        bufferbuilder.pos((double)x, (double)y, 0.0).color(r, g, b, a).endVertex();
+        bufferbuilder.pos(x, y2, 0.0).color(r, g, b, a).endVertex();
+        bufferbuilder.pos(x2, y2, 0.0).color(r, g, b, a).endVertex();
+        bufferbuilder.pos(x2, y, 0.0).color(r, g, b, a).endVertex();
+        bufferbuilder.pos(x, y, 0.0).color(r, g, b, a).endVertex();
         tessellator.draw();
         GlStateManager.disableBlend();
         GlStateManager.enableTexture2D();
@@ -52,16 +52,16 @@ implements Util {
         float blue = (float)(color & 0xFF) / 255.0f;
         GlStateManager.enableBlend();
         GlStateManager.disableTexture2D();
-        GlStateManager.tryBlendFuncSeparate((GlStateManager.SourceFactor)GlStateManager.SourceFactor.SRC_ALPHA, (GlStateManager.DestFactor)GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, (GlStateManager.SourceFactor)GlStateManager.SourceFactor.ONE, (GlStateManager.DestFactor)GlStateManager.DestFactor.ZERO);
-        GL11.glLineWidth((float)lineWidth);
+        GlStateManager.tryBlendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
+        GL11.glLineWidth(lineWidth);
         BufferBuilder builder = tessellator.getBuffer();
         builder.begin(7, DefaultVertexFormats.POSITION_COLOR);
-        builder.pos((double)x, (double)y1, 0.0).color(red, green, blue, alpha).endVertex();
-        builder.pos((double)x1, (double)y1, 0.0).color(red, green, blue, alpha).endVertex();
-        builder.pos((double)x1, (double)y, 0.0).color(red, green, blue, alpha).endVertex();
-        builder.pos((double)x, (double)y, 0.0).color(red, green, blue, alpha).endVertex();
+        builder.pos(x, y1, 0.0).color(red, green, blue, alpha).endVertex();
+        builder.pos(x1, y1, 0.0).color(red, green, blue, alpha).endVertex();
+        builder.pos(x1, y, 0.0).color(red, green, blue, alpha).endVertex();
+        builder.pos(x, y, 0.0).color(red, green, blue, alpha).endVertex();
         tessellator.draw();
-        GL11.glLineWidth((float)1.0f);
+        GL11.glLineWidth(1.0f);
         GlStateManager.enableTexture2D();
         GlStateManager.disableBlend();
     }
@@ -73,13 +73,13 @@ implements Util {
         float blue = (float)(color & 0xFF) / 255.0f;
         GlStateManager.enableBlend();
         GlStateManager.disableTexture2D();
-        GlStateManager.tryBlendFuncSeparate((GlStateManager.SourceFactor)GlStateManager.SourceFactor.SRC_ALPHA, (GlStateManager.DestFactor)GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, (GlStateManager.SourceFactor)GlStateManager.SourceFactor.ONE, (GlStateManager.DestFactor)GlStateManager.DestFactor.ZERO);
+        GlStateManager.tryBlendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
         BufferBuilder builder = tessellator.getBuffer();
         builder.begin(7, DefaultVertexFormats.POSITION_COLOR);
-        builder.pos((double)x, (double)y1, 0.0).color(red, green, blue, alpha).endVertex();
-        builder.pos((double)x1, (double)y1, 0.0).color(red, green, blue, alpha).endVertex();
-        builder.pos((double)x1, (double)y, 0.0).color(red, green, blue, alpha).endVertex();
-        builder.pos((double)x, (double)y, 0.0).color(red, green, blue, alpha).endVertex();
+        builder.pos(x, y1, 0.0).color(red, green, blue, alpha).endVertex();
+        builder.pos(x1, y1, 0.0).color(red, green, blue, alpha).endVertex();
+        builder.pos(x1, y, 0.0).color(red, green, blue, alpha).endVertex();
+        builder.pos(x, y, 0.0).color(red, green, blue, alpha).endVertex();
         tessellator.draw();
         GlStateManager.enableTexture2D();
         GlStateManager.disableBlend();
@@ -88,10 +88,10 @@ implements Util {
     public static void drawRect(float x, float y, float x1, float y1) {
         BufferBuilder builder = tessellator.getBuffer();
         builder.begin(7, DefaultVertexFormats.POSITION);
-        builder.pos((double)x, (double)y1, 0.0).endVertex();
-        builder.pos((double)x1, (double)y1, 0.0).endVertex();
-        builder.pos((double)x1, (double)y, 0.0).endVertex();
-        builder.pos((double)x, (double)y, 0.0).endVertex();
+        builder.pos(x, y1, 0.0).endVertex();
+        builder.pos(x1, y1, 0.0).endVertex();
+        builder.pos(x1, y, 0.0).endVertex();
+        builder.pos(x, y, 0.0).endVertex();
         tessellator.draw();
     }
 
@@ -105,44 +105,44 @@ implements Util {
 
     public static void drawBorderedRect(float x, float y, float x1, float y1, int insideC, int borderC) {
         Render2DMethods.enableGL2D();
-        GL11.glScalef((float)0.5f, (float)0.5f, (float)0.5f);
+        GL11.glScalef(0.5f, 0.5f, 0.5f);
         Render2DMethods.drawVLine(x *= 2.0f, y *= 2.0f, (y1 *= 2.0f) - 1.0f, borderC);
         Render2DMethods.drawVLine((x1 *= 2.0f) - 1.0f, y, y1, borderC);
         Render2DMethods.drawHLine(x, x1 - 1.0f, y, borderC);
         Render2DMethods.drawHLine(x, x1 - 2.0f, y1 - 1.0f, borderC);
         Render2DMethods.drawRect(x + 1.0f, y + 1.0f, x1 - 1.0f, y1 - 1.0f, insideC);
-        GL11.glScalef((float)2.0f, (float)2.0f, (float)2.0f);
+        GL11.glScalef(2.0f, 2.0f, 2.0f);
         Render2DMethods.disableGL2D();
     }
 
     public static void disableGL2D(boolean ignored) {
-        GL11.glEnable((int)3553);
-        GL11.glDisable((int)3042);
-        GL11.glEnable((int)2929);
-        GL11.glDisable((int)2848);
-        GL11.glHint((int)3154, (int)4352);
-        GL11.glHint((int)3155, (int)4352);
+        GL11.glEnable(3553);
+        GL11.glDisable(3042);
+        GL11.glEnable(2929);
+        GL11.glDisable(2848);
+        GL11.glHint(3154, 4352);
+        GL11.glHint(3155, 4352);
     }
 
     public static void enableGL2D(boolean ignored) {
-        GL11.glDisable((int)2929);
-        GL11.glEnable((int)3042);
-        GL11.glDisable((int)3553);
-        GL11.glBlendFunc((int)770, (int)771);
-        GL11.glDepthMask((boolean)true);
-        GL11.glEnable((int)2848);
-        GL11.glHint((int)3154, (int)4354);
-        GL11.glHint((int)3155, (int)4354);
+        GL11.glDisable(2929);
+        GL11.glEnable(3042);
+        GL11.glDisable(3553);
+        GL11.glBlendFunc(770, 771);
+        GL11.glDepthMask(true);
+        GL11.glEnable(2848);
+        GL11.glHint(3154, 4354);
+        GL11.glHint(3155, 4354);
     }
 
     public static void drawRect(float x, float y, float x1, float y1, int color, int ignored) {
         Render2DMethods.enableGL2D(false);
         Render2DMethods.glColor(color);
-        GL11.glBegin((int)7);
-        GL11.glVertex2f((float)x, (float)y1);
-        GL11.glVertex2f((float)x1, (float)y1);
-        GL11.glVertex2f((float)x1, (float)y);
-        GL11.glVertex2f((float)x, (float)y);
+        GL11.glBegin(7);
+        GL11.glVertex2f(x, y1);
+        GL11.glVertex2f(x1, y1);
+        GL11.glVertex2f(x1, y);
+        GL11.glVertex2f(x, y);
         GL11.glEnd();
         Render2DMethods.disableGL2D(false);
     }
@@ -150,7 +150,7 @@ implements Util {
     public static void enableGL2D() {
         GlStateManager.enableBlend();
         GlStateManager.disableTexture2D();
-        GlStateManager.tryBlendFuncSeparate((GlStateManager.SourceFactor)GlStateManager.SourceFactor.SRC_ALPHA, (GlStateManager.DestFactor)GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, (GlStateManager.SourceFactor)GlStateManager.SourceFactor.ONE, (GlStateManager.DestFactor)GlStateManager.DestFactor.ZERO);
+        GlStateManager.tryBlendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
     }
 
     public static void disableGL2D() {
@@ -169,23 +169,23 @@ implements Util {
         float blue2 = (float)(bottomColor & 0xFF) / 255.0f;
         GlStateManager.enableBlend();
         GlStateManager.disableTexture2D();
-        GlStateManager.tryBlendFuncSeparate((GlStateManager.SourceFactor)GlStateManager.SourceFactor.SRC_ALPHA, (GlStateManager.DestFactor)GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, (GlStateManager.SourceFactor)GlStateManager.SourceFactor.ONE, (GlStateManager.DestFactor)GlStateManager.DestFactor.ZERO);
-        GlStateManager.shadeModel((int)7425);
+        GlStateManager.tryBlendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
+        GlStateManager.shadeModel(7425);
         BufferBuilder builder = tessellator.getBuffer();
         builder.begin(7, DefaultVertexFormats.POSITION_COLOR);
         if (sideways) {
-            builder.pos((double)left, (double)top, 0.0).color(red, green, blue, alpha).endVertex();
-            builder.pos((double)left, (double)bottom, 0.0).color(red, green, blue, alpha).endVertex();
-            builder.pos((double)right, (double)bottom, 0.0).color(red2, green2, blue2, alpha2).endVertex();
-            builder.pos((double)right, (double)top, 0.0).color(red2, green2, blue2, alpha2).endVertex();
+            builder.pos(left, top, 0.0).color(red, green, blue, alpha).endVertex();
+            builder.pos(left, bottom, 0.0).color(red, green, blue, alpha).endVertex();
+            builder.pos(right, bottom, 0.0).color(red2, green2, blue2, alpha2).endVertex();
+            builder.pos(right, top, 0.0).color(red2, green2, blue2, alpha2).endVertex();
         } else {
-            builder.pos((double)right, (double)top, 0.0).color(red, green, blue, alpha).endVertex();
-            builder.pos((double)left, (double)top, 0.0).color(red, green, blue, alpha).endVertex();
-            builder.pos((double)left, (double)bottom, 0.0).color(red2, green2, blue2, alpha2).endVertex();
-            builder.pos((double)right, (double)bottom, 0.0).color(red2, green2, blue2, alpha2).endVertex();
+            builder.pos(right, top, 0.0).color(red, green, blue, alpha).endVertex();
+            builder.pos(left, top, 0.0).color(red, green, blue, alpha).endVertex();
+            builder.pos(left, bottom, 0.0).color(red2, green2, blue2, alpha2).endVertex();
+            builder.pos(right, bottom, 0.0).color(red2, green2, blue2, alpha2).endVertex();
         }
         tessellator.draw();
-        GlStateManager.shadeModel((int)7424);
+        GlStateManager.shadeModel(7424);
         GlStateManager.enableTexture2D();
         GlStateManager.disableBlend();
     }
@@ -195,8 +195,8 @@ implements Util {
         GlStateManager.disableTexture2D();
         GlStateManager.enableBlend();
         GlStateManager.disableAlpha();
-        GlStateManager.tryBlendFuncSeparate((GlStateManager.SourceFactor)GlStateManager.SourceFactor.SRC_ALPHA, (GlStateManager.DestFactor)GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, (GlStateManager.SourceFactor)GlStateManager.SourceFactor.ONE, (GlStateManager.DestFactor)GlStateManager.DestFactor.ZERO);
-        GlStateManager.shadeModel((int)7425);
+        GlStateManager.tryBlendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
+        GlStateManager.shadeModel(7425);
         Render2DMethods.drawVGradientRect((int)x, (int)y, (int)x1, (int)(y + (y1 - y) / 2.0), color, ColorUtil.changeAlpha(new Color(color), 0).getRGB());
         Render2DMethods.drawVGradientRect((int)x, (int)(y + (y1 - y) / 2.0), (int)x1, (int)y1, color, ColorUtil.changeAlpha(new Color(color), 0).getRGB());
         int radius = (int)((y1 - y) / 2.0);
@@ -204,7 +204,7 @@ implements Util {
         Render2DMethods.drawPolygonPart(x, y + (y1 - y) / 2.0, radius, 1, color, ColorUtil.changeAlpha(new Color(color), 0).getRGB());
         Render2DMethods.drawPolygonPart(x1, y + (y1 - y) / 2.0, radius, 2, color, ColorUtil.changeAlpha(new Color(color), 0).getRGB());
         Render2DMethods.drawPolygonPart(x1, y + (y1 - y) / 2.0, radius, 3, color, ColorUtil.changeAlpha(new Color(color), 0).getRGB());
-        GlStateManager.shadeModel((int)7424);
+        GlStateManager.shadeModel(7424);
         GlStateManager.disableBlend();
         GlStateManager.enableAlpha();
         GlStateManager.enableTexture2D();
@@ -222,17 +222,17 @@ implements Util {
         GlStateManager.disableTexture2D();
         GlStateManager.enableBlend();
         GlStateManager.disableAlpha();
-        GlStateManager.tryBlendFuncSeparate((GlStateManager.SourceFactor)GlStateManager.SourceFactor.SRC_ALPHA, (GlStateManager.DestFactor)GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, (GlStateManager.SourceFactor)GlStateManager.SourceFactor.ONE, (GlStateManager.DestFactor)GlStateManager.DestFactor.ZERO);
-        GlStateManager.shadeModel((int)7425);
+        GlStateManager.tryBlendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
+        GlStateManager.shadeModel(7425);
         Tessellator tessellator = Tessellator.getInstance();
         BufferBuilder bufferbuilder = tessellator.getBuffer();
         bufferbuilder.begin(7, DefaultVertexFormats.POSITION_COLOR);
-        bufferbuilder.pos((double)right, (double)top, 0.0).color(f2, f3, f4, f).endVertex();
-        bufferbuilder.pos((double)left, (double)top, 0.0).color(f2, f3, f4, f).endVertex();
-        bufferbuilder.pos((double)left, (double)bottom, 0.0).color(f6, f7, f8, f5).endVertex();
-        bufferbuilder.pos((double)right, (double)bottom, 0.0).color(f6, f7, f8, f5).endVertex();
+        bufferbuilder.pos(right, top, 0.0).color(f2, f3, f4, f).endVertex();
+        bufferbuilder.pos(left, top, 0.0).color(f2, f3, f4, f).endVertex();
+        bufferbuilder.pos(left, bottom, 0.0).color(f6, f7, f8, f5).endVertex();
+        bufferbuilder.pos(right, bottom, 0.0).color(f6, f7, f8, f5).endVertex();
         tessellator.draw();
-        GlStateManager.shadeModel((int)7424);
+        GlStateManager.shadeModel(7424);
         GlStateManager.disableBlend();
         GlStateManager.enableAlpha();
         GlStateManager.enableTexture2D();
@@ -250,8 +250,8 @@ implements Util {
         GlStateManager.disableTexture2D();
         GlStateManager.enableBlend();
         GlStateManager.disableAlpha();
-        GlStateManager.tryBlendFuncSeparate((GlStateManager.SourceFactor)GlStateManager.SourceFactor.SRC_ALPHA, (GlStateManager.DestFactor)GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, (GlStateManager.SourceFactor)GlStateManager.SourceFactor.ONE, (GlStateManager.DestFactor)GlStateManager.DestFactor.ZERO);
-        GlStateManager.shadeModel((int)7425);
+        GlStateManager.tryBlendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
+        GlStateManager.shadeModel(7425);
         Tessellator tessellator = Tessellator.getInstance();
         BufferBuilder bufferbuilder = tessellator.getBuffer();
         bufferbuilder.begin(6, DefaultVertexFormats.POSITION_COLOR);
@@ -261,7 +261,7 @@ implements Util {
             bufferbuilder.pos(x + Math.sin(angle) * (double)radius, y + Math.cos(angle) * (double)radius, 0.0).color(red2, green2, blue2, alpha2).endVertex();
         }
         tessellator.draw();
-        GlStateManager.shadeModel((int)7424);
+        GlStateManager.shadeModel(7424);
         GlStateManager.disableBlend();
         GlStateManager.enableAlpha();
         GlStateManager.enableTexture2D();
@@ -286,6 +286,6 @@ implements Util {
     }
 
     public static void glColor(int hex) {
-        GL11.glColor4f((float)((float)(hex >> 24 & 0xFF) / 255.0f), (float)((float)(hex >> 8 & 0xFF) / 255.0f), (float)((float)(hex & 0xFF) / 255.0f), (float)((float)(hex >> 24 & 0xFF) / 255.0f));
+        GL11.glColor4f((float)(hex >> 24 & 0xFF) / 255.0f, (float)(hex >> 8 & 0xFF) / 255.0f, (float)(hex & 0xFF) / 255.0f, (float)(hex >> 24 & 0xFF) / 255.0f);
     }
 }

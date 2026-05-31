@@ -40,8 +40,8 @@ extends HudModule {
             this.rect.setX(522.0f);
             this.rect.setY(440.0f);
         } else {
-            this.rect.setX(((Float)this.x.getValue()).floatValue());
-            this.rect.setY(((Float)this.y.getValue()).floatValue());
+            this.rect.setX(this.x.getValue().floatValue());
+            this.rect.setY(this.y.getValue().floatValue());
         }
         Color color = this.mode.getValue() == ColorMode.CUSTOM ? new Color(this.red.getValue(), this.green.getValue(), this.blue.getValue()) : Global.getGlobalColor();
         if (this.rectangle.getValue().booleanValue()) {
@@ -54,7 +54,7 @@ extends HudModule {
         GlStateManager.pushMatrix();
         RenderHelper.enableGUIStandardItemLighting();
         for (int i = 0; i < 27; ++i) {
-            ItemStack stack = (ItemStack)InventoryPreview.mc.player.inventory.mainInventory.get(i + 9);
+            ItemStack stack = InventoryPreview.mc.player.inventory.mainInventory.get(i + 9);
             int itemPosX = (int)(this.rect.getX() + (float)(i % 9 * 16));
             int itemPosY = (int)(this.rect.getY() + (float)(i / 9 * 16));
             mc.getRenderItem().renderItemAndEffectIntoGUI(stack, itemPosX, itemPosY);
@@ -65,9 +65,9 @@ extends HudModule {
         GlStateManager.popMatrix();
     }
 
-    public static enum ColorMode {
+    public enum ColorMode {
         CUSTOM,
-        GLOBAL;
+        GLOBAL
 
     }
 }

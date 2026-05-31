@@ -46,8 +46,8 @@ extends HudModule {
     @Override
     @SubscribeEvent
     public void onRender2D(Render2DEvent event) {
-        this.rect.setX(((Float)this.x.getValue()).floatValue());
-        this.rect.setY(((Float)this.y.getValue()).floatValue());
+        this.rect.setX(this.x.getValue().floatValue());
+        this.rect.setY(this.y.getValue().floatValue());
         if (this.autoPosition.getValue().booleanValue()) {
             this.rect.setX(1.0f);
             this.rect.setY(25.0f);
@@ -62,15 +62,15 @@ extends HudModule {
         for (EntityPlayer entityPlayer : playersList) {
             if (entityPlayer == null || entityPlayer == TextRadar.mc.player || entityPlayer.isDead) continue;
             String playerName = entityPlayer.getName();
-            int health = (int)EntityUtil.getHealth((Entity)entityPlayer);
+            int health = (int)EntityUtil.getHealth(entityPlayer);
             String hpStr = this.health.getValue() != false ? TRUtil.getHealthColor(health) + health : "";
-            float distance = TextRadar.mc.player.getDistance((Entity)entityPlayer);
+            float distance = TextRadar.mc.player.getDistance(entityPlayer);
             String distStr = this.distance.getValue() != false ? TextFormatting.GRAY + "[" + TRUtil.getDistanceColor(distance) + (int)distance + "m" + TextFormatting.GRAY + "] " : "";
             String pops = "";
             HashMap<String, Integer> registry = PopCounter.TotemPopContainer;
             pops = pops + (this.pops.getValue().booleanValue() ? (registry.containsKey(entityPlayer.getName()) ? " -" + registry.get(entityPlayer.getName()) : "") : "");
             String radarStr = distStr + TextFormatting.RESET + (Vonware.friendManager.isFriend(playerName) ? TextFormatting.AQUA : "") + playerName + " " + hpStr + TextFormatting.WHITE + pops;
-            players.put(radarStr, (int)TextRadar.mc.player.getDistance((Entity)entityPlayer));
+            players.put(radarStr, (int)TextRadar.mc.player.getDistance(entityPlayer));
         }
         if (players.isEmpty()) {
             return;
@@ -83,9 +83,9 @@ extends HudModule {
         }
     }
 
-    public static enum ColorMode {
+    public enum ColorMode {
         CUSTOM,
-        GLOBAL;
+        GLOBAL
 
     }
 }

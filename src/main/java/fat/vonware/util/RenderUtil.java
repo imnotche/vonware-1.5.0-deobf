@@ -42,18 +42,18 @@ implements Util {
             return;
         }
         GlStateManager.pushMatrix();
-        RenderUtil.glBillboardDistanceScaled((float)pos.getX() + 0.5f, (float)pos.getY() + 0.5f, (float)pos.getZ() + 0.5f, (EntityPlayer)RenderUtil.mc.player, 1.0f);
+        RenderUtil.glBillboardDistanceScaled((float)pos.getX() + 0.5f, (float)pos.getY() + 0.5f, (float)pos.getZ() + 0.5f, RenderUtil.mc.player, 1.0f);
         GlStateManager.disableDepth();
-        GlStateManager.translate((double)(-((double)Vonware.textManager.getStringWidth(text) / 2.0)), (double)0.0, (double)0.0);
+        GlStateManager.translate(-((double)Vonware.textManager.getStringWidth(text) / 2.0), 0.0, 0.0);
         this.customFont.drawString(text, 0.0, 0.0, ColorUtil.toRGBA(color), true);
         GlStateManager.popMatrix();
     }
 
     public static void drawText(BlockPos pos, String text) {
         GlStateManager.pushMatrix();
-        RenderUtil.glBillboardDistanceScaled((float)pos.getX() + 0.5f, (float)pos.getY() + 0.5f, (float)pos.getZ() + 0.5f, (EntityPlayer)RenderUtil.mc.player, 1.0f);
+        RenderUtil.glBillboardDistanceScaled((float)pos.getX() + 0.5f, (float)pos.getY() + 0.5f, (float)pos.getZ() + 0.5f, RenderUtil.mc.player, 1.0f);
         GlStateManager.disableDepth();
-        GlStateManager.translate((double)(-((double)Vonware.textManager.getStringWidth(text) / 2.0)), (double)0.0, (double)0.0);
+        GlStateManager.translate(-((double)Vonware.textManager.getStringWidth(text) / 2.0), 0.0, 0.0);
         Vonware.textManager.drawStringWithShadow(text, 0.0f, 0.0f, -5592406);
         GlStateManager.popMatrix();
     }
@@ -94,12 +94,12 @@ implements Util {
         GlStateManager.pushMatrix();
         RenderHelper.enableStandardItemLighting();
         GlStateManager.enablePolygonOffset();
-        GlStateManager.doPolygonOffset((float)1.0f, (float)-1500000.0f);
+        GlStateManager.doPolygonOffset(1.0f, -1500000.0f);
         GlStateManager.disableLighting();
-        GlStateManager.translate((float)((float)x), (float)((float)y + 1.4f), (float)((float)z));
-        GlStateManager.rotate((float)(-RenderUtil.mc.getRenderManager().playerViewY), (float)0.0f, (float)1.0f, (float)0.0f);
-        GlStateManager.rotate((float)RenderUtil.mc.getRenderManager().playerViewX, (float)(RenderUtil.mc.gameSettings.thirdPersonView == 2 ? -1.0f : 1.0f), (float)0.0f, (float)0.0f);
-        GlStateManager.scale((double)-0.027999999999999997, (double)-0.027999999999999997, (double)0.027999999999999997);
+        GlStateManager.translate((float)x, (float)y + 1.4f, (float)z);
+        GlStateManager.rotate(-RenderUtil.mc.getRenderManager().playerViewY, 0.0f, 1.0f, 0.0f);
+        GlStateManager.rotate(RenderUtil.mc.getRenderManager().playerViewX, RenderUtil.mc.gameSettings.thirdPersonView == 2 ? -1.0f : 1.0f, 0.0f, 0.0f);
+        GlStateManager.scale(-0.027999999999999997, -0.027999999999999997, 0.027999999999999997);
         GlStateManager.disableDepth();
         Vonware.textManager.drawMCString(text2, -width, -(Vonware.textManager.getFontHeight() - 1), ColorUtil.toRGBA(color), true);
         GlStateManager.enableDepth();
@@ -107,7 +107,7 @@ implements Util {
         camera.posY = originalPositionY;
         camera.posZ = originalPositionZ;
         GlStateManager.disablePolygonOffset();
-        GlStateManager.doPolygonOffset((float)1.0f, (float)1500000.0f);
+        GlStateManager.doPolygonOffset(1.0f, 1500000.0f);
         GlStateManager.popMatrix();
     }
 
@@ -127,14 +127,14 @@ implements Util {
             GlStateManager.pushMatrix();
             GlStateManager.enableBlend();
             GlStateManager.disableDepth();
-            GlStateManager.tryBlendFuncSeparate((int)770, (int)771, (int)0, (int)1);
+            GlStateManager.tryBlendFuncSeparate(770, 771, 0, 1);
             GlStateManager.disableTexture2D();
-            GlStateManager.depthMask((boolean)false);
-            GL11.glEnable((int)2848);
-            GL11.glHint((int)3154, (int)4354);
-            RenderGlobal.renderFilledBox((AxisAlignedBB)bb, (float)((float)color.getRed() / 255.0f), (float)((float)color.getGreen() / 255.0f), (float)((float)color.getBlue() / 255.0f), (float)((float)alpha / 255.0f));
-            GL11.glDisable((int)2848);
-            GlStateManager.depthMask((boolean)true);
+            GlStateManager.depthMask(false);
+            GL11.glEnable(2848);
+            GL11.glHint(3154, 4354);
+            RenderGlobal.renderFilledBox(bb, (float)color.getRed() / 255.0f, (float)color.getGreen() / 255.0f, (float)color.getBlue() / 255.0f, (float)alpha / 255.0f);
+            GL11.glDisable(2848);
+            GlStateManager.depthMask(true);
             GlStateManager.enableDepth();
             GlStateManager.enableTexture2D();
             GlStateManager.disableBlend();
@@ -155,12 +155,12 @@ implements Util {
         GlStateManager.pushMatrix();
         GlStateManager.enableBlend();
         GlStateManager.disableDepth();
-        GlStateManager.tryBlendFuncSeparate((int)770, (int)771, (int)0, (int)1);
+        GlStateManager.tryBlendFuncSeparate(770, 771, 0, 1);
         GlStateManager.disableTexture2D();
-        GlStateManager.depthMask((boolean)false);
-        GL11.glEnable((int)2848);
-        GL11.glHint((int)3154, (int)4354);
-        GL11.glLineWidth((float)PortalESP.getInstance().outlineWidth.getValue().floatValue());
+        GlStateManager.depthMask(false);
+        GL11.glEnable(2848);
+        GL11.glHint(3154, 4354);
+        GL11.glLineWidth(PortalESP.getInstance().outlineWidth.getValue().floatValue());
         Tessellator tessellator = Tessellator.getInstance();
         BufferBuilder bufferbuilder = tessellator.getBuffer();
         bufferbuilder.begin(3, DefaultVertexFormats.POSITION_COLOR);
@@ -181,8 +181,8 @@ implements Util {
         bufferbuilder.pos(bb.maxX, bb.maxY, bb.minZ).color(rO, gO, bO, aO).endVertex();
         bufferbuilder.pos(bb.minX, bb.maxY, bb.minZ).color(rO, gO, bO, aO).endVertex();
         tessellator.draw();
-        GL11.glDisable((int)2848);
-        GlStateManager.depthMask((boolean)true);
+        GL11.glDisable(2848);
+        GlStateManager.depthMask(true);
         GlStateManager.enableDepth();
         GlStateManager.enableTexture2D();
         GlStateManager.disableBlend();
@@ -192,8 +192,8 @@ implements Util {
     public static void drawBlockOutline(BlockPos pos, Color color, float linewidth, boolean air) {
         IBlockState iblockstate = RenderUtil.mc.world.getBlockState(pos);
         if ((air || iblockstate.getMaterial() != Material.AIR) && RenderUtil.mc.world.getWorldBorder().contains(pos)) {
-            Vec3d interp = EntityUtil.interpolateEntity((Entity)RenderUtil.mc.player, mc.getRenderPartialTicks());
-            RenderUtil.drawBlockOutline(iblockstate.getSelectedBoundingBox((World)RenderUtil.mc.world, pos).grow((double)0.002f).offset(-interp.x, -interp.y, -interp.z), color, linewidth);
+            Vec3d interp = EntityUtil.interpolateEntity(RenderUtil.mc.player, mc.getRenderPartialTicks());
+            RenderUtil.drawBlockOutline(iblockstate.getSelectedBoundingBox(RenderUtil.mc.world, pos).grow(0.002f).offset(-interp.x, -interp.y, -interp.z), color, linewidth);
         }
     }
 
@@ -204,14 +204,14 @@ implements Util {
             GlStateManager.pushMatrix();
             GlStateManager.enableBlend();
             GlStateManager.disableDepth();
-            GlStateManager.tryBlendFuncSeparate((int)770, (int)771, (int)0, (int)1);
+            GlStateManager.tryBlendFuncSeparate(770, 771, 0, 1);
             GlStateManager.disableTexture2D();
-            GlStateManager.depthMask((boolean)false);
-            GL11.glEnable((int)2848);
-            GL11.glHint((int)3154, (int)4354);
-            RenderGlobal.renderFilledBox((AxisAlignedBB)bb, (float)((float)color.getRed() / 255.0f), (float)((float)color.getGreen() / 255.0f), (float)((float)color.getBlue() / 255.0f), (float)((float)color.getAlpha() / 255.0f));
-            GL11.glDisable((int)2848);
-            GlStateManager.depthMask((boolean)true);
+            GlStateManager.depthMask(false);
+            GL11.glEnable(2848);
+            GL11.glHint(3154, 4354);
+            RenderGlobal.renderFilledBox(bb, (float)color.getRed() / 255.0f, (float)color.getGreen() / 255.0f, (float)color.getBlue() / 255.0f, (float)color.getAlpha() / 255.0f);
+            GL11.glDisable(2848);
+            GlStateManager.depthMask(true);
             GlStateManager.enableDepth();
             GlStateManager.enableTexture2D();
             GlStateManager.disableBlend();
@@ -233,25 +233,25 @@ implements Util {
         double z = (double)pos.getZ() - RenderUtil.mc.getRenderManager().viewerPosZ;
         AxisAlignedBB axisAlignedBB = new AxisAlignedBB(0.0, 0.0, 0.0, 1.0, 1.0, 1.0);
         GlStateManager.pushMatrix();
-        GlStateManager.translate((double)x, (double)y, (double)z);
+        GlStateManager.translate(x, y, z);
         GlStateManager.enableBlend();
         GlStateManager.disableDepth();
-        GlStateManager.tryBlendFuncSeparate((int)770, (int)771, (int)0, (int)1);
+        GlStateManager.tryBlendFuncSeparate(770, 771, 0, 1);
         GlStateManager.disableTexture2D();
-        GlStateManager.depthMask((boolean)false);
-        GL11.glEnable((int)2848);
-        GL11.glHint((int)3154, (int)4354);
-        GL11.glLineWidth((float)outline_width);
+        GlStateManager.depthMask(false);
+        GL11.glEnable(2848);
+        GL11.glHint(3154, 4354);
+        GL11.glLineWidth(outline_width);
         if (outline) {
-            RenderGlobal.drawSelectionBoundingBox((AxisAlignedBB)axisAlignedBB, (float)outline_red, (float)outline_green, (float)outline_blue, (float)outline_alpha);
+            RenderGlobal.drawSelectionBoundingBox(axisAlignedBB, outline_red, outline_green, outline_blue, outline_alpha);
         }
         if (box) {
-            RenderGlobal.renderFilledBox((AxisAlignedBB)axisAlignedBB, (float)box_red, (float)box_green, (float)box_blue, (float)box_alpha);
+            RenderGlobal.renderFilledBox(axisAlignedBB, box_red, box_green, box_blue, box_alpha);
         }
-        GL11.glDisable((int)2848);
+        GL11.glDisable(2848);
         GlStateManager.enableDepth();
-        GlStateManager.depthMask((boolean)true);
-        GlStateManager.translate((double)(-x), (double)(-y), (double)(-z));
+        GlStateManager.depthMask(true);
+        GlStateManager.translate(-x, -y, -z);
         GlStateManager.enableTexture2D();
         GlStateManager.disableBlend();
         GlStateManager.popMatrix();
@@ -260,30 +260,30 @@ implements Util {
     public static void prepareGL3D() {
         GlStateManager.pushMatrix();
         GlStateManager.enableBlend();
-        GlStateManager.tryBlendFuncSeparate((GlStateManager.SourceFactor)GlStateManager.SourceFactor.SRC_ALPHA, (GlStateManager.DestFactor)GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, (GlStateManager.SourceFactor)GlStateManager.SourceFactor.ONE, (GlStateManager.DestFactor)GlStateManager.DestFactor.ZERO);
+        GlStateManager.tryBlendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
         GlStateManager.disableDepth();
         GlStateManager.disableAlpha();
         GlStateManager.disableCull();
-        GL11.glEnable((int)2848);
-        GL11.glHint((int)3154, (int)4354);
-        GlStateManager.shadeModel((int)7425);
+        GL11.glEnable(2848);
+        GL11.glHint(3154, 4354);
+        GlStateManager.shadeModel(7425);
         GlStateManager.disableTexture2D();
         GlStateManager.disableLighting();
-        GlStateManager.depthMask((boolean)false);
+        GlStateManager.depthMask(false);
     }
 
     public static void releaseGL3D() {
-        GlStateManager.depthMask((boolean)true);
+        GlStateManager.depthMask(true);
         GlStateManager.enableLighting();
         GlStateManager.enableTexture2D();
-        GL11.glDisable((int)2848);
-        GlStateManager.shadeModel((int)7424);
+        GL11.glDisable(2848);
+        GlStateManager.shadeModel(7424);
         GlStateManager.enableAlpha();
         GlStateManager.enableCull();
         GlStateManager.enableDepth();
         GlStateManager.disableBlend();
-        GlStateManager.glLineWidth((float)1.0f);
-        GlStateManager.color((float)1.0f, (float)1.0f, (float)1.0f, (float)1.0f);
+        GlStateManager.glLineWidth(1.0f);
+        GlStateManager.color(1.0f, 1.0f, 1.0f, 1.0f);
         GlStateManager.popMatrix();
     }
 
@@ -295,12 +295,12 @@ implements Util {
         GlStateManager.pushMatrix();
         GlStateManager.enableBlend();
         GlStateManager.disableDepth();
-        GlStateManager.tryBlendFuncSeparate((int)770, (int)771, (int)0, (int)1);
+        GlStateManager.tryBlendFuncSeparate(770, 771, 0, 1);
         GlStateManager.disableTexture2D();
-        GlStateManager.depthMask((boolean)false);
-        GL11.glEnable((int)2848);
-        GL11.glHint((int)3154, (int)4354);
-        GL11.glLineWidth((float)linewidth);
+        GlStateManager.depthMask(false);
+        GL11.glEnable(2848);
+        GL11.glHint(3154, 4354);
+        GL11.glLineWidth(linewidth);
         Tessellator tessellator = Tessellator.getInstance();
         BufferBuilder bufferbuilder = tessellator.getBuffer();
         bufferbuilder.begin(3, DefaultVertexFormats.POSITION_COLOR);
@@ -321,8 +321,8 @@ implements Util {
         bufferbuilder.pos(bb.maxX, bb.maxY, bb.minZ).color(red, green, blue, alpha).endVertex();
         bufferbuilder.pos(bb.minX, bb.maxY, bb.minZ).color(red, green, blue, alpha).endVertex();
         tessellator.draw();
-        GL11.glDisable((int)2848);
-        GlStateManager.depthMask((boolean)true);
+        GL11.glDisable(2848);
+        GlStateManager.depthMask(true);
         GlStateManager.enableDepth();
         GlStateManager.enableTexture2D();
         GlStateManager.disableBlend();
@@ -336,21 +336,21 @@ implements Util {
             GlStateManager.pushMatrix();
             GlStateManager.enableBlend();
             GlStateManager.disableDepth();
-            GlStateManager.tryBlendFuncSeparate((int)770, (int)771, (int)0, (int)1);
+            GlStateManager.tryBlendFuncSeparate(770, 771, 0, 1);
             GlStateManager.disableTexture2D();
-            GlStateManager.depthMask((boolean)false);
-            GL11.glEnable((int)2848);
-            GL11.glHint((int)3154, (int)4354);
-            GL11.glLineWidth((float)lineWidth);
-            double dist = RenderUtil.mc.player.getDistance((double)((float)pos.getX() + 0.5f), (double)((float)pos.getY() + 0.5f), (double)((float)pos.getZ() + 0.5f)) * 0.75;
+            GlStateManager.depthMask(false);
+            GL11.glEnable(2848);
+            GL11.glHint(3154, 4354);
+            GL11.glLineWidth(lineWidth);
+            double dist = RenderUtil.mc.player.getDistance((float)pos.getX() + 0.5f, (float)pos.getY() + 0.5f, (float)pos.getZ() + 0.5f) * 0.75;
             if (box) {
-                RenderGlobal.renderFilledBox((AxisAlignedBB)bb, (float)((float)color.getRed() / 255.0f), (float)((float)color.getGreen() / 255.0f), (float)((float)color.getBlue() / 255.0f), (float)((float)boxAlpha / 255.0f));
+                RenderGlobal.renderFilledBox(bb, (float)color.getRed() / 255.0f, (float)color.getGreen() / 255.0f, (float)color.getBlue() / 255.0f, (float)boxAlpha / 255.0f);
             }
             if (outline) {
-                RenderGlobal.drawBoundingBox((double)bb.minX, (double)bb.minY, (double)bb.minZ, (double)bb.maxX, (double)bb.maxY, (double)bb.maxZ, (float)((float)color.getRed() / 255.0f), (float)((float)color.getGreen() / 255.0f), (float)((float)color.getBlue() / 255.0f), (float)((float)color.getAlpha() / 255.0f));
+                RenderGlobal.drawBoundingBox(bb.minX, bb.minY, bb.minZ, bb.maxX, bb.maxY, bb.maxZ, (float)color.getRed() / 255.0f, (float)color.getGreen() / 255.0f, (float)color.getBlue() / 255.0f, (float)color.getAlpha() / 255.0f);
             }
-            GL11.glDisable((int)2848);
-            GlStateManager.depthMask((boolean)true);
+            GL11.glDisable(2848);
+            GlStateManager.depthMask(true);
             GlStateManager.enableDepth();
             GlStateManager.enableTexture2D();
             GlStateManager.disableBlend();
@@ -367,12 +367,12 @@ implements Util {
         BufferBuilder bufferbuilder = tessellator.getBuffer();
         GlStateManager.enableBlend();
         GlStateManager.disableTexture2D();
-        GlStateManager.tryBlendFuncSeparate((int)770, (int)771, (int)1, (int)0);
+        GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);
         bufferbuilder.begin(7, DefaultVertexFormats.POSITION_COLOR);
-        bufferbuilder.pos((double)x, (double)h, 0.0).color(red, green, blue, alpha).endVertex();
-        bufferbuilder.pos((double)w, (double)h, 0.0).color(red, green, blue, alpha).endVertex();
-        bufferbuilder.pos((double)w, (double)y, 0.0).color(red, green, blue, alpha).endVertex();
-        bufferbuilder.pos((double)x, (double)y, 0.0).color(red, green, blue, alpha).endVertex();
+        bufferbuilder.pos(x, h, 0.0).color(red, green, blue, alpha).endVertex();
+        bufferbuilder.pos(w, h, 0.0).color(red, green, blue, alpha).endVertex();
+        bufferbuilder.pos(w, y, 0.0).color(red, green, blue, alpha).endVertex();
+        bufferbuilder.pos(x, y, 0.0).color(red, green, blue, alpha).endVertex();
         tessellator.draw();
         GlStateManager.enableTexture2D();
         GlStateManager.disableBlend();
@@ -380,58 +380,58 @@ implements Util {
 
     public static void glBillboard(float x, float y, float z) {
         float scale = 0.02666667f;
-        GlStateManager.translate((double)((double)x - RenderUtil.mc.getRenderManager().renderPosX), (double)((double)y - RenderUtil.mc.getRenderManager().renderPosY), (double)((double)z - RenderUtil.mc.getRenderManager().renderPosZ));
-        GlStateManager.glNormal3f((float)0.0f, (float)1.0f, (float)0.0f);
-        GlStateManager.rotate((float)(-RenderUtil.mc.player.rotationYaw), (float)0.0f, (float)1.0f, (float)0.0f);
-        GlStateManager.rotate((float)RenderUtil.mc.player.rotationPitch, (float)(RenderUtil.mc.gameSettings.thirdPersonView == 2 ? -1.0f : 1.0f), (float)0.0f, (float)0.0f);
-        GlStateManager.scale((float)(-scale), (float)(-scale), (float)scale);
+        GlStateManager.translate((double)x - RenderUtil.mc.getRenderManager().renderPosX, (double)y - RenderUtil.mc.getRenderManager().renderPosY, (double)z - RenderUtil.mc.getRenderManager().renderPosZ);
+        GlStateManager.glNormal3f(0.0f, 1.0f, 0.0f);
+        GlStateManager.rotate(-RenderUtil.mc.player.rotationYaw, 0.0f, 1.0f, 0.0f);
+        GlStateManager.rotate(RenderUtil.mc.player.rotationPitch, RenderUtil.mc.gameSettings.thirdPersonView == 2 ? -1.0f : 1.0f, 0.0f, 0.0f);
+        GlStateManager.scale(-scale, -scale, scale);
     }
 
     public static void glBillboardDistanceScaled(float x, float y, float z, EntityPlayer player, float scale) {
         RenderUtil.glBillboard(x, y, z);
-        int distance = (int)player.getDistance((double)x, (double)y, (double)z);
+        int distance = (int)player.getDistance(x, y, z);
         float scaleDistance = (float)distance / 2.0f / (2.0f + (2.0f - scale));
         if (scaleDistance < 1.0f) {
             scaleDistance = 1.0f;
         }
-        GlStateManager.scale((float)scaleDistance, (float)scaleDistance, (float)scaleDistance);
+        GlStateManager.scale(scaleDistance, scaleDistance, scaleDistance);
     }
 
     public static void setColor(Color color) {
-        GL11.glColor4d((double)((double)color.getRed() / 255.0), (double)((double)color.getGreen() / 255.0), (double)((double)color.getBlue() / 255.0), (double)((double)color.getAlpha() / 255.0));
+        GL11.glColor4d((double)color.getRed() / 255.0, (double)color.getGreen() / 255.0, (double)color.getBlue() / 255.0, (double)color.getAlpha() / 255.0);
     }
 
     public static void prepare() {
         GlStateManager.pushMatrix();
         GlStateManager.disableDepth();
         GlStateManager.disableLighting();
-        GlStateManager.depthMask((boolean)false);
+        GlStateManager.depthMask(false);
         GlStateManager.disableAlpha();
         GlStateManager.disableCull();
         GlStateManager.enableBlend();
-        GL11.glDisable((int)3553);
-        GL11.glEnable((int)2848);
-        GL11.glBlendFunc((int)770, (int)771);
+        GL11.glDisable(3553);
+        GL11.glEnable(2848);
+        GL11.glBlendFunc(770, 771);
     }
 
     public static void release() {
-        GlStateManager.depthMask((boolean)true);
+        GlStateManager.depthMask(true);
         GlStateManager.enableLighting();
         GlStateManager.enableDepth();
         GlStateManager.enableAlpha();
         GlStateManager.popMatrix();
-        GL11.glEnable((int)3553);
-        GL11.glPolygonMode((int)1032, (int)6914);
+        GL11.glEnable(3553);
+        GL11.glPolygonMode(1032, 6914);
     }
 
     public static void renderBB(int glMode, AxisAlignedBB bb, Color bottom, Color top) {
-        GL11.glShadeModel((int)7425);
-        GlStateManager.color((float)1.0f, (float)1.0f, (float)1.0f, (float)1.0f);
+        GL11.glShadeModel(7425);
+        GlStateManager.color(1.0f, 1.0f, 1.0f, 1.0f);
         builder = tessellator.getBuffer();
         builder.begin(glMode, DefaultVertexFormats.POSITION_COLOR);
         RenderUtil.buildBBBuffer(builder, bb, bottom, top);
         tessellator.draw();
-        GL11.glShadeModel((int)7424);
+        GL11.glShadeModel(7424);
     }
 
     public static void buildBBBuffer(BufferBuilder builder, AxisAlignedBB bb, Color bottom, Color top) {

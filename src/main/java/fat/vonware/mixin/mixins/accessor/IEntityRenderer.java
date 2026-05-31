@@ -8,14 +8,14 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 @Mixin(value={EntityRenderer.class})
 public interface IEntityRenderer {
     @Accessor(value="rendererUpdateCount")
-    public int getRendererUpdateCount();
+    int getRendererUpdateCount();
 
     @Accessor(value="rainXCoords")
-    public float[] getRainXCoords();
+    float[] getRainXCoords();
 
     @Accessor(value="rainYCoords")
-    public float[] getRainYCoords();
+    float[] getRainYCoords();
 
     @Invoker(value="setupCameraTransform")
-    public void invokeSetupCameraTransform(float var1, int var2);
+    void invokeSetupCameraTransform(float var1, int var2);
 }

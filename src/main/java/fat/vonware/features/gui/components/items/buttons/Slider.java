@@ -57,7 +57,7 @@ extends Button {
     }
 
     private void dragSetting(int mouseX, int mouseY) {
-        if (this.isHovering(mouseX, mouseY) && Mouse.isButtonDown((int)0)) {
+        if (this.isHovering(mouseX, mouseY) && Mouse.isButtonDown(0)) {
             this.setSettingFromX(mouseX);
         }
     }

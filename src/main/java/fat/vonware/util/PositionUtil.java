@@ -8,7 +8,7 @@ import net.minecraft.util.math.Vec3d;
 public class PositionUtil
 implements Util {
     public static BlockPos getPosition() {
-        return PositionUtil.getPosition((Entity)PositionUtil.mc.player);
+        return PositionUtil.getPosition(PositionUtil.mc.player);
     }
 
     public static BlockPos getPosition(Entity entity) {
@@ -24,7 +24,7 @@ implements Util {
     }
 
     public static Vec3d getEyesPos() {
-        return PositionUtil.getEyesPos((Entity)PositionUtil.mc.player);
+        return PositionUtil.getEyesPos(PositionUtil.mc.player);
     }
 
     public static Vec3d getEyesPos(Entity entity) {

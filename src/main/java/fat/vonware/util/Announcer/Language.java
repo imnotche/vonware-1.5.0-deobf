@@ -16,7 +16,7 @@ public enum Language {
     private final String breakMessage;
     private final String eatMessage;
 
-    private Language(String walkMessage, String placeMessage, String breakMessage, String eatMessage) {
+    Language(String walkMessage, String placeMessage, String breakMessage, String eatMessage) {
         this.walkMessage = walkMessage;
         this.placeMessage = placeMessage;
         this.breakMessage = breakMessage;

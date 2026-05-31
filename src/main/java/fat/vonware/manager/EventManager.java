@@ -40,16 +40,16 @@ extends Feature {
     private final Timer logoutTimer = new Timer();
 
     public void init() {
-        MinecraftForge.EVENT_BUS.register((Object)this);
+        MinecraftForge.EVENT_BUS.register(this);
     }
 
     public void onUnload() {
-        MinecraftForge.EVENT_BUS.unregister((Object)this);
+        MinecraftForge.EVENT_BUS.unregister(this);
     }
 
     @SubscribeEvent
     public void onUpdate(LivingEvent.LivingUpdateEvent event) {
-        if (!EventManager.fullNullCheck() && event.getEntity().getEntityWorld().isRemote && event.getEntityLiving().equals((Object)EventManager.mc.player)) {
+        if (!EventManager.fullNullCheck() && event.getEntity().getEntityWorld().isRemote && event.getEntityLiving().equals(EventManager.mc.player)) {
             Vonware.moduleManager.onUpdate();
         }
     }
@@ -73,7 +73,7 @@ extends Feature {
         Vonware.moduleManager.onTick();
         for (EntityPlayer player : Util.mc.world.playerEntities) {
             if (player == null || player.getHealth() > 0.0f) continue;
-            MinecraftForge.EVENT_BUS.post((Event)new DeathEvent(player));
+            MinecraftForge.EVENT_BUS.post(new DeathEvent(player));
         }
     }
 
@@ -100,13 +100,13 @@ extends Feature {
             return;
         }
         Vonware.serverManager.onPacketReceived();
-        if (event.getPacket() instanceof SPacketEntityStatus && (statusPacket = (SPacketEntityStatus)event.getPacket()).getOpCode() == 35 && statusPacket.getEntity((World)Util.mc.world) instanceof EntityPlayer) {
-            EntityPlayer player = (EntityPlayer)statusPacket.getEntity((World)Util.mc.world);
-            MinecraftForge.EVENT_BUS.post((Event)new TotemPopEvent(player));
+        if (event.getPacket() instanceof SPacketEntityStatus && (statusPacket = event.getPacket()).getOpCode() == 35 && statusPacket.getEntity(Util.mc.world) instanceof EntityPlayer) {
+            EntityPlayer player = (EntityPlayer)statusPacket.getEntity(Util.mc.world);
+            MinecraftForge.EVENT_BUS.post(new TotemPopEvent(player));
         }
         if (event.getPacket() instanceof SPacketPlayerListItem && !EventManager.fullNullCheck() && this.logoutTimer.passedS(1.0)) {
-            SPacketPlayerListItem packet = (SPacketPlayerListItem)event.getPacket();
-            if (!SPacketPlayerListItem.Action.ADD_PLAYER.equals((Object)packet.getAction()) && !SPacketPlayerListItem.Action.REMOVE_PLAYER.equals((Object)packet.getAction())) {
+            SPacketPlayerListItem packet = event.getPacket();
+            if (!SPacketPlayerListItem.Action.ADD_PLAYER.equals(packet.getAction()) && !SPacketPlayerListItem.Action.REMOVE_PLAYER.equals(packet.getAction())) {
                 return;
             }
             for (SPacketPlayerListItem.AddPlayerData data : packet.getEntries()) {
@@ -130,21 +130,21 @@ extends Feature {
         GlStateManager.disableTexture2D();
         GlStateManager.enableBlend();
         GlStateManager.disableAlpha();
-        GlStateManager.tryBlendFuncSeparate((int)770, (int)771, (int)1, (int)0);
-        GlStateManager.shadeModel((int)7425);
+        GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);
+        GlStateManager.shadeModel(7425);
         GlStateManager.disableDepth();
-        GlStateManager.glLineWidth((float)1.0f);
+        GlStateManager.glLineWidth(1.0f);
         Render3DEvent render3dEvent = new Render3DEvent(event.getPartialTicks());
         Vonware.moduleManager.onRender3D(render3dEvent);
-        GlStateManager.glLineWidth((float)1.0f);
-        GlStateManager.shadeModel((int)7424);
+        GlStateManager.glLineWidth(1.0f);
+        GlStateManager.shadeModel(7424);
         GlStateManager.disableBlend();
         GlStateManager.enableAlpha();
         GlStateManager.enableTexture2D();
         GlStateManager.enableDepth();
         GlStateManager.enableCull();
         GlStateManager.enableCull();
-        GlStateManager.depthMask((boolean)true);
+        GlStateManager.depthMask(true);
         GlStateManager.enableTexture2D();
         GlStateManager.enableBlend();
         GlStateManager.enableDepth();
@@ -160,11 +160,11 @@ extends Feature {
 
     @SubscribeEvent(priority=EventPriority.LOW)
     public void onRenderGameOverlayEvent(RenderGameOverlayEvent.Text event) {
-        if (event.getType().equals((Object)RenderGameOverlayEvent.ElementType.TEXT)) {
+        if (event.getType().equals(RenderGameOverlayEvent.ElementType.TEXT)) {
             ScaledResolution resolution = new ScaledResolution(Util.mc);
             Render2DEvent render2DEvent = new Render2DEvent(event.getPartialTicks(), resolution);
             Vonware.moduleManager.onRender2D(render2DEvent);
-            GlStateManager.color((float)1.0f, (float)1.0f, (float)1.0f, (float)1.0f);
+            GlStateManager.color(1.0f, 1.0f, 1.0f, 1.0f);
         }
     }
 
@@ -199,17 +199,17 @@ extends Feature {
         switch (packet.getAction()) {
             case ADD_PLAYER: {
                 String name = data.getProfile().getName();
-                MinecraftForge.EVENT_BUS.post((Event)new ConnectionEvent(0, id, name));
+                MinecraftForge.EVENT_BUS.post(new ConnectionEvent(0, id, name));
                 break;
             }
             case REMOVE_PLAYER: {
                 EntityPlayer entity = Util.mc.world.getPlayerEntityByUUID(id);
                 if (entity != null) {
                     String logoutName = entity.getName();
-                    MinecraftForge.EVENT_BUS.post((Event)new ConnectionEvent(1, entity, id, logoutName));
+                    MinecraftForge.EVENT_BUS.post(new ConnectionEvent(1, entity, id, logoutName));
                     break;
                 }
-                MinecraftForge.EVENT_BUS.post((Event)new ConnectionEvent(2, id, null));
+                MinecraftForge.EVENT_BUS.post(new ConnectionEvent(2, id, null));
             }
         }
     }

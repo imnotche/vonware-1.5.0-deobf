@@ -58,7 +58,7 @@ extends HudModule {
         int color = ColorUtil.toRGBA(ClickGui.getInstance().red.getValue(), ClickGui.getInstance().green.getValue(), ClickGui.getInstance().blue.getValue());
         if (this.pulse.getValue().booleanValue()) {
             color = this.pulseColor(Global.getGlobalColor(), 0).getRGB();
-            this.pulseProgress += (long)this.pulseSpeed.getValue().intValue();
+            this.pulseProgress += this.pulseSpeed.getValue().intValue();
         }
         if (ClickGui.getInstance().rainbow.getValue().booleanValue()) {
             if (ClickGui.getInstance().rainbowModeHud.getValue() == ClickGui.rainbowMode.Static) {
@@ -126,14 +126,14 @@ extends HudModule {
         return new Color(Color.HSBtoRGB(hsb[0], hsb[1], hsb[2]));
     }
 
-    public static enum GreeterMode {
+    public enum GreeterMode {
         NONE,
         NAME,
         TIME,
         REALTIME,
         CHRISTMAS,
         LONG,
-        CUSTOM;
+        CUSTOM
 
     }
 }

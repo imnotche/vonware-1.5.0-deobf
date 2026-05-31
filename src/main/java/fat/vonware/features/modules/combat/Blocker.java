@@ -78,40 +78,40 @@ extends Module {
         if (!this.self.getValue().booleanValue()) {
             return;
         }
-        if (event.getPacket() instanceof CPacketPlayerDigging && (packet = (CPacketPlayerDigging)event.getPacket()).getAction() == CPacketPlayerDigging.Action.START_DESTROY_BLOCK) {
+        if (event.getPacket() instanceof CPacketPlayerDigging && (packet = event.getPacket()).getAction() == CPacketPlayerDigging.Action.START_DESTROY_BLOCK) {
             this.breakPos = packet.getPosition();
-            BlockPos player = EntityUtil.getPlayerPos((EntityPlayer)Blocker.mc.player);
-            if (this.breakPos.equals((Object)player.add(1, 0, 0))) {
+            BlockPos player = EntityUtil.getPlayerPos(Blocker.mc.player);
+            if (this.breakPos.equals(player.add(1, 0, 0))) {
                 this.placeID = 1;
-            } else if (this.breakPos.equals((Object)player.add(-1, 0, 0))) {
+            } else if (this.breakPos.equals(player.add(-1, 0, 0))) {
                 this.placeID = 2;
-            } else if (this.breakPos.equals((Object)player.add(0, 0, 1))) {
+            } else if (this.breakPos.equals(player.add(0, 0, 1))) {
                 this.placeID = 3;
-            } else if (this.breakPos.equals((Object)player.add(0, 0, -1))) {
+            } else if (this.breakPos.equals(player.add(0, 0, -1))) {
                 this.placeID = 4;
-            } else if (this.breakPos.equals((Object)player.add(2, 0, 0))) {
+            } else if (this.breakPos.equals(player.add(2, 0, 0))) {
                 this.placeID = 5;
-            } else if (this.breakPos.equals((Object)player.add(-2, 0, 0))) {
+            } else if (this.breakPos.equals(player.add(-2, 0, 0))) {
                 this.placeID = 6;
-            } else if (this.breakPos.equals((Object)player.add(0, 0, 2))) {
+            } else if (this.breakPos.equals(player.add(0, 0, 2))) {
                 this.placeID = 7;
-            } else if (this.breakPos.equals((Object)player.add(0, 0, -2))) {
+            } else if (this.breakPos.equals(player.add(0, 0, -2))) {
                 this.placeID = 8;
-            } else if (this.breakPos.equals((Object)player.add(1, 1, 0))) {
+            } else if (this.breakPos.equals(player.add(1, 1, 0))) {
                 this.placeID = 9;
-            } else if (this.breakPos.equals((Object)player.add(-1, 1, 0))) {
+            } else if (this.breakPos.equals(player.add(-1, 1, 0))) {
                 this.placeID = 10;
-            } else if (this.breakPos.equals((Object)player.add(0, 1, 1))) {
+            } else if (this.breakPos.equals(player.add(0, 1, 1))) {
                 this.placeID = 11;
-            } else if (this.breakPos.equals((Object)player.add(0, 1, -1))) {
+            } else if (this.breakPos.equals(player.add(0, 1, -1))) {
                 this.placeID = 12;
-            } else if (this.breakPos.equals((Object)player.add(1, 0, 1))) {
+            } else if (this.breakPos.equals(player.add(1, 0, 1))) {
                 this.placeID = 13;
-            } else if (this.breakPos.equals((Object)player.add(1, 0, -1))) {
+            } else if (this.breakPos.equals(player.add(1, 0, -1))) {
                 this.placeID = 14;
-            } else if (this.breakPos.equals((Object)player.add(-1, 0, 1))) {
+            } else if (this.breakPos.equals(player.add(-1, 0, 1))) {
                 this.placeID = 15;
-            } else if (this.breakPos.equals((Object)player.add(-1, 0, -1))) {
+            } else if (this.breakPos.equals(player.add(-1, 0, -1))) {
                 this.placeID = 16;
             }
         }
@@ -123,40 +123,40 @@ extends Module {
             return;
         }
         if (event.getPacket() instanceof SPacketBlockBreakAnim) {
-            SPacketBlockBreakAnim packet = (SPacketBlockBreakAnim)event.getPacket();
+            SPacketBlockBreakAnim packet = event.getPacket();
             this.breakPos = packet.getPosition();
-            BlockPos player = EntityUtil.getPlayerPos((EntityPlayer)Blocker.mc.player);
-            if (this.breakPos.equals((Object)player.add(1, 0, 0))) {
+            BlockPos player = EntityUtil.getPlayerPos(Blocker.mc.player);
+            if (this.breakPos.equals(player.add(1, 0, 0))) {
                 this.placeID = 1;
-            } else if (this.breakPos.equals((Object)player.add(-1, 0, 0))) {
+            } else if (this.breakPos.equals(player.add(-1, 0, 0))) {
                 this.placeID = 2;
-            } else if (this.breakPos.equals((Object)player.add(0, 0, 1))) {
+            } else if (this.breakPos.equals(player.add(0, 0, 1))) {
                 this.placeID = 3;
-            } else if (this.breakPos.equals((Object)player.add(0, 0, -1))) {
+            } else if (this.breakPos.equals(player.add(0, 0, -1))) {
                 this.placeID = 4;
-            } else if (this.breakPos.equals((Object)player.add(2, 0, 0))) {
+            } else if (this.breakPos.equals(player.add(2, 0, 0))) {
                 this.placeID = 5;
-            } else if (this.breakPos.equals((Object)player.add(-2, 0, 0))) {
+            } else if (this.breakPos.equals(player.add(-2, 0, 0))) {
                 this.placeID = 6;
-            } else if (this.breakPos.equals((Object)player.add(0, 0, 2))) {
+            } else if (this.breakPos.equals(player.add(0, 0, 2))) {
                 this.placeID = 7;
-            } else if (this.breakPos.equals((Object)player.add(0, 0, -2))) {
+            } else if (this.breakPos.equals(player.add(0, 0, -2))) {
                 this.placeID = 8;
-            } else if (this.breakPos.equals((Object)player.add(1, 1, 0))) {
+            } else if (this.breakPos.equals(player.add(1, 1, 0))) {
                 this.placeID = 9;
-            } else if (this.breakPos.equals((Object)player.add(-1, 1, 0))) {
+            } else if (this.breakPos.equals(player.add(-1, 1, 0))) {
                 this.placeID = 10;
-            } else if (this.breakPos.equals((Object)player.add(0, 1, 1))) {
+            } else if (this.breakPos.equals(player.add(0, 1, 1))) {
                 this.placeID = 11;
-            } else if (this.breakPos.equals((Object)player.add(0, 1, -1))) {
+            } else if (this.breakPos.equals(player.add(0, 1, -1))) {
                 this.placeID = 12;
-            } else if (this.breakPos.equals((Object)player.add(1, 0, 1))) {
+            } else if (this.breakPos.equals(player.add(1, 0, 1))) {
                 this.placeID = 13;
-            } else if (this.breakPos.equals((Object)player.add(1, 0, -1))) {
+            } else if (this.breakPos.equals(player.add(1, 0, -1))) {
                 this.placeID = 14;
-            } else if (this.breakPos.equals((Object)player.add(-1, 0, 1))) {
+            } else if (this.breakPos.equals(player.add(-1, 0, 1))) {
                 this.placeID = 15;
-            } else if (this.breakPos.equals((Object)player.add(-1, 0, -1))) {
+            } else if (this.breakPos.equals(player.add(-1, 0, -1))) {
                 this.placeID = 16;
             }
         }
@@ -165,7 +165,7 @@ extends Module {
     private void switchTo(int slot) {
         if (!(slot <= -1 || slot >= 9 || this.check.getValue().booleanValue() && Blocker.mc.player.inventory.currentItem == slot)) {
             if (this.packetSwitch.getValue().booleanValue()) {
-                Blocker.mc.player.connection.sendPacket((Packet)new CPacketHeldItemChange(slot));
+                Blocker.mc.player.connection.sendPacket(new CPacketHeldItemChange(slot));
             } else {
                 Blocker.mc.player.inventory.currentItem = slot;
             }
@@ -202,39 +202,39 @@ extends Module {
         if (Blocker.mc.world == null || Blocker.mc.player == null || Blocker.mc.player.isDead) {
             return;
         }
-        if (Vonware.speedManager.getPlayerSpeed((EntityPlayer)Blocker.mc.player) >= 15.0) {
+        if (Vonware.speedManager.getPlayerSpeed(Blocker.mc.player) >= 15.0) {
             return;
         }
         this.obsidian = BlockPlaceUtil.findHotbarBlock(BlockObsidian.class);
         if (this.obsidian == -1) {
             return;
         }
-        BlockPos pos = EntityUtil.getPlayerPos((EntityPlayer)Blocker.mc.player);
-        pos = new BlockPos((double)pos.getX(), (double)pos.getY() + 0.2, (double)pos.getZ());
+        BlockPos pos = EntityUtil.getPlayerPos(Blocker.mc.player);
+        pos = new BlockPos(pos.getX(), (double)pos.getY() + 0.2, pos.getZ());
         if (this.breakPos != null) {
-            if ((this.breakPos.equals((Object)pos.add(1, 0, 0)) || this.breakPos.equals((Object)pos.add(1, 1, 0))) && this.isAir(pos.add(1, 0, 0)) && this.isAir(pos.add(1, 1, 0))) {
-                if (this.breakPos.equals((Object)pos.add(1, 0, 0))) {
+            if ((this.breakPos.equals(pos.add(1, 0, 0)) || this.breakPos.equals(pos.add(1, 1, 0))) && this.isAir(pos.add(1, 0, 0)) && this.isAir(pos.add(1, 1, 0))) {
+                if (this.breakPos.equals(pos.add(1, 0, 0))) {
                     this.perform(pos.add(1, 1, 0));
                 } else {
                     this.perform(pos.add(1, 0, 0));
                 }
             }
-            if ((this.breakPos.equals((Object)pos.add(-1, 0, 0)) || this.breakPos.equals((Object)pos.add(-1, 1, 0))) && this.isAir(pos.add(-1, 0, 0)) && this.isAir(pos.add(-1, 1, 0))) {
-                if (this.breakPos.equals((Object)pos.add(-1, 0, 0))) {
+            if ((this.breakPos.equals(pos.add(-1, 0, 0)) || this.breakPos.equals(pos.add(-1, 1, 0))) && this.isAir(pos.add(-1, 0, 0)) && this.isAir(pos.add(-1, 1, 0))) {
+                if (this.breakPos.equals(pos.add(-1, 0, 0))) {
                     this.perform(pos.add(-1, 1, 0));
                 } else {
                     this.perform(pos.add(-1, 0, 0));
                 }
             }
-            if ((this.breakPos.equals((Object)pos.add(0, 0, 1)) || this.breakPos.equals((Object)pos.add(0, 1, 1))) && this.isAir(pos.add(0, 0, 1)) && this.isAir(pos.add(0, 1, 1))) {
-                if (this.breakPos.equals((Object)pos.add(0, 0, 1))) {
+            if ((this.breakPos.equals(pos.add(0, 0, 1)) || this.breakPos.equals(pos.add(0, 1, 1))) && this.isAir(pos.add(0, 0, 1)) && this.isAir(pos.add(0, 1, 1))) {
+                if (this.breakPos.equals(pos.add(0, 0, 1))) {
                     this.perform(pos.add(0, 1, 1));
                 } else {
                     this.perform(pos.add(0, 0, 1));
                 }
             }
-            if ((this.breakPos.equals((Object)pos.add(0, 0, -1)) || this.breakPos.equals((Object)pos.add(0, 1, -1))) && this.isAir(pos.add(0, 0, -1)) && this.isAir(pos.add(0, 1, -1))) {
-                if (this.breakPos.equals((Object)pos.add(0, 0, -1))) {
+            if ((this.breakPos.equals(pos.add(0, 0, -1)) || this.breakPos.equals(pos.add(0, 1, -1))) && this.isAir(pos.add(0, 0, -1)) && this.isAir(pos.add(0, 1, -1))) {
+                if (this.breakPos.equals(pos.add(0, 0, -1))) {
                     this.perform(pos.add(0, 1, -1));
                 } else {
                     this.perform(pos.add(0, 0, -1));
@@ -387,14 +387,14 @@ extends Module {
     }
 
     public static void breakCrystal(Entity crystal, boolean swing) {
-        Blocker.mc.playerController.attackEntity((EntityPlayer)Blocker.mc.player, crystal);
+        Blocker.mc.playerController.attackEntity(Blocker.mc.player, crystal);
         if (swing) {
             Blocker.mc.player.swingArm(EnumHand.MAIN_HAND);
         }
     }
 
     public static void breakCrystalPacket(Entity crystal, boolean swing) {
-        Blocker.mc.player.connection.sendPacket((Packet)new CPacketUseEntity(crystal));
+        Blocker.mc.player.connection.sendPacket(new CPacketUseEntity(crystal));
         if (swing) {
             Blocker.mc.player.swingArm(EnumHand.MAIN_HAND);
         }
@@ -449,10 +449,10 @@ extends Module {
         return false;
     }
 
-    public static enum TimeMode {
+    public enum TimeMode {
         Tick,
         OnUpdate,
-        Fast;
+        Fast
 
     }
 }

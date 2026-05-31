@@ -58,7 +58,7 @@ extends Feature {
 
     public void updatePlayers() {
         for (EntityPlayer player : SpeedManager.mc.world.playerEntities) {
-            if (!(SpeedManager.mc.player.getDistanceSq((Entity)player) < (double)(this.distancer * this.distancer))) continue;
+            if (!(SpeedManager.mc.player.getDistanceSq(player) < (double)(this.distancer * this.distancer))) continue;
             double distTraveledLastTickX = player.posX - player.prevPosX;
             double distTraveledLastTickZ = player.posZ - player.prevPosZ;
             double playerSpeed = distTraveledLastTickX * distTraveledLastTickX + distTraveledLastTickZ * distTraveledLastTickZ;
@@ -74,7 +74,7 @@ extends Feature {
     }
 
     public double turnIntoKpH(double input) {
-        return (double)MathHelper.sqrt((double)input) * 71.2729367892;
+        return (double)MathHelper.sqrt(input) * 71.2729367892;
     }
 
     public double getSpeedKpH() {

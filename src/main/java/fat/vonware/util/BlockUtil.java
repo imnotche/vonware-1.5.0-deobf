@@ -57,7 +57,7 @@ implements Util {
     }
 
     public static void breakCrystalInWay(BlockPos pos) {
-        BlockUtil.mc.world.loadedEntityList.stream().filter(entity -> entity instanceof EntityEnderCrystal).filter(entity -> entity.getDistanceSq(pos) <= 1.5).forEach(entity -> BlockUtil.mc.playerController.attackEntity((EntityPlayer)BlockUtil.mc.player, entity));
+        BlockUtil.mc.world.loadedEntityList.stream().filter(entity -> entity instanceof EntityEnderCrystal).filter(entity -> entity.getDistanceSq(pos) <= 1.5).forEach(entity -> BlockUtil.mc.playerController.attackEntity(BlockUtil.mc.player, entity));
     }
 
     public static NonNullList<BlockPos> getBox(float range) {
@@ -85,7 +85,7 @@ implements Util {
     public static EnumFacing getFacing(BlockPos pos) {
         for (EnumFacing facing : EnumFacing.values()) {
             RayTraceResult rayTraceResult = BlockUtil.mc.world.rayTraceBlocks(new Vec3d(BlockUtil.mc.player.posX, BlockUtil.mc.player.posY + (double)BlockUtil.mc.player.getEyeHeight(), BlockUtil.mc.player.posZ), new Vec3d((double)pos.getX() + 0.5 + (double)facing.getDirectionVec().getX() / 2.0, (double)pos.getY() + 0.5 + (double)facing.getDirectionVec().getY() / 2.0, (double)pos.getZ() + 0.5 + (double)facing.getDirectionVec().getZ() / 2.0), false, true, false);
-            if (rayTraceResult != null && (rayTraceResult.typeOfHit != RayTraceResult.Type.BLOCK || !rayTraceResult.getBlockPos().equals((Object)pos))) continue;
+            if (rayTraceResult != null && (rayTraceResult.typeOfHit != RayTraceResult.Type.BLOCK || !rayTraceResult.getBlockPos().equals(pos))) continue;
             return facing;
         }
         if ((double)pos.getY() > BlockUtil.mc.player.posY + (double)BlockUtil.mc.player.getEyeHeight()) {
@@ -101,7 +101,7 @@ implements Util {
     public static boolean canBreak(BlockPos pos) {
         IBlockState blockState = BlockUtil.mc.world.getBlockState(pos);
         Block block = blockState.getBlock();
-        return block.getBlockHardness(blockState, (World)BlockUtil.mc.world, pos) != -1.0f;
+        return block.getBlockHardness(blockState, BlockUtil.mc.world, pos) != -1.0f;
     }
 
     public static boolean isBedrock(BlockPos pos) {
@@ -150,7 +150,7 @@ implements Util {
     static Entity checkEntity(Vec3d[] vec3dArray, BlockPos blockPos) {
         Entity entity = null;
         for (Vec3d vec3d : vec3dArray) {
-            BlockPos blockPos2 = new BlockPos((Vec3i)blockPos).add(vec3d.x, vec3d.y, vec3d.z);
+            BlockPos blockPos2 = new BlockPos(blockPos).add(vec3d.x, vec3d.y, vec3d.z);
             for (Entity entity2 : BlockUtil.mc.world.getEntitiesWithinAABB(Entity.class, new AxisAlignedBB(blockPos2))) {
                 if (!(entity2 instanceof EntityPlayer) || entity != null) continue;
                 entity = entity2;
@@ -162,7 +162,7 @@ implements Util {
     static Entity checkEntityCrystal(Vec3d[] vec3dArray, BlockPos blockPos) {
         Entity entity = null;
         for (Vec3d vec3d : vec3dArray) {
-            BlockPos blockPos2 = new BlockPos((Vec3i)blockPos).add(vec3d.x, vec3d.y, vec3d.z);
+            BlockPos blockPos2 = new BlockPos(blockPos).add(vec3d.x, vec3d.y, vec3d.z);
             for (Entity entity2 : BlockUtil.mc.world.getEntitiesWithinAABB(Entity.class, new AxisAlignedBB(blockPos2))) {
                 if (!(entity2 instanceof EntityPlayer) && !(entity2 instanceof EntityEnderCrystal) || entity != null) continue;
                 entity = entity2;
@@ -213,7 +213,7 @@ implements Util {
             float f = (float)(vec.x - (double)pos.getX());
             float f1 = (float)(vec.y - (double)pos.getY());
             float f2 = (float)(vec.z - (double)pos.getZ());
-            BlockUtil.mc.player.connection.sendPacket((Packet)new CPacketPlayerTryUseItemOnBlock(pos, direction, hand, f, f1, f2));
+            BlockUtil.mc.player.connection.sendPacket(new CPacketPlayerTryUseItemOnBlock(pos, direction, hand, f, f1, f2));
         } else {
             BlockUtil.mc.playerController.processRightClickBlock(BlockUtil.mc.player, BlockUtil.mc.world, pos, direction, vec, hand);
         }
@@ -229,10 +229,10 @@ implements Util {
         }
         BlockPos neighbour = pos.offset(side);
         EnumFacing opposite = side.getOpposite();
-        Vec3d hitVec = new Vec3d((Vec3i)neighbour).add(0.5, 0.5, 0.5).add(new Vec3d(opposite.getDirectionVec()).scale(0.5));
+        Vec3d hitVec = new Vec3d(neighbour).add(0.5, 0.5, 0.5).add(new Vec3d(opposite.getDirectionVec()).scale(0.5));
         Block neighbourBlock = BlockUtil.mc.world.getBlockState(neighbour).getBlock();
         if (!BlockUtil.mc.player.isSneaking() && (blackList.contains(neighbourBlock) || shulkerList.contains(neighbourBlock))) {
-            BlockUtil.mc.player.connection.sendPacket((Packet)new CPacketEntityAction((Entity)BlockUtil.mc.player, CPacketEntityAction.Action.START_SNEAKING));
+            BlockUtil.mc.player.connection.sendPacket(new CPacketEntityAction(BlockUtil.mc.player, CPacketEntityAction.Action.START_SNEAKING));
             BlockUtil.mc.player.setSneaking(true);
             sneaking = true;
         }
@@ -274,11 +274,11 @@ implements Util {
     }
 
     public static double getDistanceSq(BlockPos pos) {
-        return BlockUtil.getDistanceSq((Entity)BlockUtil.mc.player, pos);
+        return BlockUtil.getDistanceSq(BlockUtil.mc.player, pos);
     }
 
     public static double getDistanceSq(BlockPos from, BlockPos to) {
-        return from.distanceSqToCenter((double)to.getX(), (double)to.getY(), (double)to.getZ());
+        return from.distanceSqToCenter(to.getX(), to.getY(), to.getZ());
     }
 
     public static double getDistanceSq(Entity from, BlockPos to) {
@@ -327,7 +327,7 @@ implements Util {
     }
 
     public static boolean rayTracePlaceCheck(BlockPos pos, boolean shouldCheck, float height) {
-        return !shouldCheck || BlockUtil.mc.world.rayTraceBlocks(new Vec3d(BlockUtil.mc.player.posX, BlockUtil.mc.player.posY + (double)BlockUtil.mc.player.getEyeHeight(), BlockUtil.mc.player.posZ), new Vec3d((double)pos.getX(), (double)((float)pos.getY() + height), (double)pos.getZ()), false, true, false) == null;
+        return !shouldCheck || BlockUtil.mc.world.rayTraceBlocks(new Vec3d(BlockUtil.mc.player.posX, BlockUtil.mc.player.posY + (double)BlockUtil.mc.player.getEyeHeight(), BlockUtil.mc.player.posZ), new Vec3d(pos.getX(), (float)pos.getY() + height, pos.getZ()), false, true, false) == null;
     }
 
     static {

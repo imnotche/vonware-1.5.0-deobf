@@ -44,7 +44,7 @@ extends Module {
         if (AutoEat.mc.player.isCreative()) {
             return;
         }
-        if (EntityUtil.isDead((Entity)AutoEat.mc.player)) {
+        if (EntityUtil.isDead(AutoEat.mc.player)) {
             if (this.eating) {
                 this.stopEating();
             }
@@ -73,7 +73,7 @@ extends Module {
     }
 
     private void checkCrystalDamage() {
-        this.underCrystalAttack = this.crystalSafety.getValue() != false ? EntityUtil.isUnderCrystalAttack() : false;
+        this.underCrystalAttack = this.crystalSafety.getValue() != false && EntityUtil.isUnderCrystalAttack();
     }
 
     private int findHotbarFood() {
@@ -94,14 +94,14 @@ extends Module {
 
     private void eat(EnumHand hand) {
         if (!this.eating || !AutoEat.mc.player.isHandActive() || AutoEat.mc.player.getActiveHand() != hand) {
-            KeyBinding.setKeyBindState((int)AutoEat.mc.gameSettings.keyBindUseItem.getKeyCode(), (boolean)true);
-            AutoEat.mc.playerController.processRightClick((EntityPlayer)AutoEat.mc.player, (World)AutoEat.mc.world, hand);
+            KeyBinding.setKeyBindState(AutoEat.mc.gameSettings.keyBindUseItem.getKeyCode(), true);
+            AutoEat.mc.playerController.processRightClick(AutoEat.mc.player, AutoEat.mc.world, hand);
         }
         this.eating = true;
     }
 
     private void stopEating() {
-        KeyBinding.setKeyBindState((int)AutoEat.mc.gameSettings.keyBindUseItem.getKeyCode(), (boolean)false);
+        KeyBinding.setKeyBindState(AutoEat.mc.gameSettings.keyBindUseItem.getKeyCode(), false);
         this.eating = false;
     }
 

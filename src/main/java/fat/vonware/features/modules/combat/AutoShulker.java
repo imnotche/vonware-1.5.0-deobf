@@ -69,7 +69,7 @@ extends Module {
     private void switchTo(int slot) {
         if (!(slot <= -1 || slot >= 9 || this.check.getValue().booleanValue() && AutoShulker.mc.player.inventory.currentItem == slot)) {
             if (this.packetSwitch.getValue().booleanValue()) {
-                AutoShulker.mc.player.connection.sendPacket((Packet)new CPacketHeldItemChange(slot));
+                AutoShulker.mc.player.connection.sendPacket(new CPacketHeldItemChange(slot));
             } else {
                 AutoShulker.mc.player.inventory.currentItem = slot;
             }
@@ -123,10 +123,10 @@ extends Module {
             this.noSpace = false;
             return;
         }
-        EnumFacing side = EnumFacing.getDirectionFromEntityLiving((BlockPos)this.blockAim, (EntityLivingBase)AutoShulker.mc.player);
+        EnumFacing side = EnumFacing.getDirectionFromEntityLiving(this.blockAim, AutoShulker.mc.player);
         BlockPos neighbour = this.blockAim.offset(side);
         EnumFacing opposite = side.getOpposite();
-        this.lastHitVec = new Vec3d((Vec3i)neighbour).add(0.5, 0.5, 0.5).add(new Vec3d(opposite.getDirectionVec()).scale(0.5));
+        this.lastHitVec = new Vec3d(neighbour).add(0.5, 0.5, 0.5).add(new Vec3d(opposite.getDirectionVec()).scale(0.5));
     }
 
     private boolean intersectsWithEntity(BlockPos pos) {
@@ -157,9 +157,9 @@ extends Module {
                 this.disable();
                 return;
             }
-            AutoShulker.mc.playerController.windowClick(0, this.slot, 0, ClickType.SWAP, (EntityPlayer)AutoShulker.mc.player);
-            AutoShulker.mc.playerController.windowClick(0, this.Slot.getValue() + 35, 0, ClickType.SWAP, (EntityPlayer)AutoShulker.mc.player);
-            AutoShulker.mc.playerController.windowClick(0, this.slot, 0, ClickType.SWAP, (EntityPlayer)AutoShulker.mc.player);
+            AutoShulker.mc.playerController.windowClick(0, this.slot, 0, ClickType.SWAP, AutoShulker.mc.player);
+            AutoShulker.mc.playerController.windowClick(0, this.Slot.getValue() + 35, 0, ClickType.SWAP, AutoShulker.mc.player);
+            AutoShulker.mc.playerController.windowClick(0, this.slot, 0, ClickType.SWAP, AutoShulker.mc.player);
             AutoShulker.mc.playerController.updateController();
             this.swapped = true;
             if (this.tickDelay.getValue() != 0) {
@@ -171,15 +171,15 @@ extends Module {
             this.switchTo(this.slot);
             BlockPos neighbour = this.blockAim.offset(EnumFacing.DOWN);
             EnumFacing opposite = EnumFacing.DOWN.getOpposite();
-            Vec3d hitVec = new Vec3d((Vec3i)neighbour).add(0.5, 0.5, 0.5).add(new Vec3d(opposite.getDirectionVec()).scale(0.5));
+            Vec3d hitVec = new Vec3d(neighbour).add(0.5, 0.5, 0.5).add(new Vec3d(opposite.getDirectionVec()).scale(0.5));
             boolean sneak = false;
             if (BlockUtil.blackList.contains(AutoShulker.mc.world.getBlockState(neighbour).getBlock()) && !AutoShulker.mc.player.isSneaking()) {
-                AutoShulker.mc.player.connection.sendPacket((Packet)new CPacketEntityAction((Entity)AutoShulker.mc.player, CPacketEntityAction.Action.START_SNEAKING));
+                AutoShulker.mc.player.connection.sendPacket(new CPacketEntityAction(AutoShulker.mc.player, CPacketEntityAction.Action.START_SNEAKING));
                 sneak = true;
             }
             BlockUtil.rightClickBlock(neighbour, hitVec, EnumHand.MAIN_HAND, opposite, this.packetPlace.getValue());
             if (sneak) {
-                AutoShulker.mc.player.connection.sendPacket((Packet)new CPacketEntityAction((Entity)AutoShulker.mc.player, CPacketEntityAction.Action.STOP_SNEAKING));
+                AutoShulker.mc.player.connection.sendPacket(new CPacketEntityAction(AutoShulker.mc.player, CPacketEntityAction.Action.STOP_SNEAKING));
             }
             if (this.placeswing.getValue().booleanValue()) {
                 this.swing();
@@ -195,25 +195,25 @@ extends Module {
 
     private void swing() {
         if (this.packetswing.getValue().booleanValue()) {
-            AutoShulker.mc.player.connection.sendPacket((Packet)new CPacketAnimation(EnumHand.MAIN_HAND));
+            AutoShulker.mc.player.connection.sendPacket(new CPacketAnimation(EnumHand.MAIN_HAND));
         } else {
             AutoShulker.mc.player.swingArm(EnumHand.MAIN_HAND);
         }
     }
 
     private void openBlock() {
-        EnumFacing side = EnumFacing.getDirectionFromEntityLiving((BlockPos)this.blockAim, (EntityLivingBase)AutoShulker.mc.player);
+        EnumFacing side = EnumFacing.getDirectionFromEntityLiving(this.blockAim, AutoShulker.mc.player);
         BlockPos neighbour = this.blockAim.offset(side);
         EnumFacing opposite = side.getOpposite();
-        Vec3d hitVec = new Vec3d((Vec3i)neighbour).add(0.5, 0.5, 0.5).add(new Vec3d(opposite.getDirectionVec()).scale(0.5));
+        Vec3d hitVec = new Vec3d(neighbour).add(0.5, 0.5, 0.5).add(new Vec3d(opposite.getDirectionVec()).scale(0.5));
         AutoShulker.mc.playerController.processRightClickBlock(AutoShulker.mc.player, AutoShulker.mc.world, this.blockAim, opposite, hitVec, EnumHand.MAIN_HAND);
         this.disable();
     }
 
-    public static enum PlaceBlockMode {
+    public enum PlaceBlockMode {
         Near,
         Looking,
-        Auto;
+        Auto
 
     }
 }

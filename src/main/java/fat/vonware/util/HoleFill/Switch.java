@@ -28,7 +28,7 @@ implements Util {
             return;
         }
         if (type == HoleFill.SwitchMode.SilentPacket) {
-            Switch.mc.player.connection.sendPacket((Packet)new CPacketHeldItemChange(slot));
+            Switch.mc.player.connection.sendPacket(new CPacketHeldItemChange(slot));
             ((IPlayerControllerMP)Switch.mc.playerController).syncItem();
             return;
         }
@@ -36,7 +36,7 @@ implements Util {
             lastSlot = Switch.mc.player.inventory.currentItem;
             stackAlt = Switch.mc.player.getHeldItemMainhand();
             if (Switch.mc.player.inventory.currentItem != (slot = Switch.convert(slot)) && slot > 35 && slot < 45) {
-                Switch.mc.playerController.windowClick(0, slot, Switch.mc.player.inventory.currentItem, ClickType.SWAP, (EntityPlayer)Switch.mc.player);
+                Switch.mc.playerController.windowClick(0, slot, Switch.mc.player.inventory.currentItem, ClickType.SWAP, Switch.mc.player);
             }
             stackAltNew = Switch.mc.player.getHeldItemMainhand();
         }
@@ -47,9 +47,9 @@ implements Util {
         ItemStack fakeStack = new ItemStack(Items.END_CRYSTAL, 64);
         int newSlot = Switch.convert(slot);
         int altSlot = Switch.convert(lastSlot);
-        Slot currentSlot = (Slot)Switch.mc.player.inventoryContainer.inventorySlots.get(altSlot);
-        Slot swapSlot = (Slot)Switch.mc.player.inventoryContainer.inventorySlots.get(newSlot);
-        Switch.mc.player.connection.sendPacket((Packet)new CPacketClickWindow(0, newSlot, Switch.mc.player.inventory.currentItem, ClickType.SWAP, fakeStack, id));
+        Slot currentSlot = Switch.mc.player.inventoryContainer.inventorySlots.get(altSlot);
+        Slot swapSlot = Switch.mc.player.inventoryContainer.inventorySlots.get(newSlot);
+        Switch.mc.player.connection.sendPacket(new CPacketClickWindow(0, newSlot, Switch.mc.player.inventory.currentItem, ClickType.SWAP, fakeStack, id));
         currentSlot.putStack(stackAlt);
         swapSlot.putStack(stackAltNew);
     }

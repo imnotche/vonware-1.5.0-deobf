@@ -45,11 +45,11 @@ extends Module {
         int size = entities.size();
         float partialTicks = mc.getRenderPartialTicks();
         GlStateManager.enableBlend();
-        GlStateManager.tryBlendFuncSeparate((GlStateManager.SourceFactor)GlStateManager.SourceFactor.SRC_ALPHA, (GlStateManager.DestFactor)GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, (GlStateManager.SourceFactor)GlStateManager.SourceFactor.ONE, (GlStateManager.DestFactor)GlStateManager.DestFactor.ZERO);
+        GlStateManager.tryBlendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
         GlStateManager.enableTexture2D();
         GlStateManager.disableDepth();
         for (int i = 0; i < size; ++i) {
-            Entity entity = (Entity)entities.get(i);
+            Entity entity = entities.get(i);
             if (!(entity instanceof EntityItem) || !this.frustum.isBoundingBoxInFrustum(entity.getRenderBoundingBox())) continue;
             double x = this.interpolate(entity.lastTickPosX, entity.posX, partialTicks) - ItemNametags.mc.renderManager.renderPosX;
             double y = this.interpolate(entity.lastTickPosY, entity.posY, partialTicks) - ItemNametags.mc.renderManager.renderPosY;
@@ -84,10 +84,10 @@ extends Module {
         int b = this.blue.getValue();
         int color = (r << 16) + (g << 8) + b;
         GlStateManager.pushMatrix();
-        GlStateManager.translate((float)((float)x), (float)((float)y), (float)((float)z));
-        GlStateManager.rotate((float)(-ItemNametags.mc.getRenderManager().playerViewY), (float)0.0f, (float)1.0f, (float)0.0f);
-        GlStateManager.rotate((float)ItemNametags.mc.getRenderManager().playerViewX, (float)(ItemNametags.mc.gameSettings.thirdPersonView == 2 ? -1.0f : 1.0f), (float)0.0f, (float)0.0f);
-        GlStateManager.scale((double)(-scale), (double)(-scale), (double)scale);
+        GlStateManager.translate((float)x, (float)y, (float)z);
+        GlStateManager.rotate(-ItemNametags.mc.getRenderManager().playerViewY, 0.0f, 1.0f, 0.0f);
+        GlStateManager.rotate(ItemNametags.mc.getRenderManager().playerViewX, ItemNametags.mc.gameSettings.thirdPersonView == 2 ? -1.0f : 1.0f, 0.0f, 0.0f);
+        GlStateManager.scale(-scale, -scale, scale);
         Vonware.textManager.drawStringWithShadow(displayTag, -width, -8.0f, color);
         GlStateManager.popMatrix();
         camera.posX = originalPositionX;

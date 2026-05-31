@@ -29,7 +29,7 @@ public abstract class MixinGuiContainer {
             if (slotIn != null) {
                 slotId = slotIn.slotNumber;
             }
-            this.mc.playerController.windowClick(this.inventorySlots.windowId, slotId, mouseButton, type, (EntityPlayer)this.mc.player);
+            this.mc.playerController.windowClick(this.inventorySlots.windowId, slotId, mouseButton, type, this.mc.player);
         }
         catch (Exception exception) {
             // empty catch block

@@ -43,10 +43,10 @@ implements Util {
             return;
         }
         if (silent) {
-            InventoryUtil.mc.player.connection.sendPacket((Packet)new CPacketHeldItemChange(slot));
+            InventoryUtil.mc.player.connection.sendPacket(new CPacketHeldItemChange(slot));
             InventoryUtil.mc.playerController.updateController();
         } else {
-            InventoryUtil.mc.player.connection.sendPacket((Packet)new CPacketHeldItemChange(slot));
+            InventoryUtil.mc.player.connection.sendPacket(new CPacketHeldItemChange(slot));
             InventoryUtil.mc.player.inventory.currentItem = slot;
             InventoryUtil.mc.playerController.updateController();
         }
@@ -55,7 +55,7 @@ implements Util {
     public static int getBlockFromHotbar(Block block) {
         int slot = -1;
         for (int i = 0; i < 9; ++i) {
-            if (InventoryUtil.mc.player.inventory.getStackInSlot(i).getItem() != Item.getItemFromBlock((Block)block)) continue;
+            if (InventoryUtil.mc.player.inventory.getStackInSlot(i).getItem() != Item.getItemFromBlock(block)) continue;
             slot = i;
         }
         return slot;
@@ -90,7 +90,7 @@ implements Util {
         int slot = -1;
         NonNullList<ItemStack> mainInventory = InventoryUtil.mc.player.inventory.mainInventory;
         for (int i = 0; i < 9; ++i) {
-            ItemStack stack = (ItemStack)mainInventory.get(i);
+            ItemStack stack = mainInventory.get(i);
             if (stack == ItemStack.EMPTY || !(stack.getItem() instanceof ItemSkull)) continue;
             return i;
         }
@@ -127,7 +127,7 @@ implements Util {
     public static void clickSlot(int id) {
         if (id != -1) {
             try {
-                InventoryUtil.mc.playerController.windowClick(InventoryUtil.mc.player.openContainer.windowId, InventoryUtil.getClickSlot(id), 0, ClickType.PICKUP, (EntityPlayer)InventoryUtil.mc.player);
+                InventoryUtil.mc.playerController.windowClick(InventoryUtil.mc.player.openContainer.windowId, InventoryUtil.getClickSlot(id), 0, ClickType.PICKUP, InventoryUtil.mc.player);
             }
             catch (Exception exception) {
                 // empty catch block
@@ -178,7 +178,7 @@ implements Util {
         int count = 0;
         int size = InventoryUtil.mc.player.inventory.mainInventory.size();
         for (int i = 0; i < size; ++i) {
-            ItemStack itemStack = (ItemStack)InventoryUtil.mc.player.inventory.mainInventory.get(i);
+            ItemStack itemStack = InventoryUtil.mc.player.inventory.mainInventory.get(i);
             if (itemStack.getItem() != item) continue;
             count += itemStack.getCount();
         }
@@ -197,7 +197,7 @@ implements Util {
     }
 
     public static void click(int slot) {
-        InventoryUtil.mc.playerController.windowClick(0, slot, 0, ClickType.PICKUP, (EntityPlayer)InventoryUtil.mc.player);
+        InventoryUtil.mc.playerController.windowClick(0, slot, 0, ClickType.PICKUP, InventoryUtil.mc.player);
     }
 
     public static void clickLocked(int slot, int to, Item inSlot, Item inTo) {
@@ -219,13 +219,13 @@ implements Util {
     }
 
     public static ItemStack get(int slot) {
-        return slot == -2 ? InventoryUtil.mc.player.inventory.getItemStack() : (ItemStack)InventoryUtil.mc.player.inventoryContainer.getInventory().get(slot);
+        return slot == -2 ? InventoryUtil.mc.player.inventory.getItemStack() : InventoryUtil.mc.player.inventoryContainer.getInventory().get(slot);
     }
 
     public static int getCount(Item item) {
         int result = 0;
         for (int i = 0; i < 46; ++i) {
-            ItemStack stack = (ItemStack)InventoryUtil.mc.player.inventoryContainer.getInventory().get(i);
+            ItemStack stack = InventoryUtil.mc.player.inventoryContainer.getInventory().get(i);
             if (stack.getItem() != item) continue;
             result += stack.getCount();
         }
@@ -293,7 +293,7 @@ implements Util {
     public static int getItemHotbar(Item input) {
         for (int i = 0; i < 9; ++i) {
             Item item = InventoryUtil.mc.player.inventory.getStackInSlot(i).getItem();
-            if (Item.getIdFromItem((Item)item) != Item.getIdFromItem((Item)input)) continue;
+            if (Item.getIdFromItem(item) != Item.getIdFromItem(input)) continue;
             return i;
         }
         return -1;
@@ -318,7 +318,7 @@ implements Util {
         }
         if (withXCarry) {
             for (int i = 1; i < 5; ++i) {
-                Slot craftingSlot = (Slot)InventoryUtil.mc.player.inventoryContainer.inventorySlots.get(i);
+                Slot craftingSlot = InventoryUtil.mc.player.inventoryContainer.inventorySlots.get(i);
                 ItemStack craftingStack = craftingSlot.getStack();
                 if (!craftingStack.isEmpty() && craftingStack.getItem() != Items.AIR) continue;
                 outPut.add(i);
@@ -342,7 +342,7 @@ implements Util {
     private static Map<Integer, ItemStack> getInventorySlots(int currentI, int last) {
         HashMap<Integer, ItemStack> fullInventorySlots = new HashMap<Integer, ItemStack>();
         for (int current = currentI; current <= last; ++current) {
-            fullInventorySlots.put(current, (ItemStack)InventoryUtil.mc.player.inventoryContainer.getInventory().get(current));
+            fullInventorySlots.put(current, InventoryUtil.mc.player.inventoryContainer.getInventory().get(current));
         }
         return fullInventorySlots;
     }
@@ -367,7 +367,7 @@ implements Util {
             return true;
         }
         if (item instanceof ItemBlock) {
-            Block block = Block.getBlockFromItem((Item)item);
+            Block block = Block.getBlockFromItem(item);
             return clazz.isInstance(block);
         }
         return false;
@@ -375,7 +375,7 @@ implements Util {
 
     public static int getEmptyXCarry() {
         for (int i = 1; i < 5; ++i) {
-            Slot craftingSlot = (Slot)InventoryUtil.mc.player.inventoryContainer.inventorySlots.get(i);
+            Slot craftingSlot = InventoryUtil.mc.player.inventoryContainer.inventorySlots.get(i);
             ItemStack craftingStack = craftingSlot.getStack();
             if (!craftingStack.isEmpty() && craftingStack.getItem() != Items.AIR) continue;
             return i;
@@ -384,7 +384,7 @@ implements Util {
     }
 
     public static boolean isSlotEmpty(int i) {
-        Slot slot = (Slot)InventoryUtil.mc.player.inventoryContainer.inventorySlots.get(i);
+        Slot slot = InventoryUtil.mc.player.inventoryContainer.inventorySlots.get(i);
         ItemStack stack = slot.getStack();
         return stack.isEmpty();
     }
@@ -396,8 +396,8 @@ implements Util {
             ItemArmor armor;
             ItemStack s = Minecraft.getMinecraft().player.inventoryContainer.getSlot(i).getStack();
             if (!(s.getItem() instanceof ItemArmor) || (armor = (ItemArmor)s.getItem()).getEquipmentSlot() != type) continue;
-            float currentDamage = armor.damageReduceAmount + EnchantmentHelper.getEnchantmentLevel((Enchantment)Enchantments.PROTECTION, (ItemStack)s);
-            boolean cursed = binding && EnchantmentHelper.hasBindingCurse((ItemStack)s);
+            float currentDamage = armor.damageReduceAmount + EnchantmentHelper.getEnchantmentLevel(Enchantments.PROTECTION, s);
+            boolean cursed = binding && EnchantmentHelper.hasBindingCurse(s);
             boolean bl = cursed;
             if (!(currentDamage > damage) || cursed) continue;
             damage = currentDamage;
@@ -412,11 +412,11 @@ implements Util {
             float damage = 0.0f;
             for (int i = 1; i < 5; ++i) {
                 ItemArmor armor;
-                Slot craftingSlot = (Slot)InventoryUtil.mc.player.inventoryContainer.inventorySlots.get(i);
+                Slot craftingSlot = InventoryUtil.mc.player.inventoryContainer.inventorySlots.get(i);
                 ItemStack craftingStack = craftingSlot.getStack();
                 if (craftingStack.getItem() == Items.AIR || !(craftingStack.getItem() instanceof ItemArmor) || (armor = (ItemArmor)craftingStack.getItem()).getEquipmentSlot() != type) continue;
-                float currentDamage = armor.damageReduceAmount + EnchantmentHelper.getEnchantmentLevel((Enchantment)Enchantments.PROTECTION, (ItemStack)craftingStack);
-                boolean cursed = binding && EnchantmentHelper.hasBindingCurse((ItemStack)craftingStack);
+                float currentDamage = armor.damageReduceAmount + EnchantmentHelper.getEnchantmentLevel(Enchantments.PROTECTION, craftingStack);
+                boolean cursed = binding && EnchantmentHelper.hasBindingCurse(craftingStack);
                 boolean bl = cursed;
                 if (!(currentDamage > damage) || cursed) continue;
                 damage = currentDamage;
@@ -431,7 +431,7 @@ implements Util {
         if (slot == -1 && withXCarry) {
             for (int i = 1; i < 5; ++i) {
                 Item craftingStackItem;
-                Slot craftingSlot = (Slot)InventoryUtil.mc.player.inventoryContainer.inventorySlots.get(i);
+                Slot craftingSlot = InventoryUtil.mc.player.inventoryContainer.inventorySlots.get(i);
                 ItemStack craftingStack = craftingSlot.getStack();
                 if (craftingStack.getItem() == Items.AIR || (craftingStackItem = craftingStack.getItem()) != item) continue;
                 slot = i;
@@ -468,7 +468,7 @@ implements Util {
                 Util.mc.playerController.updateController();
             }
             if (this.slot != -1) {
-                Util.mc.playerController.windowClick(0, this.slot, 0, this.quickClick ? ClickType.QUICK_MOVE : ClickType.PICKUP, (EntityPlayer)Util.mc.player);
+                Util.mc.playerController.windowClick(0, this.slot, 0, this.quickClick ? ClickType.QUICK_MOVE : ClickType.PICKUP, Util.mc.player);
             }
         }
 
@@ -505,7 +505,7 @@ implements Util {
                 Util.mc.playerController.updateController();
             }
             if (this.slot != -1) {
-                Util.mc.playerController.windowClick(0, this.slot, 0, this.quickClick ? ClickType.QUICK_MOVE : ClickType.PICKUP, (EntityPlayer)Util.mc.player);
+                Util.mc.playerController.windowClick(0, this.slot, 0, this.quickClick ? ClickType.QUICK_MOVE : ClickType.PICKUP, Util.mc.player);
             }
         }
     }

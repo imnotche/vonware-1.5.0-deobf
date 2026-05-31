@@ -69,14 +69,14 @@ extends CFont {
         y *= 2.0;
         if (render) {
             GL11.glPushMatrix();
-            GlStateManager.scale((double)0.5, (double)0.5, (double)0.5);
+            GlStateManager.scale(0.5, 0.5, 0.5);
             GlStateManager.enableBlend();
-            GlStateManager.blendFunc((int)770, (int)771);
-            GlStateManager.color((float)((float)(color >> 16 & 0xFF) / 255.0f), (float)((float)(color >> 8 & 0xFF) / 255.0f), (float)((float)(color & 0xFF) / 255.0f), (float)alpha);
+            GlStateManager.blendFunc(770, 771);
+            GlStateManager.color((float)(color >> 16 & 0xFF) / 255.0f, (float)(color >> 8 & 0xFF) / 255.0f, (float)(color & 0xFF) / 255.0f, alpha);
             int size = text.length();
             GlStateManager.enableTexture2D();
-            GlStateManager.bindTexture((int)this.tex.getGlTextureId());
-            GL11.glBindTexture((int)3553, (int)this.tex.getGlTextureId());
+            GlStateManager.bindTexture(this.tex.getGlTextureId());
+            GL11.glBindTexture(3553, this.tex.getGlTextureId());
             for (int i = 0; i < size; ++i) {
                 char character = text.charAt(i);
                 if (character == '\u00a7' && i < size) {
@@ -93,7 +93,7 @@ extends CFont {
                         randomCase = false;
                         underline = false;
                         strikethrough = false;
-                        GlStateManager.bindTexture((int)this.tex.getGlTextureId());
+                        GlStateManager.bindTexture(this.tex.getGlTextureId());
                         currentData = this.charData;
                         if (colorIndex < 0 || colorIndex > 15) {
                             colorIndex = 15;
@@ -102,16 +102,16 @@ extends CFont {
                             colorIndex += 16;
                         }
                         int colorcode = this.colorCode[colorIndex];
-                        GlStateManager.color((float)((float)(colorcode >> 16 & 0xFF) / 255.0f), (float)((float)(colorcode >> 8 & 0xFF) / 255.0f), (float)((float)(colorcode & 0xFF) / 255.0f), (float)alpha);
+                        GlStateManager.color((float)(colorcode >> 16 & 0xFF) / 255.0f, (float)(colorcode >> 8 & 0xFF) / 255.0f, (float)(colorcode & 0xFF) / 255.0f, alpha);
                     } else if (colorIndex == 16) {
                         randomCase = true;
                     } else if (colorIndex == 17) {
                         bold = true;
                         if (italic) {
-                            GlStateManager.bindTexture((int)this.texItalicBold.getGlTextureId());
+                            GlStateManager.bindTexture(this.texItalicBold.getGlTextureId());
                             currentData = this.boldItalicChars;
                         } else {
-                            GlStateManager.bindTexture((int)this.texBold.getGlTextureId());
+                            GlStateManager.bindTexture(this.texBold.getGlTextureId());
                             currentData = this.boldChars;
                         }
                     } else if (colorIndex == 18) {
@@ -121,10 +121,10 @@ extends CFont {
                     } else if (colorIndex == 20) {
                         italic = true;
                         if (bold) {
-                            GlStateManager.bindTexture((int)this.texItalicBold.getGlTextureId());
+                            GlStateManager.bindTexture(this.texItalicBold.getGlTextureId());
                             currentData = this.boldItalicChars;
                         } else {
-                            GlStateManager.bindTexture((int)this.texItalic.getGlTextureId());
+                            GlStateManager.bindTexture(this.texItalic.getGlTextureId());
                             currentData = this.italicChars;
                         }
                     } else if (colorIndex == 21) {
@@ -133,15 +133,15 @@ extends CFont {
                         randomCase = false;
                         underline = false;
                         strikethrough = false;
-                        GlStateManager.color((float)((float)(color >> 16 & 0xFF) / 255.0f), (float)((float)(color >> 8 & 0xFF) / 255.0f), (float)((float)(color & 0xFF) / 255.0f), (float)alpha);
-                        GlStateManager.bindTexture((int)this.tex.getGlTextureId());
+                        GlStateManager.color((float)(color >> 16 & 0xFF) / 255.0f, (float)(color >> 8 & 0xFF) / 255.0f, (float)(color & 0xFF) / 255.0f, alpha);
+                        GlStateManager.bindTexture(this.tex.getGlTextureId());
                         currentData = this.charData;
                     }
                     ++i;
                     continue;
                 }
                 if (character >= currentData.length || character < '\u0000') continue;
-                GL11.glBegin((int)4);
+                GL11.glBegin(4);
                 this.drawChar(currentData, character, (float)x, (float)y);
                 GL11.glEnd();
                 if (strikethrough) {
@@ -150,9 +150,9 @@ extends CFont {
                 if (underline) {
                     this.drawLine(x, y + (double)currentData[character].height - 2.0, x + (double)currentData[character].width - 8.0, y + (double)currentData[character].height - 2.0, 1.0f);
                 }
-                x += (double)(currentData[character].width - 8 + this.charOffset);
+                x += currentData[character].width - 8 + this.charOffset;
             }
-            GL11.glHint((int)3155, (int)4352);
+            GL11.glHint(3155, 4352);
             GL11.glPopMatrix();
         }
         return (float)x / 2.0f;
@@ -220,13 +220,13 @@ extends CFont {
     }
 
     private void drawLine(double x, double y, double x1, double y1, float width) {
-        GL11.glDisable((int)3553);
-        GL11.glLineWidth((float)width);
-        GL11.glBegin((int)1);
-        GL11.glVertex2d((double)x, (double)y);
-        GL11.glVertex2d((double)x1, (double)y1);
+        GL11.glDisable(3553);
+        GL11.glLineWidth(width);
+        GL11.glBegin(1);
+        GL11.glVertex2d(x, y);
+        GL11.glVertex2d(x1, y1);
         GL11.glEnd();
-        GL11.glEnable((int)3553);
+        GL11.glEnable(3553);
     }
 
     public List<String> wrapWords(String text, double width) {
@@ -236,9 +236,9 @@ extends CFont {
             String currentWord = "";
             char lastColorCode = '\uffff';
             for (String word : words) {
-                for (int i = 0; i < word.toCharArray().length; ++i) {
+                for (int i = 0; i < word.length(); ++i) {
                     char c = word.toCharArray()[i];
-                    if (c != '\u00a7' || i >= word.toCharArray().length - 1) continue;
+                    if (c != '\u00a7' || i >= word.length() - 1) continue;
                     lastColorCode = word.toCharArray()[i + 1];
                 }
                 StringBuilder stringBuilder = new StringBuilder();

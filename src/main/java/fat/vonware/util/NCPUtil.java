@@ -12,7 +12,7 @@ import net.minecraft.network.play.client.CPacketPlayer;
 public class NCPUtil
 implements Util {
     public static void PacketRotation(float[] angles) {
-        NCPUtil.mc.player.connection.sendPacket((Packet)new CPacketPlayer.Rotation(angles[0], angles[1], NCPUtil.mc.player.onGround));
+        NCPUtil.mc.player.connection.sendPacket(new CPacketPlayer.Rotation(angles[0], angles[1], NCPUtil.mc.player.onGround));
     }
 
     public static void VanillaRotation(float[] angles) {
@@ -21,7 +21,7 @@ implements Util {
 
     public static void SilentSwitch(int slot) {
         if (slot >= 0 && slot < 9 && NCPUtil.mc.player.inventory.currentItem != slot) {
-            NCPUtil.mc.player.connection.sendPacket((Packet)new CPacketHeldItemChange(slot));
+            NCPUtil.mc.player.connection.sendPacket(new CPacketHeldItemChange(slot));
             NCPUtil.mc.player.inventory.currentItem = slot;
         }
     }
@@ -35,7 +35,7 @@ implements Util {
 
     public static void recoverSlot(int originalSlot) {
         if (originalSlot >= 0 && originalSlot < 9 && NCPUtil.mc.player.inventory.currentItem != originalSlot) {
-            NCPUtil.mc.player.connection.sendPacket((Packet)new CPacketHeldItemChange(originalSlot));
+            NCPUtil.mc.player.connection.sendPacket(new CPacketHeldItemChange(originalSlot));
             NCPUtil.mc.player.inventory.currentItem = originalSlot;
         }
     }
@@ -46,7 +46,7 @@ implements Util {
 
     public static void switchToAlt(int slot) {
         if (NCPUtil.mc.player.inventory.currentItem != (slot = NCPUtil.hotbarToInventory(slot)) && slot > 35 && slot < 45) {
-            NCPUtil.mc.playerController.windowClick(0, slot, NCPUtil.mc.player.inventory.currentItem, ClickType.SWAP, (EntityPlayer)NCPUtil.mc.player);
+            NCPUtil.mc.playerController.windowClick(0, slot, NCPUtil.mc.player.inventory.currentItem, ClickType.SWAP, NCPUtil.mc.player);
         }
     }
 

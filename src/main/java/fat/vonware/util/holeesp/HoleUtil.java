@@ -32,7 +32,7 @@ implements Util {
             return false;
         }
         for (BlockPos off : HOLE_OFFSETS) {
-            if (HoleUtil.isWeb(pos.add((Vec3i)off))) continue;
+            if (HoleUtil.isWeb(pos.add(off))) continue;
             return false;
         }
         return true;
@@ -48,7 +48,7 @@ implements Util {
             return false;
         }
         for (BlockPos off : HOLE_OFFSETS) {
-            if (BlockUtil.isObby(pos.add((Vec3i)off))) continue;
+            if (BlockUtil.isObby(pos.add(off))) continue;
             return false;
         }
         return true;
@@ -63,7 +63,7 @@ implements Util {
             return false;
         }
         for (BlockPos off : HOLE_OFFSETS) {
-            if (BlockUtil.isSafe(pos.add((Vec3i)off))) continue;
+            if (BlockUtil.isSafe(pos.add(off))) continue;
             return false;
         }
         return true;
@@ -74,7 +74,7 @@ implements Util {
             return false;
         }
         for (BlockPos off : HOLE_OFFSETS) {
-            if (BlockUtil.isBedrock(pos.add((Vec3i)off))) continue;
+            if (BlockUtil.isBedrock(pos.add(off))) continue;
             return false;
         }
         return true;
@@ -88,7 +88,7 @@ implements Util {
             return false;
         }
         for (BlockPos off : AROUND_OFFSETS) {
-            if (BlockUtil.isSafe(pos.up().add((Vec3i)off))) continue;
+            if (BlockUtil.isSafe(pos.up().add(off))) continue;
             return false;
         }
         return true;
@@ -102,8 +102,8 @@ implements Util {
             return false;
         }
         for (BlockPos off : HOLE_OFFSETS) {
-            Block block = HoleUtil.mc.world.getBlockState(pos.add((Vec3i)off)).getBlock();
-            if (block == Blocks.STONE || block == Blocks.DIRT || block == Blocks.NETHERRACK || block == Blocks.COBBLESTONE || block == Blocks.GRAVEL || block == Blocks.END_STONE || BlockUtil.isSafe(pos.add((Vec3i)off))) continue;
+            Block block = HoleUtil.mc.world.getBlockState(pos.add(off)).getBlock();
+            if (block == Blocks.STONE || block == Blocks.DIRT || block == Blocks.NETHERRACK || block == Blocks.COBBLESTONE || block == Blocks.GRAVEL || block == Blocks.END_STONE || BlockUtil.isSafe(pos.add(off))) continue;
             return false;
         }
         return true;
@@ -143,7 +143,7 @@ implements Util {
             x = (x + (double)hole.getSecond().getX() + 0.5) / 2.0;
             z = (z + (double)hole.getSecond().getZ() + 0.5) / 2.0;
         }
-        return new Vec3d(x, (double)hole.getFirst().getY(), z);
+        return new Vec3d(x, hole.getFirst().getY(), z);
     }
 
     public static boolean isObby(BlockPos pos, int offX, int offZ) {
@@ -183,11 +183,11 @@ implements Util {
     }
 
     public static List<Hole> getHoles(float range, boolean doubles, boolean webs) {
-        return HoleUtil.getHoles((Entity)HoleUtil.mc.player, range, doubles, webs, false, false);
+        return HoleUtil.getHoles(HoleUtil.mc.player, range, doubles, webs, false, false);
     }
 
     public static List<Hole> getHoles(float range, boolean doubles, boolean webs, boolean trap, boolean terrain) {
-        return HoleUtil.getHoles((Entity)HoleUtil.mc.player, range, doubles, webs, trap, terrain);
+        return HoleUtil.getHoles(HoleUtil.mc.player, range, doubles, webs, trap, terrain);
     }
 
     public static List<Hole> getHoles(Entity player, float range, boolean doubles, boolean webs, boolean trap, boolean terrain) {

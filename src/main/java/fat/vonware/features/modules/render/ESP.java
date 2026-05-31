@@ -87,7 +87,7 @@ extends Module {
             if (!frustum.isBoundingBoxInFrustum(bb)) continue;
             if (this.isValid(entity2) && this.mode.getValue() != RenderMode.None) {
                 Color color = this.getColor();
-                this.render(new AxisAlignedBB(0.0, 0.0, 0.0, (double)entity2.width, (double)entity2.height, (double)entity2.width).offset(vec.x - (double)(entity2.width / 2.0f), vec.y + 0.05, vec.z - (double)(entity2.width / 2.0f)).grow(0.05), color);
+                this.render(new AxisAlignedBB(0.0, 0.0, 0.0, entity2.width, entity2.height, entity2.width).offset(vec.x - (double)(entity2.width / 2.0f), vec.y + 0.05, vec.z - (double)(entity2.width / 2.0f)).grow(0.05), color);
             }
             for (RenderPosition pos : this.positions) {
                 AxisAlignedBB box = Interpolation.interpolatePos(pos.getPos());
@@ -163,11 +163,11 @@ extends Module {
         RenderMethods.drawOutline(bb, this.lineWidth.getValue().floatValue(), color);
     }
 
-    public static enum RenderMode {
+    public enum RenderMode {
         Box,
         Outline,
         Both,
-        None;
+        None
 
     }
 }

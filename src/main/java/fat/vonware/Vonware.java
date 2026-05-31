@@ -30,7 +30,7 @@ public class Vonware {
     public static final String MODID = "vonware";
     public static final String MODNAME = "Cartel.cc";
     public static final String MODVER = "v1.5.0+build.4783a9e";
-    public static final Logger LOGGER = LogManager.getLogger((String)"Vonware ");
+    public static final Logger LOGGER = LogManager.getLogger("Vonware ");
     public static CommandManager commandManager;
     public static FriendManager friendManager;
     public static ModuleManager moduleManager;

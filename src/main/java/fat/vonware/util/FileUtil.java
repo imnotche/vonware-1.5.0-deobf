@@ -15,8 +15,8 @@ public class FileUtil
 implements Util {
     public static void appendTextFile(String data, String file) {
         try {
-            Path path = Paths.get(file, new String[0]);
-            Files.write(path, Collections.singletonList(data), StandardCharsets.UTF_8, Files.exists(path, new LinkOption[0]) ? StandardOpenOption.APPEND : StandardOpenOption.CREATE);
+            Path path = Paths.get(file);
+            Files.write(path, Collections.singletonList(data), StandardCharsets.UTF_8, Files.exists(path) ? StandardOpenOption.APPEND : StandardOpenOption.CREATE);
         }
         catch (IOException e) {
             System.out.println("WARNING: Unable to write file: " + file);
@@ -25,7 +25,7 @@ implements Util {
 
     public static List<String> readTextFileAllLines(String file) {
         try {
-            Path path = Paths.get(file, new String[0]);
+            Path path = Paths.get(file);
             return Files.readAllLines(path, StandardCharsets.UTF_8);
         }
         catch (IOException e) {

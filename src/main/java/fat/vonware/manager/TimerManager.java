@@ -14,7 +14,7 @@ extends Feature {
     Timer flagTimer = new Timer();
 
     public void load() {
-        MinecraftForge.EVENT_BUS.register((Object)this);
+        MinecraftForge.EVENT_BUS.register(this);
     }
 
     @SubscribeEvent
@@ -28,7 +28,7 @@ extends Feature {
     }
 
     public void unload() {
-        MinecraftForge.EVENT_BUS.unregister((Object)this);
+        MinecraftForge.EVENT_BUS.unregister(this);
         this.timer = 1.0f;
         ((ITimer)TimerManager.mc.timer).setTickLength(50.0f);
     }

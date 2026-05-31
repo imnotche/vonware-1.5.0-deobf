@@ -49,7 +49,7 @@ extends Module {
         int i = 32;
         Random random = new Random();
         ItemStack itemstack = NoRender.mc.player.getHeldItemMainhand();
-        boolean flag = this.barriers.getValue() == false || NoRender.mc.playerController.getCurrentGameType() == GameType.CREATIVE && !itemstack.isEmpty() && itemstack.getItem() == Item.getItemFromBlock((Block)Blocks.BARRIER);
+        boolean flag = this.barriers.getValue() == false || NoRender.mc.playerController.getCurrentGameType() == GameType.CREATIVE && !itemstack.isEmpty() && itemstack.getItem() == Item.getItemFromBlock(Blocks.BARRIER);
         BlockPos.MutableBlockPos blockpos$mutableblockpos = new BlockPos.MutableBlockPos();
         for (int j = 0; j < 667; ++j) {
             this.showBarrierParticles(posX, posY, posZ, 16, random, flag, blockpos$mutableblockpos);
@@ -62,10 +62,10 @@ extends Module {
         int j = y + NoRender.mc.world.rand.nextInt(offset) - NoRender.mc.world.rand.nextInt(offset);
         int k = z + NoRender.mc.world.rand.nextInt(offset) - NoRender.mc.world.rand.nextInt(offset);
         pos.setPos(i, j, k);
-        IBlockState iblockstate = NoRender.mc.world.getBlockState((BlockPos)pos);
-        iblockstate.getBlock().randomDisplayTick(iblockstate, (World)NoRender.mc.world, (BlockPos)pos, random);
+        IBlockState iblockstate = NoRender.mc.world.getBlockState(pos);
+        iblockstate.getBlock().randomDisplayTick(iblockstate, NoRender.mc.world, pos, random);
         if (!holdingBarrier && iblockstate.getBlock() == Blocks.BARRIER) {
-            NoRender.mc.world.spawnParticle(EnumParticleTypes.BARRIER, (double)((float)i + 0.5f), (double)((float)j + 0.5f), (double)((float)k + 0.5f), 0.0, 0.0, 0.0, new int[0]);
+            NoRender.mc.world.spawnParticle(EnumParticleTypes.BARRIER, (float)i + 0.5f, (float)j + 0.5f, (float)k + 0.5f, 0.0, 0.0, 0.0);
         }
     }
 
@@ -76,17 +76,17 @@ extends Module {
         return INSTANCE;
     }
 
-    public static enum Fog {
+    public enum Fog {
         NONE,
         AIR,
-        NOFOG;
+        NOFOG
 
     }
 
-    public static enum NoArmor {
+    public enum NoArmor {
         NONE,
         ALL,
-        HELMET;
+        HELMET
 
     }
 

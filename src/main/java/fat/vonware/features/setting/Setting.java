@@ -109,7 +109,7 @@ public class Setting<T> {
             }
         }
         ClientEvent event = new ClientEvent(this);
-        MinecraftForge.EVENT_BUS.post((Event)event);
+        MinecraftForge.EVENT_BUS.post(event);
         if (!event.isCanceled()) {
             this.value = this.plannedValue;
         } else {

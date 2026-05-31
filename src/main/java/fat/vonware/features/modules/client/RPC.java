@@ -35,10 +35,10 @@ extends Module {
         Command.sendSilentMessage(ChatFormatting.GRAY + "DiscordRPC Stopped");
     }
 
-    public static enum Mode {
+    public enum Mode {
         CARTEL,
         VONWARE,
-        DotGod;
+        DotGod
 
     }
 }

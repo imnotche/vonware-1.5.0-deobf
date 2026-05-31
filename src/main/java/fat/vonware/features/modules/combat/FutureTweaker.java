@@ -24,7 +24,7 @@ extends Module {
     @Override
     public void onUpdate() {
         if (FutureTweaker.mc.player != null) {
-            float currentHealth = FutureUtil.getHealth((Entity)FutureTweaker.mc.player, false);
+            float currentHealth = FutureUtil.getHealth(FutureTweaker.mc.player, false);
             if (currentHealth < this.disableHealth.getValue().floatValue() && !this.wasBelowDisableHealth) {
                 FutureTweaker.mc.player.sendChatMessage(".t AutoCrystal");
                 this.wasBelowDisableHealth = true;

@@ -13,7 +13,7 @@ extends Converter<Enum, JsonElement> {
     }
 
     public static int currentEnum(Enum clazz) {
-        for (int i = 0; i < ((Enum[])clazz.getClass().getEnumConstants()).length; ++i) {
+        for (int i = 0; i < clazz.getClass().getEnumConstants().length; ++i) {
             Enum e = ((Enum[])clazz.getClass().getEnumConstants())[i];
             if (!e.name().equalsIgnoreCase(clazz.name())) continue;
             return i;
@@ -23,7 +23,7 @@ extends Converter<Enum, JsonElement> {
 
     public static Enum increaseEnum(Enum clazz) {
         int index = EnumConverter.currentEnum(clazz);
-        for (int i = 0; i < ((Enum[])clazz.getClass().getEnumConstants()).length; ++i) {
+        for (int i = 0; i < clazz.getClass().getEnumConstants().length; ++i) {
             Enum e = ((Enum[])clazz.getClass().getEnumConstants())[i];
             if (i != index + 1) continue;
             return e;

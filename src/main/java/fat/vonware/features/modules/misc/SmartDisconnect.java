@@ -20,7 +20,7 @@ extends Module {
     @Override
     public void onTick() {
         if (mc.getConnection() != null && System.currentTimeMillis() - this.last >= (long)this.timeout.getValue().intValue()) {
-            mc.getConnection().getNetworkManager().closeChannel((ITextComponent)new TextComponentString("[SmartDisconnect] " + Minecraft.getMinecraft().getCurrentServerData().serverIP + " Has not replied for " + this.timeout.getValue() + "ms."));
+            mc.getConnection().getNetworkManager().closeChannel(new TextComponentString("[SmartDisconnect] " + Minecraft.getMinecraft().getCurrentServerData().serverIP + " Has not replied for " + this.timeout.getValue() + "ms."));
         }
     }
 

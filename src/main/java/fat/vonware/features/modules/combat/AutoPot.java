@@ -92,7 +92,7 @@ extends Module {
     @Override
     public String getDisplayInfo() {
         if (!AutoPot.mc.player.isPotionActive(MobEffects.SPEED)) {
-            return "Health: " + InventoryUtil.getCount(Item.getItemById((int)6));
+            return "Health: " + InventoryUtil.getCount(Item.getItemById(6));
         }
         int remainingTime = Objects.requireNonNull(AutoPot.mc.player.getActivePotionEffect(MobEffects.SPEED)).getDuration();
         return "\u00a7bSpeed: " + remainingTime / 20 + "s";
@@ -129,8 +129,8 @@ extends Module {
                         if (stacks.isEmpty()) continue;
                         ItemPotion itemMine = Items.SPLASH_POTION;
                         if (AutoPot.mc.player.getHeldItemMainhand().isEmpty() || AutoPot.mc.currentScreen instanceof GuiChest || stacks.getItem() != itemMine) continue;
-                        AutoPot.mc.playerController.windowClick(0, i, 1, ClickType.PICKUP, (EntityPlayer)AutoPot.mc.player);
-                        AutoPot.mc.playerController.windowClick(0, 36, 1, ClickType.PICKUP, (EntityPlayer)AutoPot.mc.player);
+                        AutoPot.mc.playerController.windowClick(0, i, 1, ClickType.PICKUP, AutoPot.mc.player);
+                        AutoPot.mc.playerController.windowClick(0, 36, 1, ClickType.PICKUP, AutoPot.mc.player);
                     }
                     break;
                 }
@@ -141,8 +141,8 @@ extends Module {
                         if (stacks.isEmpty()) continue;
                         ItemPotion itemMine = Items.SPLASH_POTION;
                         if (AutoPot.mc.player.getHeldItemMainhand().isEmpty() || AutoPot.mc.currentScreen instanceof GuiChest || stacks.getItem() != itemMine) continue;
-                        AutoPot.mc.playerController.windowClick(0, i, 1, ClickType.QUICK_MOVE, (EntityPlayer)AutoPot.mc.player);
-                        AutoPot.mc.playerController.windowClick(0, 36, 1, ClickType.QUICK_MOVE, (EntityPlayer)AutoPot.mc.player);
+                        AutoPot.mc.playerController.windowClick(0, i, 1, ClickType.QUICK_MOVE, AutoPot.mc.player);
+                        AutoPot.mc.playerController.windowClick(0, 36, 1, ClickType.QUICK_MOVE, AutoPot.mc.player);
                     }
                     break;
                 }
@@ -153,8 +153,8 @@ extends Module {
                         if (stacks.isEmpty()) continue;
                         ItemPotion itemMine = Items.SPLASH_POTION;
                         if (AutoPot.mc.player.getHeldItemMainhand().isEmpty() || AutoPot.mc.currentScreen instanceof GuiChest || stacks.getItem() != itemMine) continue;
-                        AutoPot.mc.playerController.windowClick(0, i, 1, ClickType.SWAP, (EntityPlayer)AutoPot.mc.player);
-                        AutoPot.mc.playerController.windowClick(0, 36, 1, ClickType.SWAP, (EntityPlayer)AutoPot.mc.player);
+                        AutoPot.mc.playerController.windowClick(0, i, 1, ClickType.SWAP, AutoPot.mc.player);
+                        AutoPot.mc.playerController.windowClick(0, 36, 1, ClickType.SWAP, AutoPot.mc.player);
                     }
                     break;
                 }
@@ -187,8 +187,8 @@ extends Module {
                     }
                 }
             }
-            AutoPot.mc.player.connection.sendPacket((Packet)new CPacketPlayer.Rotation(rotation[1], rotation[0], AutoPot.mc.player.onGround));
-            AutoPot.mc.playerController.processRightClick((EntityPlayer)AutoPot.mc.player, (World)AutoPot.mc.world, EnumHand.MAIN_HAND);
+            AutoPot.mc.player.connection.sendPacket(new CPacketPlayer.Rotation(rotation[1], rotation[0], AutoPot.mc.player.onGround));
+            AutoPot.mc.playerController.processRightClick(AutoPot.mc.player, AutoPot.mc.world, EnumHand.MAIN_HAND);
             InventoryUtil.switchTo(oldSlot);
         }
         InventoryUtil.switchTo(oldSlot);
@@ -233,13 +233,13 @@ extends Module {
     }
 
     private int findPotions(Potion effect, int amplifier) {
-        int slot = InventoryUtil.findInHotbar(itemStack -> this.potCheck((ItemStack)itemStack, effect, amplifier));
+        int slot = InventoryUtil.findInHotbar(itemStack -> this.potCheck(itemStack, effect, amplifier));
         return slot;
     }
 
     private boolean potCheck(ItemStack itemStack, Potion effect, int amplifier) {
         boolean isSplashPot = itemStack.getItem() instanceof ItemSplashPotion;
-        boolean hasCorrectEffect = PotionUtils.getEffectsFromStack((ItemStack)itemStack).stream().anyMatch(potEffect -> potEffect.getPotion() == effect && potEffect.getAmplifier() == amplifier);
+        boolean hasCorrectEffect = PotionUtils.getEffectsFromStack(itemStack).stream().anyMatch(potEffect -> potEffect.getPotion() == effect && potEffect.getAmplifier() == amplifier);
         return isSplashPot && hasCorrectEffect;
     }
 
@@ -248,32 +248,32 @@ extends Module {
         this.speedStopWatch.reset();
     }
 
-    private static enum Pages {
+    private enum Pages {
         Speed,
         Health,
         Misc,
-        Rotation;
+        Rotation
 
     }
 
-    private static enum AirRots {
+    private enum AirRots {
         Add,
         Redo,
-        NoRotate;
+        NoRotate
 
     }
 
-    public static enum RotationMode {
+    public enum RotationMode {
         Normal,
         Custom,
-        Simple;
+        Simple
 
     }
 
-    public static enum refillModes {
+    public enum refillModes {
         Pickup,
         Quick,
-        Swap;
+        Swap
 
     }
 }

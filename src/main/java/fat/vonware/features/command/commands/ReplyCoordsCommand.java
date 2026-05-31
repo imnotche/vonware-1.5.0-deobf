@@ -12,6 +12,6 @@ extends Command {
 
     @Override
     public void execute(String[] args) {
-        ReplyCoordsCommand.mc.player.connection.sendPacket((Packet)new CPacketChatMessage("/r <Coordinates> X: " + Math.round(ReplyCoordsCommand.mc.player.posX) + " Y: " + Math.round(ReplyCoordsCommand.mc.player.posY) + " Z: " + Math.round(ReplyCoordsCommand.mc.player.posZ) + " in the " + (ReplyCoordsCommand.mc.player.dimension == 0 ? "OverWorld" : (ReplyCoordsCommand.mc.player.dimension == 1 ? "End" : (ReplyCoordsCommand.mc.player.dimension == -1 ? "Nether" : "failed to detect dimension")))));
+        ReplyCoordsCommand.mc.player.connection.sendPacket(new CPacketChatMessage("/r <Coordinates> X: " + Math.round(ReplyCoordsCommand.mc.player.posX) + " Y: " + Math.round(ReplyCoordsCommand.mc.player.posY) + " Z: " + Math.round(ReplyCoordsCommand.mc.player.posZ) + " in the " + (ReplyCoordsCommand.mc.player.dimension == 0 ? "OverWorld" : (ReplyCoordsCommand.mc.player.dimension == 1 ? "End" : (ReplyCoordsCommand.mc.player.dimension == -1 ? "Nether" : "failed to detect dimension")))));
     }
 }

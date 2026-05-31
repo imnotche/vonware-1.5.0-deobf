@@ -54,13 +54,13 @@ extends Module {
         if (slot < 9) {
             boolean packetSwitch = this.packetSwitch.getValue();
             if (packetSwitch) {
-                AutoConcrete.mc.player.connection.sendPacket((Packet)new CPacketHeldItemChange(slot));
+                AutoConcrete.mc.player.connection.sendPacket(new CPacketHeldItemChange(slot));
             } else {
                 AutoConcrete.mc.player.inventory.currentItem = slot;
             }
             runnable.run();
             if (packetSwitch) {
-                AutoConcrete.mc.player.connection.sendPacket((Packet)new CPacketHeldItemChange(oldslot));
+                AutoConcrete.mc.player.connection.sendPacket(new CPacketHeldItemChange(oldslot));
             } else {
                 AutoConcrete.mc.player.inventory.currentItem = oldslot;
             }
@@ -116,7 +116,7 @@ extends Module {
             }
             boolean helped = false;
             for (BlockPos side : this.sides) {
-                BlockPos helpingBlock = placePos.add((Vec3i)side);
+                BlockPos helpingBlock = placePos.add(side);
                 if (this.intersectsWithEntity(helpingBlock)) continue;
                 if (BlockPlaceUtil.getFirstFacing(helpingBlock) != null) {
                     this.switchTo(obby, () -> BlockPlaceUtil.placeBlock(helpingBlock, EnumHand.MAIN_HAND, this.rotate.getValue(), this.packet.getValue(), this.swing.getValue()));

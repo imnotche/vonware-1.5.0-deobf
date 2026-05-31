@@ -25,7 +25,7 @@ extends ParticleSimpleAnimated {
     @Inject(method={"<init>"}, at={@At(value="RETURN")})
     public void onParticleTotem(World worldIn, double xCoordIn, double yCoordIn, double zCoordIn, double xSpeedIn, double ySpeedIn, double zSpeedIn, CallbackInfo info) {
         if (PopParticles.INSTANCE.isEnabled()) {
-            if (PopParticles.mode.getValue().equals((Object)PopParticles.ParticleType.TRANS)) {
+            if (PopParticles.mode.getValue().equals(PopParticles.ParticleType.TRANS)) {
                 int rand = (int)(1.0 + Math.random() * 3.0);
                 switch (rand) {
                     case 1: {
@@ -45,9 +45,9 @@ extends ParticleSimpleAnimated {
                 this.setRBGColorF((float)PopParticles.red.getValue().intValue() / 255.0f, (float)PopParticles.green.getValue().intValue() / 255.0f, (float)PopParticles.blue.getValue().intValue() / 255.0f);
             }
             this.setBaseAirFriction(0.6f);
-            this.motionX *= (double)PopParticles.duration.getValue().floatValue();
-            this.motionY *= (double)PopParticles.duration.getValue().floatValue();
-            this.motionZ *= (double)PopParticles.duration.getValue().floatValue();
+            this.motionX *= PopParticles.duration.getValue().floatValue();
+            this.motionY *= PopParticles.duration.getValue().floatValue();
+            this.motionZ *= PopParticles.duration.getValue().floatValue();
         } else {
             this.particleScale *= 0.75f;
             this.particleMaxAge = 60 + this.rand.nextInt(12);

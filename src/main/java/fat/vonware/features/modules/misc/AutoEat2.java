@@ -88,7 +88,7 @@ extends Module {
     public void doEat() {
         EnumHand hand = this.doAccept(AutoEat2.mc.player.getHeldItemOffhand().getItem()) ? EnumHand.OFF_HAND : EnumHand.MAIN_HAND;
         AutoEat2.mc.gameSettings.keyBindUseItem.pressed = true;
-        AutoEat2.mc.playerController.processRightClick((EntityPlayer)AutoEat2.mc.player, (World)AutoEat2.mc.world, hand);
+        AutoEat2.mc.playerController.processRightClick(AutoEat2.mc.player, AutoEat2.mc.world, hand);
     }
 
     public int findFoodSlot() {
@@ -115,9 +115,9 @@ extends Module {
         return isAccepted;
     }
 
-    public static enum Mode {
+    public enum Mode {
         Health,
-        Food;
+        Food
 
     }
 }

@@ -70,55 +70,55 @@ extends Module {
 
     @Override
     public void onRender3D(Render3DEvent event) {
-        boolean lightning = GL11.glIsEnabled((int)2896);
-        boolean blend = GL11.glIsEnabled((int)3042);
-        boolean texture = GL11.glIsEnabled((int)3553);
-        boolean depth = GL11.glIsEnabled((int)2929);
-        boolean lineSmooth = GL11.glIsEnabled((int)2848);
+        boolean lightning = GL11.glIsEnabled(2896);
+        boolean blend = GL11.glIsEnabled(3042);
+        boolean texture = GL11.glIsEnabled(3553);
+        boolean depth = GL11.glIsEnabled(2929);
+        boolean lineSmooth = GL11.glIsEnabled(2848);
         if (lightning) {
-            GL11.glDisable((int)2896);
+            GL11.glDisable(2896);
         }
         if (!blend) {
-            GL11.glEnable((int)3042);
+            GL11.glEnable(3042);
         }
-        GL11.glLineWidth((float)this.getLineWidth());
+        GL11.glLineWidth(this.getLineWidth());
         if (texture) {
-            GL11.glDisable((int)3553);
+            GL11.glDisable(3553);
         }
         if (depth) {
-            GL11.glDisable((int)2929);
+            GL11.glDisable(2929);
         }
         if (!lineSmooth) {
-            GL11.glEnable((int)2848);
+            GL11.glEnable(2848);
         }
-        GlStateManager.blendFunc((GlStateManager.SourceFactor)GlStateManager.SourceFactor.SRC_ALPHA, (GlStateManager.DestFactor)GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
-        GL11.glHint((int)3154, (int)4354);
-        GlStateManager.depthMask((boolean)false);
+        GlStateManager.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
+        GL11.glHint(3154, 4354);
+        GlStateManager.depthMask(false);
         Entity renderEntity = RenderMethods.getEntity();
         Frustum frustum = Interpolation.createFrustum(renderEntity);
         List<EntityPlayer> playerList = Skeleton.mc.world.playerEntities;
         EntityPlayerSP o = Skeleton.mc.player;
-        this.rotationList.keySet().removeIf(player -> player == null || player.equals(o) || player.isPlayerSleeping() || player.isSpectator() || EntityUtil.isDead((Entity)player));
+        this.rotationList.keySet().removeIf(player -> player == null || player.equals(o) || player.isPlayerSleeping() || player.isSpectator() || EntityUtil.isDead(player));
         for (EntityPlayer player2 : playerList) {
             AxisAlignedBB bb;
             if (player2 == null || !frustum.isBoundingBoxInFrustum(bb = player2.getEntityBoundingBox()) || this.rotationList.get(player2) == null) continue;
             this.renderSkeleton(player2, this.rotationList.get(player2));
         }
-        GlStateManager.depthMask((boolean)true);
+        GlStateManager.depthMask(true);
         if (!lineSmooth) {
-            GL11.glDisable((int)2848);
+            GL11.glDisable(2848);
         }
         if (depth) {
-            GL11.glEnable((int)2929);
+            GL11.glEnable(2929);
         }
         if (texture) {
-            GL11.glEnable((int)3553);
+            GL11.glEnable(3553);
         }
         if (!blend) {
-            GL11.glDisable((int)3042);
+            GL11.glDisable(3042);
         }
         if (lightning) {
-            GL11.glEnable((int)2896);
+            GL11.glEnable(2896);
         }
     }
 
@@ -126,7 +126,7 @@ extends Module {
     public void onDeath(DeathEvent event) {
         if (event.getEntity() instanceof EntityPlayer) {
             EntityPlayer player = event.getEntity();
-            this.rotationList.keySet().remove(player);
+            this.rotationList.remove(player);
         }
     }
 
@@ -134,135 +134,135 @@ extends Module {
         GlStateManager.pushMatrix();
         if (Vonware.friendManager.isFriend(player)) {
             Color frdColor = this.getFriendColour();
-            GlStateManager.color((float)((float)frdColor.getRed() / 255.0f), (float)((float)frdColor.getGreen() / 255.0f), (float)((float)frdColor.getBlue() / 255.0f), (float)((float)this.getColor().getAlpha() / 255.0f));
+            GlStateManager.color((float)frdColor.getRed() / 255.0f, (float)frdColor.getGreen() / 255.0f, (float)frdColor.getBlue() / 255.0f, (float)this.getColor().getAlpha() / 255.0f);
         } else {
             Color color = this.getColor();
-            GlStateManager.color((float)((float)color.getRed() / 255.0f), (float)((float)color.getGreen() / 255.0f), (float)((float)color.getBlue() / 255.0f), (float)((float)color.getAlpha() / 255.0f));
+            GlStateManager.color((float)color.getRed() / 255.0f, (float)color.getGreen() / 255.0f, (float)color.getBlue() / 255.0f, (float)color.getAlpha() / 255.0f);
         }
-        Vec3d interpolateEntity = Interpolation.interpolateEntity((Entity)player);
-        GlStateManager.translate((double)interpolateEntity.x, (double)interpolateEntity.y, (double)interpolateEntity.z);
-        GlStateManager.rotate((float)(-player.renderYawOffset), (float)0.0f, (float)1.0f, (float)0.0f);
-        GlStateManager.translate((double)0.0, (double)0.0, (double)(player.isSneaking() ? -0.235 : 0.0));
+        Vec3d interpolateEntity = Interpolation.interpolateEntity(player);
+        GlStateManager.translate(interpolateEntity.x, interpolateEntity.y, interpolateEntity.z);
+        GlStateManager.rotate(-player.renderYawOffset, 0.0f, 1.0f, 0.0f);
+        GlStateManager.translate(0.0, 0.0, player.isSneaking() ? -0.235 : 0.0);
         float sneak = player.isSneaking() ? 0.6f : 0.75f;
         if (player.isElytraFlying()) {
             float f2 = (float)player.getTicksElytraFlying() + mc.getRenderPartialTicks();
-            float f22 = MathHelper.clamp((float)(f2 * f2 / 100.0f), (float)0.0f, (float)1.0f);
-            GlStateManager.rotate((float)(f22 * (90.0f - player.rotationPitch)), (float)1.0f, (float)0.0f, (float)0.0f);
+            float f22 = MathHelper.clamp(f2 * f2 / 100.0f, 0.0f, 1.0f);
+            GlStateManager.rotate(f22 * (90.0f - player.rotationPitch), 1.0f, 0.0f, 0.0f);
             Vec3d vec3d = player.getLook(mc.getRenderPartialTicks());
             double d0 = player.motionX * player.motionX + player.motionZ * player.motionZ;
             double d2 = vec3d.x * vec3d.x + vec3d.z * vec3d.z;
             if (d0 > 0.0 && d2 > 0.0) {
                 double d3 = (player.motionX * vec3d.x + player.motionZ * vec3d.z) / (Math.sqrt(d0) * Math.sqrt(d2));
                 double d4 = player.motionX * vec3d.z - player.motionZ * vec3d.x;
-                GlStateManager.rotate((float)((float)(Math.signum(d4) * Math.acos(d3)) * 180.0f / (float)Math.PI), (float)0.0f, (float)1.0f, (float)0.0f);
+                GlStateManager.rotate((float)(Math.signum(d4) * Math.acos(d3)) * 180.0f / (float)Math.PI, 0.0f, 1.0f, 0.0f);
             }
         }
         GlStateManager.pushMatrix();
-        GlStateManager.translate((double)-0.125, (double)sneak, (double)0.0);
+        GlStateManager.translate(-0.125, sneak, 0.0);
         if (rotations[3][0] != 0.0f) {
-            GlStateManager.rotate((float)(rotations[3][0] * 57.295776f), (float)1.0f, (float)0.0f, (float)0.0f);
+            GlStateManager.rotate(rotations[3][0] * 57.295776f, 1.0f, 0.0f, 0.0f);
         }
         if (rotations[3][1] != 0.0f) {
-            GlStateManager.rotate((float)(rotations[3][1] * 57.295776f), (float)0.0f, (float)1.0f, (float)0.0f);
+            GlStateManager.rotate(rotations[3][1] * 57.295776f, 0.0f, 1.0f, 0.0f);
         }
         if (rotations[3][2] != 0.0f) {
-            GlStateManager.rotate((float)(rotations[3][2] * 57.295776f), (float)0.0f, (float)0.0f, (float)1.0f);
+            GlStateManager.rotate(rotations[3][2] * 57.295776f, 0.0f, 0.0f, 1.0f);
         }
-        GlStateManager.glBegin((int)3);
-        GL11.glVertex2d((double)0.0, (double)0.0);
-        GL11.glVertex2d((double)0.0, (double)(-sneak));
+        GlStateManager.glBegin(3);
+        GL11.glVertex2d(0.0, 0.0);
+        GL11.glVertex2d(0.0, -sneak);
         GlStateManager.glEnd();
         GlStateManager.popMatrix();
         GlStateManager.pushMatrix();
-        GlStateManager.translate((double)0.125, (double)sneak, (double)0.0);
+        GlStateManager.translate(0.125, sneak, 0.0);
         if (rotations[4][0] != 0.0f) {
-            GlStateManager.rotate((float)(rotations[4][0] * 57.295776f), (float)1.0f, (float)0.0f, (float)0.0f);
+            GlStateManager.rotate(rotations[4][0] * 57.295776f, 1.0f, 0.0f, 0.0f);
         }
         if (rotations[4][1] != 0.0f) {
-            GlStateManager.rotate((float)(rotations[4][1] * 57.295776f), (float)0.0f, (float)1.0f, (float)0.0f);
+            GlStateManager.rotate(rotations[4][1] * 57.295776f, 0.0f, 1.0f, 0.0f);
         }
         if (rotations[4][2] != 0.0f) {
-            GlStateManager.rotate((float)(rotations[4][2] * 57.295776f), (float)0.0f, (float)0.0f, (float)1.0f);
+            GlStateManager.rotate(rotations[4][2] * 57.295776f, 0.0f, 0.0f, 1.0f);
         }
-        GlStateManager.glBegin((int)3);
-        GL11.glVertex2d((double)0.0, (double)0.0);
-        GL11.glVertex2d((double)0.0, (double)(-sneak));
+        GlStateManager.glBegin(3);
+        GL11.glVertex2d(0.0, 0.0);
+        GL11.glVertex2d(0.0, -sneak);
         GlStateManager.glEnd();
         GlStateManager.popMatrix();
-        GlStateManager.translate((double)0.0, (double)0.0, (double)(player.isSneaking() ? 0.25 : 0.0));
+        GlStateManager.translate(0.0, 0.0, player.isSneaking() ? 0.25 : 0.0);
         GlStateManager.pushMatrix();
         double sneakOffset = 0.0;
         if (player.isSneaking()) {
             sneakOffset = -0.05;
         }
-        GlStateManager.translate((double)0.0, (double)sneakOffset, (double)(player.isSneaking() ? -0.01725 : 0.0));
+        GlStateManager.translate(0.0, sneakOffset, player.isSneaking() ? -0.01725 : 0.0);
         GlStateManager.pushMatrix();
-        GlStateManager.translate((double)-0.375, (double)((double)sneak + 0.55), (double)0.0);
+        GlStateManager.translate(-0.375, (double)sneak + 0.55, 0.0);
         if (rotations[1][0] != 0.0f) {
-            GlStateManager.rotate((float)(rotations[1][0] * 57.295776f), (float)1.0f, (float)0.0f, (float)0.0f);
+            GlStateManager.rotate(rotations[1][0] * 57.295776f, 1.0f, 0.0f, 0.0f);
         }
         if (rotations[1][1] != 0.0f) {
-            GlStateManager.rotate((float)(rotations[1][1] * 57.295776f), (float)0.0f, (float)1.0f, (float)0.0f);
+            GlStateManager.rotate(rotations[1][1] * 57.295776f, 0.0f, 1.0f, 0.0f);
         }
         if (rotations[1][2] != 0.0f) {
-            GlStateManager.rotate((float)(-rotations[1][2] * 57.295776f), (float)0.0f, (float)0.0f, (float)1.0f);
+            GlStateManager.rotate(-rotations[1][2] * 57.295776f, 0.0f, 0.0f, 1.0f);
         }
-        GlStateManager.glBegin((int)3);
-        GL11.glVertex2d((double)0.0, (double)0.0);
-        GL11.glVertex2d((double)0.0, (double)-0.5);
+        GlStateManager.glBegin(3);
+        GL11.glVertex2d(0.0, 0.0);
+        GL11.glVertex2d(0.0, -0.5);
         GlStateManager.glEnd();
         GlStateManager.popMatrix();
         GlStateManager.pushMatrix();
-        GlStateManager.translate((double)0.375, (double)((double)sneak + 0.55), (double)0.0);
+        GlStateManager.translate(0.375, (double)sneak + 0.55, 0.0);
         if (rotations[2][0] != 0.0f) {
-            GlStateManager.rotate((float)(rotations[2][0] * 57.295776f), (float)1.0f, (float)0.0f, (float)0.0f);
+            GlStateManager.rotate(rotations[2][0] * 57.295776f, 1.0f, 0.0f, 0.0f);
         }
         if (rotations[2][1] != 0.0f) {
-            GlStateManager.rotate((float)(rotations[2][1] * 57.295776f), (float)0.0f, (float)1.0f, (float)0.0f);
+            GlStateManager.rotate(rotations[2][1] * 57.295776f, 0.0f, 1.0f, 0.0f);
         }
         if (rotations[2][2] != 0.0f) {
-            GlStateManager.rotate((float)(-rotations[2][2] * 57.295776f), (float)0.0f, (float)0.0f, (float)1.0f);
+            GlStateManager.rotate(-rotations[2][2] * 57.295776f, 0.0f, 0.0f, 1.0f);
         }
-        GlStateManager.glBegin((int)3);
-        GL11.glVertex2d((double)0.0, (double)0.0);
-        GL11.glVertex2d((double)0.0, (double)-0.5);
+        GlStateManager.glBegin(3);
+        GL11.glVertex2d(0.0, 0.0);
+        GL11.glVertex2d(0.0, -0.5);
         GlStateManager.glEnd();
         GlStateManager.popMatrix();
         GlStateManager.pushMatrix();
-        GlStateManager.translate((double)0.0, (double)((double)sneak + 0.55), (double)0.0);
+        GlStateManager.translate(0.0, (double)sneak + 0.55, 0.0);
         if (rotations[0][0] != 0.0f) {
-            GlStateManager.rotate((float)(rotations[0][0] * 57.295776f), (float)1.0f, (float)0.0f, (float)0.0f);
+            GlStateManager.rotate(rotations[0][0] * 57.295776f, 1.0f, 0.0f, 0.0f);
         }
-        GlStateManager.glBegin((int)3);
-        GL11.glVertex2d((double)0.0, (double)0.0);
-        GL11.glVertex2d((double)0.0, (double)0.3);
+        GlStateManager.glBegin(3);
+        GL11.glVertex2d(0.0, 0.0);
+        GL11.glVertex2d(0.0, 0.3);
         GlStateManager.glEnd();
         GlStateManager.popMatrix();
         GlStateManager.popMatrix();
-        GlStateManager.rotate((float)(player.isSneaking() ? 25.0f : 0.0f), (float)1.0f, (float)0.0f, (float)0.0f);
+        GlStateManager.rotate(player.isSneaking() ? 25.0f : 0.0f, 1.0f, 0.0f, 0.0f);
         if (player.isSneaking()) {
             sneakOffset = -0.16175;
         }
-        GlStateManager.translate((double)0.0, (double)sneakOffset, (double)(player.isSneaking() ? -0.48025 : 0.0));
+        GlStateManager.translate(0.0, sneakOffset, player.isSneaking() ? -0.48025 : 0.0);
         GlStateManager.pushMatrix();
-        GlStateManager.translate((double)0.0, (double)sneak, (double)0.0);
-        GlStateManager.glBegin((int)3);
-        GL11.glVertex2d((double)-0.125, (double)0.0);
-        GL11.glVertex2d((double)0.125, (double)0.0);
+        GlStateManager.translate(0.0, sneak, 0.0);
+        GlStateManager.glBegin(3);
+        GL11.glVertex2d(-0.125, 0.0);
+        GL11.glVertex2d(0.125, 0.0);
         GlStateManager.glEnd();
         GlStateManager.popMatrix();
         GlStateManager.pushMatrix();
-        GlStateManager.translate((double)0.0, (double)sneak, (double)0.0);
-        GlStateManager.glBegin((int)3);
-        GL11.glVertex2d((double)0.0, (double)0.0);
-        GL11.glVertex2d((double)0.0, (double)0.55);
+        GlStateManager.translate(0.0, sneak, 0.0);
+        GlStateManager.glBegin(3);
+        GL11.glVertex2d(0.0, 0.0);
+        GL11.glVertex2d(0.0, 0.55);
         GlStateManager.glEnd();
         GlStateManager.popMatrix();
         GlStateManager.pushMatrix();
-        GlStateManager.translate((double)0.0, (double)((double)sneak + 0.55), (double)0.0);
-        GlStateManager.glBegin((int)3);
-        GL11.glVertex2d((double)-0.375, (double)0.0);
-        GL11.glVertex2d((double)0.375, (double)0.0);
+        GlStateManager.translate(0.0, (double)sneak + 0.55, 0.0);
+        GlStateManager.glBegin(3);
+        GL11.glVertex2d(-0.375, 0.0);
+        GL11.glVertex2d(0.375, 0.0);
         GlStateManager.glEnd();
         GlStateManager.popMatrix();
         GlStateManager.popMatrix();

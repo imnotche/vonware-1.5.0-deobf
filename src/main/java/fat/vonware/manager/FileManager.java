@@ -32,8 +32,8 @@ extends Feature {
 
     public static boolean appendTextFile(String data, String file) {
         try {
-            Path path = Paths.get(file, new String[0]);
-            Files.write(path, Collections.singletonList(data), StandardCharsets.UTF_8, Files.exists(path, new LinkOption[0]) ? StandardOpenOption.APPEND : StandardOpenOption.CREATE);
+            Path path = Paths.get(file);
+            Files.write(path, Collections.singletonList(data), StandardCharsets.UTF_8, Files.exists(path) ? StandardOpenOption.APPEND : StandardOpenOption.CREATE);
         }
         catch (IOException e) {
             System.out.println("WARNING: Unable to write file: " + file);
@@ -44,7 +44,7 @@ extends Feature {
 
     public static List<String> readTextFileAllLines(String file) {
         try {
-            Path path = Paths.get(file, new String[0]);
+            Path path = Paths.get(file);
             return Files.readAllLines(path, StandardCharsets.UTF_8);
         }
         catch (IOException e) {
@@ -67,16 +67,16 @@ extends Feature {
     }
 
     private Path getRoot() {
-        return Paths.get("", new String[0]);
+        return Paths.get("");
     }
 
     private void createDirectory(Path dir) {
         try {
-            if (!Files.isDirectory(dir, new LinkOption[0])) {
-                if (Files.exists(dir, new LinkOption[0])) {
+            if (!Files.isDirectory(dir)) {
+                if (Files.exists(dir)) {
                     Files.delete(dir);
                 }
-                Files.createDirectories(dir, new FileAttribute[0]);
+                Files.createDirectories(dir);
             }
         }
         catch (IOException e) {
@@ -98,7 +98,7 @@ extends Feature {
     }
 
     public Path getBaseResolve(String ... paths) {
-        String[] names = (String[])this.expandPaths(paths).toArray(String[]::new);
+        String[] names = this.expandPaths(paths).toArray(String[]::new);
         if (names.length < 1) {
             throw new IllegalArgumentException("missing path");
         }

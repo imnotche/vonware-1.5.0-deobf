@@ -81,7 +81,7 @@ extends Module {
     private EntityPlayer findThrower(EntityEnderPearl pearl) {
         Minecraft mc = Minecraft.getMinecraft();
         for (EntityPlayer player : mc.world.playerEntities) {
-            if (!(player.getDistance((Entity)pearl) < 5.0f)) continue;
+            if (!(player.getDistance(pearl) < 5.0f)) continue;
             return player;
         }
         return null;
@@ -90,7 +90,7 @@ extends Module {
     private void renderNametag(EntityEnderPearl pearl, String name, float partialTicks) {
         EntityPlayer thrower;
         Minecraft mc = Minecraft.getMinecraft();
-        Vec3d interpolatedPos = Interpolation.interpolateEntity((Entity)pearl);
+        Vec3d interpolatedPos = Interpolation.interpolateEntity(pearl);
         Entity camera = mc.getRenderViewEntity();
         assert (camera != null);
         double originalPositionX = camera.posX;
@@ -116,14 +116,14 @@ extends Module {
             name = NameHider.INSTANCE.newName.getValue();
         }
         GlStateManager.pushMatrix();
-        GlStateManager.translate((double)interpolatedPos.x, (double)(interpolatedPos.y + 0.5), (double)interpolatedPos.z);
-        GlStateManager.rotate((float)(-mc.getRenderManager().playerViewY), (float)0.0f, (float)1.0f, (float)0.0f);
-        GlStateManager.rotate((float)mc.getRenderManager().playerViewX, (float)(mc.gameSettings.thirdPersonView == 2 ? -1.0f : 1.0f), (float)0.0f, (float)0.0f);
-        GlStateManager.scale((double)(-scale), (double)(-scale), (double)scale);
+        GlStateManager.translate(interpolatedPos.x, interpolatedPos.y + 0.5, interpolatedPos.z);
+        GlStateManager.rotate(-mc.getRenderManager().playerViewY, 0.0f, 1.0f, 0.0f);
+        GlStateManager.rotate(mc.getRenderManager().playerViewX, mc.gameSettings.thirdPersonView == 2 ? -1.0f : 1.0f, 0.0f, 0.0f);
+        GlStateManager.scale(-scale, -scale, scale);
         GlStateManager.disableLighting();
         GlStateManager.disableDepth();
         GlStateManager.enableBlend();
-        GlStateManager.tryBlendFuncSeparate((GlStateManager.SourceFactor)GlStateManager.SourceFactor.SRC_ALPHA, (GlStateManager.DestFactor)GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, (GlStateManager.SourceFactor)GlStateManager.SourceFactor.ONE, (GlStateManager.DestFactor)GlStateManager.DestFactor.ZERO);
+        GlStateManager.tryBlendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
         int color = this.red.getValue() << 16 | this.green.getValue() << 8 | this.blue.getValue();
         PearlNametags.drawNameTagRect(-width - 1, -9.0f, width + 1, 1.0f, 0, 0, 1.0f);
         if (Vonware.moduleManager.getModuleByName("CustomFont").isEnabled()) {
@@ -146,7 +146,7 @@ extends Module {
 
     public static void drawNameTagRect(float left, float top, float right, float bottom, int color, int border, float width) {
         PearlNametags.quickDrawRect(left, top, right, bottom, color, false);
-        GL11.glLineWidth((float)width);
+        GL11.glLineWidth(width);
         PearlNametags.quickDrawRect(left, top, right, bottom, border, true);
     }
 
@@ -159,12 +159,12 @@ extends Module {
         BufferBuilder bufferbuilder = tessellator.getBuffer();
         GlStateManager.enableBlend();
         GlStateManager.disableTexture2D();
-        GlStateManager.tryBlendFuncSeparate((int)770, (int)771, (int)1, (int)0);
+        GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);
         bufferbuilder.begin(line ? 2 : 7, DefaultVertexFormats.POSITION_COLOR);
-        bufferbuilder.pos((double)x, (double)y2, 0.0).color(r, g, b, a).endVertex();
-        bufferbuilder.pos((double)x2, (double)y2, 0.0).color(r, g, b, a).endVertex();
-        bufferbuilder.pos((double)x2, (double)y, 0.0).color(r, g, b, a).endVertex();
-        bufferbuilder.pos((double)x, (double)y, 0.0).color(r, g, b, a).endVertex();
+        bufferbuilder.pos(x, y2, 0.0).color(r, g, b, a).endVertex();
+        bufferbuilder.pos(x2, y2, 0.0).color(r, g, b, a).endVertex();
+        bufferbuilder.pos(x2, y, 0.0).color(r, g, b, a).endVertex();
+        bufferbuilder.pos(x, y, 0.0).color(r, g, b, a).endVertex();
         tessellator.draw();
         GlStateManager.enableTexture2D();
         GlStateManager.disableBlend();

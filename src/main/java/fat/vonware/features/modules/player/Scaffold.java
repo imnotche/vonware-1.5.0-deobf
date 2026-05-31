@@ -135,7 +135,7 @@ extends Module {
 
     public boolean isOffsetBBEmpty(double offsetX, double offsetY, double offsetZ) {
         EntityPlayerSP playerSP = Scaffold.mc.player;
-        return Scaffold.mc.world.getCollisionBoxes((Entity)playerSP, playerSP.getEntityBoundingBox().offset(offsetX, offsetY, offsetZ)).isEmpty();
+        return Scaffold.mc.world.getCollisionBoxes(playerSP, playerSP.getEntityBoundingBox().offset(offsetX, offsetY, offsetZ)).isEmpty();
     }
 
     @Override
@@ -166,7 +166,7 @@ extends Module {
         if (this.tower.getValue().booleanValue() && this.breakCrystal.getValue().booleanValue()) {
             BlockUtil.breakCrystalInWay(this.PlacePos);
         }
-        BlockPos blockPos = this.PlacePos = this.sameY.getValue() == false || Scaffold.mc.player.posY - (double)this.PlacePos.getY() > (double)this.yCheck.getValue().floatValue() || this.airCheck.getValue() != false && !BlockUtil.canReplace(new BlockPos(Scaffold.mc.player.posX, Scaffold.mc.player.posY - 1.0, Scaffold.mc.player.posZ)) || MovementUtil.isJumping() && !MovementUtil.isMoving() || new BlockPos(Scaffold.mc.player.posX, Scaffold.mc.player.posY - 1.0, Scaffold.mc.player.posZ).getY() < this.PlacePos.getY() ? new BlockPos(Scaffold.mc.player.posX, Scaffold.mc.player.posY - 1.0, Scaffold.mc.player.posZ) : new BlockPos(Scaffold.mc.player.posX, (double)this.PlacePos.getY(), Scaffold.mc.player.posZ);
+        BlockPos blockPos = this.PlacePos = this.sameY.getValue() == false || Scaffold.mc.player.posY - (double)this.PlacePos.getY() > (double)this.yCheck.getValue().floatValue() || this.airCheck.getValue() != false && !BlockUtil.canReplace(new BlockPos(Scaffold.mc.player.posX, Scaffold.mc.player.posY - 1.0, Scaffold.mc.player.posZ)) || MovementUtil.isJumping() && !MovementUtil.isMoving() || new BlockPos(Scaffold.mc.player.posX, Scaffold.mc.player.posY - 1.0, Scaffold.mc.player.posZ).getY() < this.PlacePos.getY() ? new BlockPos(Scaffold.mc.player.posX, Scaffold.mc.player.posY - 1.0, Scaffold.mc.player.posZ) : new BlockPos(Scaffold.mc.player.posX, this.PlacePos.getY(), Scaffold.mc.player.posZ);
         if (this.down.getValue().booleanValue() && Scaffold.mc.gameSettings.keyBindSprint.isKeyDown()) {
             this.PlacePos = new BlockPos(Scaffold.mc.player.posX, Scaffold.mc.player.posY - 2.0, Scaffold.mc.player.posZ);
         }
@@ -229,7 +229,7 @@ extends Module {
         int newSlot = -1;
         for (int i = 0; i < 9; ++i) {
             ItemStack stack = Scaffold.mc.player.inventory.getStackInSlot(i);
-            if (InventoryUtil.isNull(stack) || !(stack.getItem() instanceof ItemBlock) || !Block.getBlockFromItem((Item)stack.getItem()).getDefaultState().isFullBlock()) continue;
+            if (InventoryUtil.isNull(stack) || !(stack.getItem() instanceof ItemBlock) || !Block.getBlockFromItem(stack.getItem()).getDefaultState().isFullBlock()) continue;
             newSlot = i;
             break;
         }
@@ -262,7 +262,7 @@ extends Module {
         this.rotateTimer.reset();
         BlockPos neighbour = pos.offset(side);
         EnumFacing opposite = side.getOpposite();
-        this.faceVector(new Vec3d((Vec3i)neighbour).add(0.5, 0.5, 0.5).add(new Vec3d(opposite.getDirectionVec()).scale(0.5)));
+        this.faceVector(new Vec3d(neighbour).add(0.5, 0.5, 0.5).add(new Vec3d(opposite.getDirectionVec()).scale(0.5)));
         this.placeTimer.reset();
         BlockPlaceUtil.placeBlock(pos, EnumHand.MAIN_HAND, this.rotate.getValue(), false, this.swing.getValue());
         if (switched) {
@@ -270,10 +270,10 @@ extends Module {
         }
     }
 
-    public static enum SwapMode {
+    public enum SwapMode {
         None,
         Normal,
-        Silent;
+        Silent
 
     }
 }

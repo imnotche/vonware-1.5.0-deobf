@@ -47,7 +47,7 @@ implements Util {
         double diffXZ = Math.sqrt(diffX * diffX + diffZ * diffZ);
         float yaw = (float)Math.toDegrees(Math.atan2(diffZ, diffX)) - 90.0f;
         float pitch = (float)(-Math.toDegrees(Math.atan2(diffY, diffXZ)));
-        return new float[]{EntityUtil.mc.player.rotationYaw + MathHelper.wrapDegrees((float)(yaw - EntityUtil.mc.player.rotationYaw)), EntityUtil.mc.player.rotationPitch + MathHelper.wrapDegrees((float)(pitch - EntityUtil.mc.player.rotationPitch))};
+        return new float[]{EntityUtil.mc.player.rotationYaw + MathHelper.wrapDegrees(yaw - EntityUtil.mc.player.rotationYaw), EntityUtil.mc.player.rotationPitch + MathHelper.wrapDegrees(pitch - EntityUtil.mc.player.rotationPitch)};
     }
 
     public static Vec3d getEyesPos() {
@@ -56,14 +56,14 @@ implements Util {
 
     public static boolean isUnderCrystalAttack() {
         for (EntityEnderCrystal crystal : EntityUtil.mc.world.getEntitiesWithinAABB(EntityEnderCrystal.class, EntityUtil.mc.player.getEntityBoundingBox().grow(6.0))) {
-            if (!(EntityUtil.calculateDamage(crystal, (EntityPlayer)EntityUtil.mc.player) > 6.0f)) continue;
+            if (!(EntityUtil.calculateDamage(crystal, EntityUtil.mc.player) > 6.0f)) continue;
             return true;
         }
         return false;
     }
 
     public static float calculateDamage(EntityEnderCrystal crystal, EntityPlayer player) {
-        double distance = player.getDistance((Entity)crystal);
+        double distance = player.getDistance(crystal);
         if (distance > 12.0) {
             return 0.0f;
         }
@@ -72,7 +72,7 @@ implements Util {
     }
 
     public static boolean isPhasing() {
-        return EntityUtil.isPhasing((EntityPlayer)EntityUtil.mc.player);
+        return EntityUtil.isPhasing(EntityUtil.mc.player);
     }
 
     public static boolean isSuffocating(EntityPlayer player) {
@@ -105,12 +105,12 @@ implements Util {
 
     public static boolean isPhasing(EntityPlayer player) {
         AxisAlignedBB bb = player.getEntityBoundingBox();
-        for (int x = MathHelper.floor((double)bb.minX); x < MathHelper.floor((double)bb.maxX) + 1; ++x) {
-            for (int y = MathHelper.floor((double)bb.minY); y < MathHelper.floor((double)bb.maxY) + 1; ++y) {
-                for (int z = MathHelper.floor((double)bb.minZ); z < MathHelper.floor((double)bb.maxZ) + 1; ++z) {
+        for (int x = MathHelper.floor(bb.minX); x < MathHelper.floor(bb.maxX) + 1; ++x) {
+            for (int y = MathHelper.floor(bb.minY); y < MathHelper.floor(bb.maxY) + 1; ++y) {
+                for (int z = MathHelper.floor(bb.minZ); z < MathHelper.floor(bb.maxZ) + 1; ++z) {
                     BlockPos pos = new BlockPos(x, y, z);
                     IBlockState state = EntityUtil.mc.world.getBlockState(pos);
-                    AxisAlignedBB blockBB = state.getSelectedBoundingBox((World)EntityUtil.mc.world, pos);
+                    AxisAlignedBB blockBB = state.getSelectedBoundingBox(EntityUtil.mc.world, pos);
                     if (!state.getMaterial().blocksMovement() || !bb.intersects(blockBB)) continue;
                     return true;
                 }
@@ -125,9 +125,9 @@ implements Util {
 
     public static void attackEntity(Entity entity, boolean packet, boolean swingArm) {
         if (packet) {
-            EntityUtil.mc.player.connection.sendPacket((Packet)new CPacketUseEntity(entity));
+            EntityUtil.mc.player.connection.sendPacket(new CPacketUseEntity(entity));
         } else {
-            EntityUtil.mc.playerController.attackEntity((EntityPlayer)EntityUtil.mc.player, entity);
+            EntityUtil.mc.playerController.attackEntity(EntityUtil.mc.player, entity);
         }
         if (swingArm) {
             EntityUtil.mc.player.swingArm(EnumHand.MAIN_HAND);
@@ -135,7 +135,7 @@ implements Util {
     }
 
     public static int getDamagePercent(ItemStack stack) {
-        return (int)((double)(stack.getMaxDamage() - stack.getItemDamage()) / Math.max(0.1, (double)stack.getMaxDamage()) * 100.0);
+        return (int)((double)(stack.getMaxDamage() - stack.getItemDamage()) / Math.max(0.1, stack.getMaxDamage()) * 100.0);
     }
 
     public static boolean isTrapped(EntityPlayer player) {
@@ -143,7 +143,7 @@ implements Util {
         poses.addAll(EntityUtil.getOffsetList(0, false));
         poses.add(new Vec3d(0.0, 2.0, 0.0));
         for (Vec3d vec : poses) {
-            Block block = EntityUtil.mc.world.getBlockState(new BlockPos((Entity)player).add(vec.x, vec.y, vec.z)).getBlock();
+            Block block = EntityUtil.mc.world.getBlockState(new BlockPos(player).add(vec.x, vec.y, vec.z)).getBlock();
             if (block == Blocks.OBSIDIAN || block == Blocks.BEDROCK) continue;
             return false;
         }
@@ -165,7 +165,7 @@ implements Util {
     }
 
     public static boolean isValid(EntityPlayer player) {
-        return player != null && !EntityUtil.isDead((Entity)player) && !player.equals((Object)EntityUtil.mc.player) && !player.getName().equals(EntityUtil.mc.player.getName()) && !Vonware.friendManager.isFriend(player);
+        return player != null && !EntityUtil.isDead(player) && !player.equals(EntityUtil.mc.player) && !player.getName().equals(EntityUtil.mc.player.getName()) && !Vonware.friendManager.isFriend(player);
     }
 
     public static boolean isPlayerSafe(EntityPlayer player) {
@@ -178,7 +178,7 @@ implements Util {
         double d0 = p_X - x;
         double d1 = p_Y - y;
         double d2 = p_Z - z;
-        return MathHelper.sqrt((double)(d0 * d0 + d1 * d1 + d2 * d2));
+        return MathHelper.sqrt(d0 * d0 + d1 * d1 + d2 * d2);
     }
 
     public static boolean isSafe(Entity entity) {
@@ -194,13 +194,13 @@ implements Util {
     }
 
     public static boolean isInBurrow(EntityPlayer player) {
-        BlockPos pos = PositionUtil.getPosition((Entity)player);
+        BlockPos pos = PositionUtil.getPosition(player);
         return EntityUtil.isBurrow(pos, player) || EntityUtil.isBurrow(pos.up(), player);
     }
 
     public static boolean isBurrow(BlockPos pos, EntityPlayer player) {
         IBlockState state = EntityUtil.mc.world.getBlockState(pos);
-        return burrowList.contains(state.getBlock()) && state.getBoundingBox((IBlockAccess)EntityUtil.mc.world, (BlockPos)pos).offset((BlockPos)pos).maxY > player.posY;
+        return burrowList.contains(state.getBlock()) && state.getBoundingBox(EntityUtil.mc.world, pos).offset(pos).maxY > player.posY;
     }
 
     public static boolean isBurrow(EntityPlayer target) {
@@ -232,7 +232,7 @@ implements Util {
 
     public static List<Vec3d> getVarOffsetList(int n, int n2, int n3) {
         ArrayList<Vec3d> arrayList = new ArrayList<Vec3d>();
-        arrayList.add(new Vec3d((double)n, (double)n2, (double)n3));
+        arrayList.add(new Vec3d(n, n2, n3));
         return arrayList;
     }
 
@@ -281,12 +281,12 @@ implements Util {
 
     public static List<Vec3d> getOffsetList(int y, boolean floor) {
         ArrayList<Vec3d> offsets = new ArrayList<Vec3d>();
-        offsets.add(new Vec3d(-1.0, (double)y, 0.0));
-        offsets.add(new Vec3d(1.0, (double)y, 0.0));
-        offsets.add(new Vec3d(0.0, (double)y, -1.0));
-        offsets.add(new Vec3d(0.0, (double)y, 1.0));
+        offsets.add(new Vec3d(-1.0, y, 0.0));
+        offsets.add(new Vec3d(1.0, y, 0.0));
+        offsets.add(new Vec3d(0.0, y, -1.0));
+        offsets.add(new Vec3d(0.0, y, 1.0));
         if (floor) {
-            offsets.add(new Vec3d(0.0, (double)(y - 1), 0.0));
+            offsets.add(new Vec3d(0.0, y - 1, 0.0));
         }
         return offsets;
     }
@@ -318,7 +318,7 @@ implements Util {
     }
 
     public static boolean isntValid(Entity entity, double range) {
-        return entity == null || EntityUtil.isDead(entity) || entity.equals((Object)EntityUtil.mc.player) || entity instanceof EntityPlayer && Vonware.friendManager.isFriend(entity.getName()) || EntityUtil.mc.player.getDistanceSq(entity) > MathUtil.square(range);
+        return entity == null || EntityUtil.isDead(entity) || entity.equals(EntityUtil.mc.player) || entity instanceof EntityPlayer && Vonware.friendManager.isFriend(entity.getName()) || EntityUtil.mc.player.getDistanceSq(entity) > MathUtil.square(range);
     }
 
     public static Color getColor(Entity entity, int red, int green, int blue, int alpha, boolean colorFriends) {
@@ -332,12 +332,12 @@ implements Util {
     public static EntityPlayer getClosestEnemy(double distance) {
         EntityPlayer closest = null;
         for (EntityPlayer player : EntityUtil.mc.world.playerEntities) {
-            if (EntityUtil.isntValid((Entity)player, distance)) continue;
+            if (EntityUtil.isntValid(player, distance)) continue;
             if (closest == null) {
                 closest = player;
                 continue;
             }
-            if (!(EntityUtil.mc.player.getDistanceSq((Entity)player) < EntityUtil.mc.player.getDistanceSq((Entity)closest))) continue;
+            if (!(EntityUtil.mc.player.getDistanceSq(player) < EntityUtil.mc.player.getDistanceSq(closest))) continue;
             closest = player;
         }
         return closest;

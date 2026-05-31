@@ -73,9 +73,9 @@ extends Module {
         event.setMessage(newMessage);
     }
 
-    public static enum Bracket {
+    public enum Bracket {
         SQUARE,
-        TRIANGLE;
+        TRIANGLE
 
     }
 }

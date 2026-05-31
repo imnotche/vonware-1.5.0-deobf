@@ -48,8 +48,8 @@ extends Module {
                 z *= 0.5;
             }
         } else if (this.airSpeed.getValue().booleanValue()) {
-            x *= (double)this.airSpeedMulti.getValue().floatValue();
-            z *= (double)this.airSpeedMulti.getValue().floatValue();
+            x *= this.airSpeedMulti.getValue().floatValue();
+            z *= this.airSpeedMulti.getValue().floatValue();
         }
         event.setX(x + direction[0]);
         event.setZ(z + direction[1]);

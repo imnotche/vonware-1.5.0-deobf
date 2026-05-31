@@ -39,7 +39,7 @@ extends Feature {
     }
 
     public void setPositionPacket(double x, double y, double z, boolean onGround, boolean setPos, boolean noLagBack) {
-        PositionManager.mc.player.connection.sendPacket((Packet)new CPacketPlayer.Position(x, y, z, onGround));
+        PositionManager.mc.player.connection.sendPacket(new CPacketPlayer.Position(x, y, z, onGround));
         if (setPos) {
             PositionManager.mc.player.setPosition(x, y, z);
             if (noLagBack) {

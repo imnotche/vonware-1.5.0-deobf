@@ -26,7 +26,7 @@ extends Module {
         if (FastWeb.mc.player.isInWeb) {
             if (this.mode.getValue() == Mode.FAST && FastWeb.mc.gameSettings.keyBindSneak.isKeyDown()) {
                 Vonware.timerManager.reset();
-                FastWeb.mc.player.motionY -= (double)this.fastSpeed.getValue().floatValue();
+                FastWeb.mc.player.motionY -= this.fastSpeed.getValue().floatValue();
             } else if (this.mode.getValue() == Mode.STRICT && !FastWeb.mc.player.onGround && FastWeb.mc.gameSettings.keyBindSneak.isKeyDown()) {
                 Vonware.timerManager.set(8.0f);
             } else {
@@ -37,9 +37,9 @@ extends Module {
         }
     }
 
-    private static enum Mode {
+    private enum Mode {
         FAST,
-        STRICT;
+        STRICT
 
     }
 }

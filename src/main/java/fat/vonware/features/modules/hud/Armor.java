@@ -43,7 +43,7 @@ extends HudModule {
         int i4 = 3;
         int i3 = 3;
         while (i4 >= 0) {
-            ItemStack stack = (ItemStack)Armor.mc.player.inventory.armorInventory.get(i3);
+            ItemStack stack = Armor.mc.player.inventory.armorInventory.get(i3);
             if (!(stack.getItem() instanceof ItemAir)) {
                 int y = height - Armor.getArmorY();
                 int x = width + i2;
@@ -73,11 +73,11 @@ extends HudModule {
                     Vonware.textManager.drawStringWithShadow(dmg + (this.armorPercent.getValue() != false && dmg != 100 ? "%" : ""), x + 8 - this.getWidth(dmg + (this.armorPercent.getValue() != false && dmg != 100 ? "%" : "")) / 2, y - 8, color);
                 } else {
                     GlStateManager.pushMatrix();
-                    GlStateManager.scale((float)0.625f, (float)0.625f, (float)0.625f);
+                    GlStateManager.scale(0.625f, 0.625f, 0.625f);
                     GlStateManager.disableDepth();
                     Vonware.textManager.drawStringWithShadow(dmg + (this.armorPercent.getValue() != false ? "%" : ""), (float)(this.armorPercent.getValue() == false ? 1 : 0) + (float)(x + this.getFixedArmorOffset(dmg)) * 1.6f, (float)y * 1.6f - 8.0f, color);
                     GlStateManager.enableDepth();
-                    GlStateManager.scale((float)1.0f, (float)1.0f, (float)1.0f);
+                    GlStateManager.scale(1.0f, 1.0f, 1.0f);
                     GlStateManager.popMatrix();
                 }
             }
@@ -127,16 +127,16 @@ extends HudModule {
         return Armor.mc.fontRenderer.getStringWidth(text);
     }
 
-    public static enum Text {
+    public enum Text {
         NEW,
-        OLD;
+        OLD
 
     }
 
-    public static enum ArmorColor {
+    public enum ArmorColor {
         DAMAGE,
         GLOBAL,
-        ALTERNATIVE;
+        ALTERNATIVE
 
     }
 }

@@ -74,19 +74,19 @@ extends Module {
         if (Quiver.mc.currentScreen != null) {
             return;
         }
-        if (InventoryUtil.findItemInventorySlot((Item)Items.BOW, true) == -1) {
+        if (InventoryUtil.findItemInventorySlot(Items.BOW, true) == -1) {
             Command.sendMessage("Couldn't find bow in inventory! Toggling!");
             this.toggle();
         }
-        RotationUtil.faceVector(EntityUtil.getInterpolatedPos((Entity)Quiver.mc.player, Quiver.mc.timer.elapsedPartialTicks).add(0.0, 3.0, 0.0), false);
+        RotationUtil.faceVector(EntityUtil.getInterpolatedPos(Quiver.mc.player, Quiver.mc.timer.elapsedPartialTicks).add(0.0, 3.0, 0.0), false);
         if (this.stage == 0) {
             this.map = this.mapArrows();
             for (int a : this.map) {
-                ItemStack arrow = (ItemStack)Quiver.mc.player.inventoryContainer.getInventory().get(a);
-                if ((PotionUtils.getPotionFromItem((ItemStack)arrow).equals(PotionTypes.STRENGTH) || PotionUtils.getPotionFromItem((ItemStack)arrow).equals(PotionTypes.STRONG_STRENGTH) || PotionUtils.getPotionFromItem((ItemStack)arrow).equals(PotionTypes.LONG_STRENGTH)) && this.strSlot == -1) {
+                ItemStack arrow = Quiver.mc.player.inventoryContainer.getInventory().get(a);
+                if ((PotionUtils.getPotionFromItem(arrow).equals(PotionTypes.STRENGTH) || PotionUtils.getPotionFromItem(arrow).equals(PotionTypes.STRONG_STRENGTH) || PotionUtils.getPotionFromItem(arrow).equals(PotionTypes.LONG_STRENGTH)) && this.strSlot == -1) {
                     this.strSlot = a;
                 }
-                if (!PotionUtils.getPotionFromItem((ItemStack)arrow).equals(PotionTypes.SWIFTNESS) && !PotionUtils.getPotionFromItem((ItemStack)arrow).equals(PotionTypes.LONG_SWIFTNESS) && !PotionUtils.getPotionFromItem((ItemStack)arrow).equals(PotionTypes.STRONG_SWIFTNESS) || this.speedSlot != -1) continue;
+                if (!PotionUtils.getPotionFromItem(arrow).equals(PotionTypes.SWIFTNESS) && !PotionUtils.getPotionFromItem(arrow).equals(PotionTypes.LONG_SWIFTNESS) && !PotionUtils.getPotionFromItem(arrow).equals(PotionTypes.STRONG_SWIFTNESS) || this.speedSlot != -1) continue;
                 this.speedSlot = a;
             }
             ++this.stage;
@@ -116,7 +116,7 @@ extends Module {
             this.holdTimer.reset();
             ++this.stage;
         } else if (this.stage == 6) {
-            Quiver.mc.player.connection.sendPacket((Packet)new CPacketPlayerDigging(CPacketPlayerDigging.Action.RELEASE_USE_ITEM, BlockPos.ORIGIN, Quiver.mc.player.getHorizontalFacing()));
+            Quiver.mc.player.connection.sendPacket(new CPacketPlayerDigging(CPacketPlayerDigging.Action.RELEASE_USE_ITEM, BlockPos.ORIGIN, Quiver.mc.player.getHorizontalFacing()));
             Quiver.mc.player.resetActiveHand();
             Quiver.mc.gameSettings.keyBindUseItem.pressed = false;
             ++this.stage;
@@ -131,11 +131,11 @@ extends Module {
             this.strSlot = -1;
             this.speedSlot = -1;
             for (int a : this.map) {
-                ItemStack arrow = (ItemStack)Quiver.mc.player.inventoryContainer.getInventory().get(a);
-                if ((PotionUtils.getPotionFromItem((ItemStack)arrow).equals(PotionTypes.STRENGTH) || PotionUtils.getPotionFromItem((ItemStack)arrow).equals(PotionTypes.STRONG_STRENGTH) || PotionUtils.getPotionFromItem((ItemStack)arrow).equals(PotionTypes.LONG_STRENGTH)) && this.strSlot == -1) {
+                ItemStack arrow = Quiver.mc.player.inventoryContainer.getInventory().get(a);
+                if ((PotionUtils.getPotionFromItem(arrow).equals(PotionTypes.STRENGTH) || PotionUtils.getPotionFromItem(arrow).equals(PotionTypes.STRONG_STRENGTH) || PotionUtils.getPotionFromItem(arrow).equals(PotionTypes.LONG_STRENGTH)) && this.strSlot == -1) {
                     this.strSlot = a;
                 }
-                if (!PotionUtils.getPotionFromItem((ItemStack)arrow).equals(PotionTypes.SWIFTNESS) && !PotionUtils.getPotionFromItem((ItemStack)arrow).equals(PotionTypes.LONG_SWIFTNESS) && !PotionUtils.getPotionFromItem((ItemStack)arrow).equals(PotionTypes.STRONG_SWIFTNESS) || this.speedSlot != -1) continue;
+                if (!PotionUtils.getPotionFromItem(arrow).equals(PotionTypes.SWIFTNESS) && !PotionUtils.getPotionFromItem(arrow).equals(PotionTypes.LONG_SWIFTNESS) && !PotionUtils.getPotionFromItem(arrow).equals(PotionTypes.STRONG_SWIFTNESS) || this.speedSlot != -1) continue;
                 this.speedSlot = a;
             }
             ++this.stage;
@@ -159,7 +159,7 @@ extends Module {
             this.holdTimer.reset();
             ++this.stage;
         } else if (this.stage == 13) {
-            Quiver.mc.player.connection.sendPacket((Packet)new CPacketPlayerDigging(CPacketPlayerDigging.Action.RELEASE_USE_ITEM, BlockPos.ORIGIN, Quiver.mc.player.getHorizontalFacing()));
+            Quiver.mc.player.connection.sendPacket(new CPacketPlayerDigging(CPacketPlayerDigging.Action.RELEASE_USE_ITEM, BlockPos.ORIGIN, Quiver.mc.player.getHorizontalFacing()));
             Quiver.mc.player.resetActiveHand();
             Quiver.mc.gameSettings.keyBindUseItem.pressed = false;
             ++this.stage;
@@ -168,7 +168,7 @@ extends Module {
             if (!map.isEmpty()) {
                 int a;
                 a = map.get(0);
-                Quiver.mc.playerController.windowClick(Quiver.mc.player.inventoryContainer.windowId, a, 0, ClickType.PICKUP, (EntityPlayer)Quiver.mc.player);
+                Quiver.mc.playerController.windowClick(Quiver.mc.player.inventoryContainer.windowId, a, 0, ClickType.PICKUP, Quiver.mc.player);
             }
             ++this.stage;
         } else if (this.stage == 15) {
@@ -188,12 +188,12 @@ extends Module {
     private ArrayList<Integer> mapArrows() {
         ArrayList<Integer> map = new ArrayList<Integer>();
         for (int a = 9; a < 45; ++a) {
-            if (!(((ItemStack)Quiver.mc.player.inventoryContainer.getInventory().get(a)).getItem() instanceof ItemTippedArrow)) continue;
-            ItemStack arrow = (ItemStack)Quiver.mc.player.inventoryContainer.getInventory().get(a);
-            if (PotionUtils.getPotionFromItem((ItemStack)arrow).equals(PotionTypes.STRENGTH) || PotionUtils.getPotionFromItem((ItemStack)arrow).equals(PotionTypes.STRONG_STRENGTH) || PotionUtils.getPotionFromItem((ItemStack)arrow).equals(PotionTypes.LONG_STRENGTH)) {
+            if (!(Quiver.mc.player.inventoryContainer.getInventory().get(a).getItem() instanceof ItemTippedArrow)) continue;
+            ItemStack arrow = Quiver.mc.player.inventoryContainer.getInventory().get(a);
+            if (PotionUtils.getPotionFromItem(arrow).equals(PotionTypes.STRENGTH) || PotionUtils.getPotionFromItem(arrow).equals(PotionTypes.STRONG_STRENGTH) || PotionUtils.getPotionFromItem(arrow).equals(PotionTypes.LONG_STRENGTH)) {
                 map.add(a);
             }
-            if (!PotionUtils.getPotionFromItem((ItemStack)arrow).equals(PotionTypes.SWIFTNESS) && !PotionUtils.getPotionFromItem((ItemStack)arrow).equals(PotionTypes.LONG_SWIFTNESS) && !PotionUtils.getPotionFromItem((ItemStack)arrow).equals(PotionTypes.STRONG_SWIFTNESS)) continue;
+            if (!PotionUtils.getPotionFromItem(arrow).equals(PotionTypes.SWIFTNESS) && !PotionUtils.getPotionFromItem(arrow).equals(PotionTypes.LONG_SWIFTNESS) && !PotionUtils.getPotionFromItem(arrow).equals(PotionTypes.STRONG_SWIFTNESS)) continue;
             map.add(a);
         }
         return map;
@@ -202,7 +202,7 @@ extends Module {
     private ArrayList<Integer> mapEmpty() {
         ArrayList<Integer> map = new ArrayList<Integer>();
         for (int a = 9; a < 45; ++a) {
-            if (!(((ItemStack)Quiver.mc.player.inventoryContainer.getInventory().get(a)).getItem() instanceof ItemAir) && Quiver.mc.player.inventoryContainer.getInventory().get(a) != ItemStack.EMPTY) continue;
+            if (!(Quiver.mc.player.inventoryContainer.getInventory().get(a).getItem() instanceof ItemAir) && Quiver.mc.player.inventoryContainer.getInventory().get(a) != ItemStack.EMPTY) continue;
             map.add(a);
         }
         return map;
@@ -212,9 +212,9 @@ extends Module {
         if (from == 9) {
             return;
         }
-        Quiver.mc.playerController.windowClick(Quiver.mc.player.inventoryContainer.windowId, from, 0, ClickType.PICKUP, (EntityPlayer)Quiver.mc.player);
-        Quiver.mc.playerController.windowClick(Quiver.mc.player.inventoryContainer.windowId, 9, 0, ClickType.PICKUP, (EntityPlayer)Quiver.mc.player);
-        Quiver.mc.playerController.windowClick(Quiver.mc.player.inventoryContainer.windowId, from, 0, ClickType.PICKUP, (EntityPlayer)Quiver.mc.player);
+        Quiver.mc.playerController.windowClick(Quiver.mc.player.inventoryContainer.windowId, from, 0, ClickType.PICKUP, Quiver.mc.player);
+        Quiver.mc.playerController.windowClick(Quiver.mc.player.inventoryContainer.windowId, 9, 0, ClickType.PICKUP, Quiver.mc.player);
+        Quiver.mc.playerController.windowClick(Quiver.mc.player.inventoryContainer.windowId, from, 0, ClickType.PICKUP, Quiver.mc.player);
         Quiver.mc.playerController.updateController();
     }
 
@@ -227,9 +227,9 @@ extends Module {
         this.stage = 0;
     }
 
-    private static enum mainEnum {
+    private enum mainEnum {
         STRENGTH,
-        SPEED;
+        SPEED
 
     }
 }

@@ -29,11 +29,11 @@ public class Bind {
     }
 
     public String toString() {
-        return this.isEmpty() ? "None" : (this.key < 0 ? "None" : this.capitalise(Keyboard.getKeyName((int)this.key)));
+        return this.isEmpty() ? "None" : (this.key < 0 ? "None" : this.capitalise(Keyboard.getKeyName(this.key)));
     }
 
     public boolean isDown() {
-        return !this.isEmpty() && Keyboard.isKeyDown((int)this.getKey());
+        return !this.isEmpty() && Keyboard.isKeyDown(this.getKey());
     }
 
     private String capitalise(String str) {
@@ -58,7 +58,7 @@ public class Bind {
             }
             int key = -1;
             try {
-                key = Keyboard.getKeyIndex((String)s.toUpperCase());
+                key = Keyboard.getKeyIndex(s.toUpperCase());
             }
             catch (Exception exception) {
                 // empty catch block

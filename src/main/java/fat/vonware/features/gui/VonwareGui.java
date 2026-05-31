@@ -25,7 +25,7 @@ extends GuiScreen {
     private boolean dragging = false;
     private HudModule draggedElement;
     private final ParticleSystem particleSystem;
-    private ArrayList<Snow> _snowList = new ArrayList();
+    private final ArrayList<Snow> _snowList = new ArrayList();
     protected final boolean isHudEditor;
     private final ArrayList<Component> components = new ArrayList();
 
@@ -68,7 +68,7 @@ extends GuiScreen {
                     counter1 = new int[]{1};
                     Vonware.moduleManager.getModulesByCategory(Module.Category.HUD).forEach(module -> {
                         if (!module.hidden) {
-                            this.addButton(new ModuleButton((Module)module));
+                            this.addButton(new ModuleButton(module));
                         }
                     });
                 }
@@ -83,7 +83,7 @@ extends GuiScreen {
                         counter1 = new int[]{1};
                         Vonware.moduleManager.getModulesByCategory(category).forEach(module -> {
                             if (!module.hidden) {
-                                this.addButton(new ModuleButton((Module)module));
+                                this.addButton(new ModuleButton(module));
                             }
                         });
                     }

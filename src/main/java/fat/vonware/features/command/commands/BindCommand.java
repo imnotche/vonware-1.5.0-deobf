@@ -30,7 +30,7 @@ extends Command {
             BindCommand.sendMessage(module.getName() + " is bound to " + ChatFormatting.GRAY + module.getBind().toString());
             return;
         }
-        int key = Keyboard.getKeyIndex((String)rkey.toUpperCase());
+        int key = Keyboard.getKeyIndex(rkey.toUpperCase());
         if (rkey.equalsIgnoreCase("none")) {
             key = -1;
         }

@@ -49,10 +49,10 @@ implements Util {
         }
         BlockPos neighbour = pos.offset(side);
         EnumFacing opposite = side.getOpposite();
-        Vec3d hitVec = new Vec3d((Vec3i)neighbour).add(0.5, 0.5, 0.5).add(new Vec3d(opposite.getDirectionVec()).scale(0.5));
+        Vec3d hitVec = new Vec3d(neighbour).add(0.5, 0.5, 0.5).add(new Vec3d(opposite.getDirectionVec()).scale(0.5));
         boolean sneak = false;
         if (!BlockPlaceUtil.mc.player.isSneaking() && blackList.contains(BlockPlaceUtil.getBlock(neighbour))) {
-            BlockPlaceUtil.mc.player.connection.sendPacket((Packet)new CPacketEntityAction((Entity)BlockPlaceUtil.mc.player, CPacketEntityAction.Action.START_SNEAKING));
+            BlockPlaceUtil.mc.player.connection.sendPacket(new CPacketEntityAction(BlockPlaceUtil.mc.player, CPacketEntityAction.Action.START_SNEAKING));
             BlockPlaceUtil.mc.player.setSneaking(true);
             sneak = true;
         }
@@ -61,7 +61,7 @@ implements Util {
         }
         BlockPlaceUtil.rightClickBlock(neighbour, hitVec, hand, opposite, packet, swing);
         if (sneak) {
-            BlockPlaceUtil.mc.player.connection.sendPacket((Packet)new CPacketEntityAction((Entity)BlockPlaceUtil.mc.player, CPacketEntityAction.Action.STOP_SNEAKING));
+            BlockPlaceUtil.mc.player.connection.sendPacket(new CPacketEntityAction(BlockPlaceUtil.mc.player, CPacketEntityAction.Action.STOP_SNEAKING));
         }
         BlockPlaceUtil.mc.rightClickDelayTimer = 4;
     }
@@ -75,14 +75,14 @@ implements Util {
     }
 
     public static void breakCrystal(Entity crystal, boolean swing) {
-        BlockPlaceUtil.mc.playerController.attackEntity((EntityPlayer)BlockPlaceUtil.mc.player, crystal);
+        BlockPlaceUtil.mc.playerController.attackEntity(BlockPlaceUtil.mc.player, crystal);
         if (swing) {
             BlockPlaceUtil.mc.player.swingArm(EnumHand.MAIN_HAND);
         }
     }
 
     public static void breakCrystalPacket(Entity crystal, boolean swing) {
-        BlockPlaceUtil.mc.player.connection.sendPacket((Packet)new CPacketUseEntity(crystal));
+        BlockPlaceUtil.mc.player.connection.sendPacket(new CPacketUseEntity(crystal));
         if (swing) {
             BlockPlaceUtil.mc.player.swingArm(EnumHand.MAIN_HAND);
         }
@@ -103,7 +103,7 @@ implements Util {
     }
 
     public static void sendPlayerRot(float yaw, float pitch, boolean onGround) {
-        EntityUtil.mc.player.connection.sendPacket((Packet)new CPacketPlayer.Rotation(yaw, pitch, onGround));
+        EntityUtil.mc.player.connection.sendPacket(new CPacketPlayer.Rotation(yaw, pitch, onGround));
     }
 
     public static boolean canPlace(BlockPos pos) {
@@ -147,7 +147,7 @@ implements Util {
     }
 
     private static boolean getRaytrace(BlockPos pos, EnumFacing side) {
-        Vec3d testVec = new Vec3d((Vec3i)pos).add(0.5, 0.5, 0.5).add(new Vec3d(side.getDirectionVec()).scale(0.5));
+        Vec3d testVec = new Vec3d(pos).add(0.5, 0.5, 0.5).add(new Vec3d(side.getDirectionVec()).scale(0.5));
         RayTraceResult result = BlockPlaceUtil.mc.world.rayTraceBlocks(BlockPlaceUtil.mc.player.getPositionEyes(1.0f), testVec);
         return result != null && result.typeOfHit != RayTraceResult.Type.MISS;
     }
@@ -256,7 +256,7 @@ implements Util {
             float f = (float)(vec.x - (double)pos.getX());
             float f2 = (float)(vec.y - (double)pos.getY());
             float f3 = (float)(vec.z - (double)pos.getZ());
-            BlockPlaceUtil.mc.player.connection.sendPacket((Packet)new CPacketPlayerTryUseItemOnBlock(pos, direction, hand, f, f2, f3));
+            BlockPlaceUtil.mc.player.connection.sendPacket(new CPacketPlayerTryUseItemOnBlock(pos, direction, hand, f, f2, f3));
         } else {
             BlockPlaceUtil.mc.playerController.processRightClickBlock(BlockPlaceUtil.mc.player, BlockPlaceUtil.mc.world, pos, direction, vec, hand);
         }
@@ -267,7 +267,7 @@ implements Util {
 
     public static void faceVector(Vec3d vec, boolean normalizeAngle) {
         float[] rotations = BlockPlaceUtil.getLegitRotations(vec);
-        BlockPlaceUtil.mc.player.connection.sendPacket((Packet)new CPacketPlayer.Rotation(rotations[0], normalizeAngle ? (float)MathHelper.normalizeAngle((int)((int)rotations[1]), (int)360) : rotations[1], BlockPlaceUtil.mc.player.onGround));
+        BlockPlaceUtil.mc.player.connection.sendPacket(new CPacketPlayer.Rotation(rotations[0], normalizeAngle ? (float)MathHelper.normalizeAngle((int)rotations[1], 360) : rotations[1], BlockPlaceUtil.mc.player.onGround));
     }
 
     public static float[] getLegitRotations(Vec3d vec) {
@@ -278,7 +278,7 @@ implements Util {
         double diffXZ = Math.sqrt(diffX * diffX + diffZ * diffZ);
         float yaw = (float)Math.toDegrees(Math.atan2(diffZ, diffX)) - 90.0f;
         float pitch = (float)(-Math.toDegrees(Math.atan2(diffY, diffXZ)));
-        return new float[]{BlockPlaceUtil.mc.player.rotationYaw + MathHelper.wrapDegrees((float)(yaw - BlockPlaceUtil.mc.player.rotationYaw)), BlockPlaceUtil.mc.player.rotationPitch + MathHelper.wrapDegrees((float)(pitch - BlockPlaceUtil.mc.player.rotationPitch))};
+        return new float[]{BlockPlaceUtil.mc.player.rotationYaw + MathHelper.wrapDegrees(yaw - BlockPlaceUtil.mc.player.rotationYaw), BlockPlaceUtil.mc.player.rotationPitch + MathHelper.wrapDegrees(pitch - BlockPlaceUtil.mc.player.rotationPitch)};
     }
 
     public static Vec3d getEyesPos() {

@@ -31,7 +31,7 @@ implements Util {
     @SubscribeEvent
     public void onPacketSend(PacketEvent.Send send) {
         if (send.getPacket() instanceof CPacketHeldItemChange) {
-            if (!InventoryPlayer.isHotbar((int)((CPacketHeldItemChange)send.getPacket()).getSlotId())) {
+            if (!InventoryPlayer.isHotbar(((CPacketHeldItemChange)send.getPacket()).getSlotId())) {
                 send.setCanceled(true);
                 return;
             }
@@ -53,7 +53,7 @@ implements Util {
         int n = -1;
         block0: for (int i = inventoryRegion.getStart(); i < inventoryRegion.getBound(); ++i) {
             for (Block block : arrblock) {
-                if (n != -1 || !InventoryManager.mc.player.inventory.getStackInSlot(i).getItem().equals(Item.getItemFromBlock((Block)block))) continue;
+                if (n != -1 || !InventoryManager.mc.player.inventory.getStackInSlot(i).getItem().equals(Item.getItemFromBlock(block))) continue;
                 n = i;
                 continue block0;
             }
@@ -65,14 +65,14 @@ implements Util {
         return this.serverSlot;
     }
 
-    public static enum Switch {
+    public enum Switch {
         NORMAL,
         PACKET,
-        NONE;
+        NONE
 
     }
 
-    public static enum InventoryRegion {
+    public enum InventoryRegion {
         INVENTORY(0, 45),
         HOTBAR(0, 8),
         CRAFTING(80, 83),
@@ -81,7 +81,7 @@ implements Util {
         private final int start;
         private final int bound;
 
-        private InventoryRegion(int n2, int n3) {
+        InventoryRegion(int n2, int n3) {
             this.start = n2;
             this.bound = n3;
         }

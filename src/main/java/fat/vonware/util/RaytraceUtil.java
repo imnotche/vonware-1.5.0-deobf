@@ -64,8 +64,8 @@ implements Util {
     public static EnumFacing getFacing(Entity entity, BlockPos pos, boolean verticals) {
         Vec3d eyePos = PositionUtil.getEyesPos(entity);
         for (EnumFacing facing : TOP) {
-            RayTraceResult result = RaytraceUtil.mc.world.rayTraceBlocks(eyePos, new Vec3d((double)pos.getX() + 0.5 + (double)facing.getDirectionVec().getX() * 1.0 / 2.0, (double)pos.getY() + 0.5 + (double)facing.getDirectionVec().getY() * 1.0 / 2.0, (double)pos.getZ() + 0.5 + (double)facing.getDirectionVec().getZ() * 1.0 / 2.0), false, true, false);
-            if (result == null || result.typeOfHit != RayTraceResult.Type.BLOCK || !result.getBlockPos().equals((Object)pos)) continue;
+            RayTraceResult result = RaytraceUtil.mc.world.rayTraceBlocks(eyePos, new Vec3d((double)pos.getX() + 0.5 + (double) facing.getDirectionVec().getX() / 2.0, (double)pos.getY() + 0.5 + (double) facing.getDirectionVec().getY() / 2.0, (double)pos.getZ() + 0.5 + (double) facing.getDirectionVec().getZ() / 2.0), false, true, false);
+            if (result == null || result.typeOfHit != RayTraceResult.Type.BLOCK || !result.getBlockPos().equals(pos)) continue;
             return facing;
         }
         if (!verticals) {

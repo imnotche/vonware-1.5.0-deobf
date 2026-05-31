@@ -142,7 +142,7 @@ extends Module {
             return;
         }
         this.executorService.submit(() -> {
-            this.holes = HoleUtil.getHoles((Entity)HoleESP.mc.player, this.range.getValue().intValue(), this.twoByOne.getValue(), false, this.traps.getValue(), this.terrain.getValue());
+            this.holes = HoleUtil.getHoles(HoleESP.mc.player, this.range.getValue().intValue(), this.twoByOne.getValue(), false, this.traps.getValue(), this.terrain.getValue());
             if (this.voids.getValue().booleanValue()) {
                 this.voidHoles = this.getVoidHoles();
             }
@@ -186,7 +186,7 @@ extends Module {
                 }
                 int alpha = this.alpha.getValue();
                 if (this.fadeAlpha.getValue().booleanValue()) {
-                    double distance = HoleESP.mc.player.getDistanceSq((double)(hole.getFirst().getX() + 1), (double)hole.getFirst().getY(), (double)(hole.getFirst().getZ() + 1));
+                    double distance = HoleESP.mc.player.getDistanceSq(hole.getFirst().getX() + 1, hole.getFirst().getY(), hole.getFirst().getZ() + 1);
                     double tempAlpha = (MathUtil.square(this.range.getValue().intValue()) - distance) / MathUtil.square(this.range.getValue().intValue());
                     if (tempAlpha > 0.0 && tempAlpha < 1.0) {
                         alpha = MathUtil.clamp((int)(tempAlpha * 255.0), 0, 255);
@@ -199,7 +199,7 @@ extends Module {
                     RenderUtil.prepare();
                     RenderUtil.renderBB(7, bb, ColorUtil.changeAlpha(color, finalAlpha), ColorUtil.changeAlpha(color, 0));
                     AxisAlignedBB outlineBB = this.glowEdges.getValue() != false ? bb : new AxisAlignedBB(bb.minX, bb.minY, bb.minZ, bb.maxX, bb.minY + (double)0.01f, bb.maxZ);
-                    GlStateManager.glLineWidth((float)this.lineWidth.getValue().floatValue());
+                    GlStateManager.glLineWidth(this.lineWidth.getValue().floatValue());
                     RenderUtil.renderBB(3, outlineBB, ColorUtil.changeAlpha(color, lineAlpha), ColorUtil.changeAlpha(color, 0));
                     RenderUtil.release();
                     continue;
@@ -213,7 +213,7 @@ extends Module {
         if (!this.voidHoles.isEmpty() && this.voids.getValue().booleanValue()) {
             for (BlockPos pos : this.voidHoles) {
                 AxisAlignedBB bb2;
-                if (this.checkDuels.getValue().booleanValue() && HoleESP.mc.world.getWorldBorder().getClosestDistance((Entity)HoleESP.mc.player) <= (double)this.voidRange.getValue().intValue() || !this.isInFrustum(pos) || HoleESP.mc.player.getPositionVector().y > (double)this.voidRange.getValue().intValue()) continue;
+                if (this.checkDuels.getValue().booleanValue() && HoleESP.mc.world.getWorldBorder().getClosestDistance(HoleESP.mc.player) <= (double)this.voidRange.getValue().intValue() || !this.isInFrustum(pos) || HoleESP.mc.player.getPositionVector().y > (double)this.voidRange.getValue().intValue()) continue;
                 if (this.isInFrustum(pos) || this.dynamic.getValue().booleanValue()) {
                     if (HoleESP.mc.player.getPositionVector().y > (double)this.voidRange.getValue().intValue()) continue;
                     bb2 = Interpolation.interpolatePos(pos, this.dynamic.getValue() != false ? this.getDynamicHeight(pos) : this.heightVoid.getValue().floatValue());
@@ -268,9 +268,9 @@ extends Module {
         }
     }
 
-    public static enum Outline {
+    public enum Outline {
         Normal,
-        Cross;
+        Cross
 
     }
 }

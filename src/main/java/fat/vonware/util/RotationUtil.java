@@ -22,10 +22,10 @@ implements Util {
     }
 
     public static Vec3d getVec3d(float yaw, float pitch) {
-        float vx = -MathHelper.sin((float)MathUtil.rad(yaw)) * MathHelper.cos((float)MathUtil.rad(pitch));
-        float vz = MathHelper.cos((float)MathUtil.rad(yaw)) * MathHelper.cos((float)MathUtil.rad(pitch));
-        float vy = -MathHelper.sin((float)MathUtil.rad(pitch));
-        return new Vec3d((double)vx, (double)vy, (double)vz);
+        float vx = -MathHelper.sin(MathUtil.rad(yaw)) * MathHelper.cos(MathUtil.rad(pitch));
+        float vz = MathHelper.cos(MathUtil.rad(yaw)) * MathHelper.cos(MathUtil.rad(pitch));
+        float vy = -MathHelper.sin(MathUtil.rad(pitch));
+        return new Vec3d(vx, vy, vz);
     }
 
     public static float[] getRotations(BlockPos pos) {
@@ -35,7 +35,7 @@ implements Util {
     public static void doRotation(AutoCity.RotationType rotation, float[] angles) {
         switch (rotation) {
             case Packet: {
-                RotationUtil.mc.player.connection.sendPacket((Packet)new CPacketPlayer.Rotation(angles[0], angles[1], RotationUtil.mc.player.onGround));
+                RotationUtil.mc.player.connection.sendPacket(new CPacketPlayer.Rotation(angles[0], angles[1], RotationUtil.mc.player.onGround));
                 break;
             }
             case Normal: {
@@ -46,9 +46,9 @@ implements Util {
 
     public static float[] getRotations(double x, double y, double z) {
         double xDiff = x - RotationUtil.mc.player.posX;
-        double yDiff = y - EntityUtil.getEyeHeight((Entity)RotationUtil.mc.player);
+        double yDiff = y - EntityUtil.getEyeHeight(RotationUtil.mc.player);
         double zDiff = z - RotationUtil.mc.player.posZ;
-        double dist = MathHelper.sqrt((double)(xDiff * xDiff + zDiff * zDiff));
+        double dist = MathHelper.sqrt(xDiff * xDiff + zDiff * zDiff);
         float yaw = (float)(Math.atan2(zDiff, xDiff) * 180.0 / Math.PI) - 90.0f;
         float pitch = (float)(-(Math.atan2(yDiff, dist) * 180.0 / Math.PI));
         float diff = yaw - RotationUtil.mc.player.rotationYaw;
@@ -66,7 +66,7 @@ implements Util {
         }
         BlockPos blockPos2 = blockPos.offset(enumFacing);
         EnumFacing enumFacing2 = enumFacing.getOpposite();
-        Vec3d vec3d = new Vec3d((Vec3i)blockPos2).add(0.5, 0.5, 0.5).add(new Vec3d(enumFacing2.getDirectionVec()).scale(0.5));
+        Vec3d vec3d = new Vec3d(blockPos2).add(0.5, 0.5, 0.5).add(new Vec3d(enumFacing2.getDirectionVec()).scale(0.5));
         RotationUtil.faceVector(vec3d, true);
     }
 
@@ -78,20 +78,20 @@ implements Util {
         double diffXZ = Math.sqrt(diffX * diffX + diffZ * diffZ);
         float yaw = (float)Math.toDegrees(Math.atan2(diffZ, diffX)) - 90.0f;
         float pitch = (float)(-Math.toDegrees(Math.atan2(diffY, diffXZ)));
-        return new float[]{RotationUtil.mc.player.rotationYaw + MathHelper.wrapDegrees((float)(yaw - RotationUtil.mc.player.rotationYaw)), RotationUtil.mc.player.rotationPitch + MathHelper.wrapDegrees((float)(pitch - RotationUtil.mc.player.rotationPitch))};
+        return new float[]{RotationUtil.mc.player.rotationYaw + MathHelper.wrapDegrees(yaw - RotationUtil.mc.player.rotationYaw), RotationUtil.mc.player.rotationPitch + MathHelper.wrapDegrees(pitch - RotationUtil.mc.player.rotationPitch)};
     }
 
     public static void faceYawAndPitch(float yaw, float pitch) {
-        RotationUtil.mc.player.connection.sendPacket((Packet)new CPacketPlayer.Rotation(yaw, pitch, RotationUtil.mc.player.onGround));
+        RotationUtil.mc.player.connection.sendPacket(new CPacketPlayer.Rotation(yaw, pitch, RotationUtil.mc.player.onGround));
     }
 
     public static void faceVector(Vec3d vec, boolean normalizeAngle) {
         float[] rotations = RotationUtil.getLegitRotations(vec);
-        RotationUtil.mc.player.connection.sendPacket((Packet)new CPacketPlayer.Rotation(rotations[0], normalizeAngle ? (float)MathHelper.normalizeAngle((int)((int)rotations[1]), (int)360) : rotations[1], RotationUtil.mc.player.onGround));
+        RotationUtil.mc.player.connection.sendPacket(new CPacketPlayer.Rotation(rotations[0], normalizeAngle ? (float)MathHelper.normalizeAngle((int)rotations[1], 360) : rotations[1], RotationUtil.mc.player.onGround));
     }
 
     public static int getDirection4D() {
-        return MathHelper.floor((double)((double)(RotationUtil.mc.player.rotationYaw * 4.0f / 360.0f) + 0.5)) & 3;
+        return MathHelper.floor((double)(RotationUtil.mc.player.rotationYaw * 4.0f / 360.0f) + 0.5) & 3;
     }
 
     public static String getDirection4D(boolean northRed) {

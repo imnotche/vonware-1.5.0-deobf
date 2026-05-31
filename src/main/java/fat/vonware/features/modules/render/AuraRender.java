@@ -56,7 +56,7 @@ extends Module {
         for (Entity entity : AuraRender.mc.world.loadedEntityList) {
             EntityPlayer player;
             double distance;
-            if (!(entity instanceof EntityPlayer) || entity == AuraRender.mc.player || Vonware.friendManager.isFriend((EntityPlayer)entity) || (distance = AuraRender.mc.player.getDistanceSq((Entity)(player = (EntityPlayer)entity))) > (double)(renderRange * renderRange)) continue;
+            if (!(entity instanceof EntityPlayer) || entity == AuraRender.mc.player || Vonware.friendManager.isFriend((EntityPlayer)entity) || (distance = AuraRender.mc.player.getDistanceSq(player = (EntityPlayer)entity)) > (double)(renderRange * renderRange)) continue;
             switch (this.priority.getValue()) {
                 case Distance: {
                     if (!(distance < closestDistance)) break;
@@ -133,13 +133,13 @@ extends Module {
         d3 = this.easeInOutQuad(d3);
         AuraRender.mc.entityRenderer.disableLightmap();
         GL11.glPushMatrix();
-        GL11.glDisable((int)3553);
-        GL11.glBlendFunc((int)770, (int)771);
-        GL11.glEnable((int)2848);
-        GL11.glEnable((int)3042);
-        GL11.glDisable((int)2929);
-        GL11.glDisable((int)2884);
-        GL11.glShadeModel((int)7425);
+        GL11.glDisable(3553);
+        GL11.glBlendFunc(770, 771);
+        GL11.glEnable(2848);
+        GL11.glEnable(3042);
+        GL11.glDisable(2929);
+        GL11.glDisable(2884);
+        GL11.glShadeModel(7425);
         AuraRender.mc.entityRenderer.disableLightmap();
         float d4 = this.width.getValue().floatValue();
         float d5 = this.height.getValue().floatValue();
@@ -153,40 +153,40 @@ extends Module {
             double d11 = d8 + Math.cos((double)i * Math.PI / 180.0) * (double)d4;
             double d12 = d6 - Math.sin((double)(i - 5) * Math.PI / 180.0) * (double)d4;
             double d13 = d8 + Math.cos((double)(i - 5) * Math.PI / 180.0) * (double)d4;
-            GL11.glBegin((int)7);
-            GL11.glColor4f((float)((float)ColorUtil.pulseColor(color, 200, 1).getRed() / 255.0f), (float)((float)ColorUtil.pulseColor(color, 200, 1).getGreen() / 255.0f), (float)((float)ColorUtil.pulseColor(color, 200, 1).getBlue() / 255.0f), (float)0.0f);
-            GL11.glVertex3d((double)d10, (double)(d7 + d9), (double)d11);
-            GL11.glVertex3d((double)d12, (double)(d7 + d9), (double)d13);
-            GL11.glColor4f((float)((float)ColorUtil.pulseColor(color, 200, 1).getRed() / 255.0f), (float)((float)ColorUtil.pulseColor(color, 200, 1).getGreen() / 255.0f), (float)((float)ColorUtil.pulseColor(color, 200, 1).getBlue() / 255.0f), (float)200.0f);
-            GL11.glVertex3d((double)d12, (double)d7, (double)d13);
-            GL11.glVertex3d((double)d10, (double)d7, (double)d11);
+            GL11.glBegin(7);
+            GL11.glColor4f((float)ColorUtil.pulseColor(color, 200, 1).getRed() / 255.0f, (float)ColorUtil.pulseColor(color, 200, 1).getGreen() / 255.0f, (float)ColorUtil.pulseColor(color, 200, 1).getBlue() / 255.0f, 0.0f);
+            GL11.glVertex3d(d10, d7 + d9, d11);
+            GL11.glVertex3d(d12, d7 + d9, d13);
+            GL11.glColor4f((float)ColorUtil.pulseColor(color, 200, 1).getRed() / 255.0f, (float)ColorUtil.pulseColor(color, 200, 1).getGreen() / 255.0f, (float)ColorUtil.pulseColor(color, 200, 1).getBlue() / 255.0f, 200.0f);
+            GL11.glVertex3d(d12, d7, d13);
+            GL11.glVertex3d(d10, d7, d11);
             GL11.glEnd();
-            GL11.glBegin((int)2);
-            GL11.glVertex3d((double)d12, (double)d7, (double)d13);
-            GL11.glVertex3d((double)d10, (double)d7, (double)d11);
+            GL11.glBegin(2);
+            GL11.glVertex3d(d12, d7, d13);
+            GL11.glVertex3d(d10, d7, d11);
             GL11.glEnd();
         }
-        GL11.glEnable((int)2884);
-        GL11.glShadeModel((int)7424);
-        GL11.glColor4f((float)1.0f, (float)1.0f, (float)1.0f, (float)1.0f);
-        GL11.glEnable((int)2929);
-        GL11.glDisable((int)2848);
-        GL11.glDisable((int)3042);
-        GL11.glEnable((int)3553);
+        GL11.glEnable(2884);
+        GL11.glShadeModel(7424);
+        GL11.glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+        GL11.glEnable(2929);
+        GL11.glDisable(2848);
+        GL11.glDisable(3042);
+        GL11.glEnable(3553);
         GL11.glPopMatrix();
     }
 
-    public static enum RenderMode {
+    public enum RenderMode {
         Jello,
         Outline,
         Box,
-        Both;
+        Both
 
     }
 
-    public static enum Priority {
+    public enum Priority {
         Distance,
-        Health;
+        Health
 
     }
 }

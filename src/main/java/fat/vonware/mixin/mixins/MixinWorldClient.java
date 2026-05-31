@@ -14,6 +14,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class MixinWorldClient {
     @Inject(method={"onEntityRemoved"}, at={@At(value="HEAD")})
     public void onEntityRemoved(Entity entity, CallbackInfo info) {
-        MinecraftForge.EVENT_BUS.post((Event)new EntityWorldEvent.Remove(entity));
+        MinecraftForge.EVENT_BUS.post(new EntityWorldEvent.Remove(entity));
     }
 }

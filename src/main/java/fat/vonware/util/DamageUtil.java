@@ -33,16 +33,16 @@ implements Util {
         float damage = damageI;
         if (entity instanceof EntityPlayer) {
             EntityPlayer ep = (EntityPlayer)entity;
-            DamageSource ds = DamageSource.causeExplosionDamage((Explosion)explosion);
-            damage = CombatRules.getDamageAfterAbsorb((float)damage, (float)ep.getTotalArmorValue(), (float)((float)ep.getEntityAttribute(SharedMonsterAttributes.ARMOR_TOUGHNESS).getAttributeValue()));
+            DamageSource ds = DamageSource.causeExplosionDamage(explosion);
+            damage = CombatRules.getDamageAfterAbsorb(damage, (float)ep.getTotalArmorValue(), (float)ep.getEntityAttribute(SharedMonsterAttributes.ARMOR_TOUGHNESS).getAttributeValue());
             int k = 0;
             try {
-                k = EnchantmentHelper.getEnchantmentModifierDamage((Iterable)ep.getArmorInventoryList(), (DamageSource)ds);
+                k = EnchantmentHelper.getEnchantmentModifierDamage(ep.getArmorInventoryList(), ds);
             }
             catch (Exception exception) {
                 // empty catch block
             }
-            float f = MathHelper.clamp((float)k, (float)0.0f, (float)20.0f);
+            float f = MathHelper.clamp((float)k, 0.0f, 20.0f);
             damage *= 1.0f - f / 25.0f;
             if (entity.isPotionActive(MobEffects.RESISTANCE)) {
                 damage -= damage / 4.0f;
@@ -50,7 +50,7 @@ implements Util {
             damage = Math.max(damage, 0.0f);
             return damage;
         }
-        damage = CombatRules.getDamageAfterAbsorb((float)damage, (float)entity.getTotalArmorValue(), (float)((float)entity.getEntityAttribute(SharedMonsterAttributes.ARMOR_TOUGHNESS).getAttributeValue()));
+        damage = CombatRules.getDamageAfterAbsorb(damage, (float)entity.getTotalArmorValue(), (float)entity.getEntityAttribute(SharedMonsterAttributes.ARMOR_TOUGHNESS).getAttributeValue());
         return damage;
     }
 
@@ -78,7 +78,7 @@ implements Util {
         float damage = (int)((v * v + v) / 2.0 * 7.0 * 12.0 + 1.0);
         double finald = 1.0;
         if (entity instanceof EntityLivingBase) {
-            finald = DamageUtil.getBlastReduction((EntityLivingBase)entity, DamageUtil.getDamageMultiplied(damage), new Explosion((World)DamageUtil.mc.world, (Entity)null, posX, posY, posZ, 6.0f, false, true));
+            finald = DamageUtil.getBlastReduction((EntityLivingBase)entity, DamageUtil.getDamageMultiplied(damage), new Explosion(DamageUtil.mc.world, null, posX, posY, posZ, 6.0f, false, true));
         }
         return (float)finald;
     }

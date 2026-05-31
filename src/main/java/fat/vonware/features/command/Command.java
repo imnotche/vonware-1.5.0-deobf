@@ -33,14 +33,14 @@ extends Feature {
         if (Command.nullCheck()) {
             return;
         }
-        Command.mc.ingameGUI.getChatGUI().printChatMessageWithOptionalDeletion((ITextComponent)new ChatMessage(message), id);
+        Command.mc.ingameGUI.getChatGUI().printChatMessageWithOptionalDeletion(new ChatMessage(message), id);
     }
 
     public static void sendSilentMessage(String message) {
         if (Command.nullCheck()) {
             return;
         }
-        Command.mc.ingameGUI.getChatGUI().printChatMessage((ITextComponent)new ChatMessage(message));
+        Command.mc.ingameGUI.getChatGUI().printChatMessage(new ChatMessage(message));
     }
 
     public static String getCommandPrefix() {

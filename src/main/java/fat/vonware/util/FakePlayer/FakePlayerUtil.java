@@ -16,13 +16,13 @@ implements Util {
     public static void addFakePlayerToWorld(String label, String name, int id) {
         if (FakePlayerUtil.mc.player != null) {
             GameProfile profile = new GameProfile(UUID.randomUUID(), name);
-            EntityOtherPlayerMP fake = new EntityOtherPlayerMP((World)FakePlayerUtil.mc.world, profile);
+            EntityOtherPlayerMP fake = new EntityOtherPlayerMP(FakePlayerUtil.mc.world, profile);
             fake.inventory.copyInventory(FakePlayerUtil.mc.player.inventory);
-            fake.copyLocationAndAnglesFrom((Entity)FakePlayerUtil.mc.player);
+            fake.copyLocationAndAnglesFrom(FakePlayerUtil.mc.player);
             fake.setHealth(FakePlayerUtil.mc.player.getHealth());
             fake.setAbsorptionAmount(FakePlayerUtil.mc.player.getAbsorptionAmount());
             fake.onGround = FakePlayerUtil.mc.player.onGround;
-            FakePlayerUtil.mc.world.addEntityToWorld(id, (Entity)fake);
+            FakePlayerUtil.mc.world.addEntityToWorld(id, fake);
             players.put(label, fake);
         }
     }

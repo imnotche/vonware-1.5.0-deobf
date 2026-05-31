@@ -11,7 +11,7 @@ public class FreeLook
 extends Module {
     private float dYaw;
     private float dPitch = 0.0f;
-    private Setting<Boolean> autoThirdPerson = this.register(new Setting<Boolean>("AutoThirdPerson", true));
+    private final Setting<Boolean> autoThirdPerson = this.register(new Setting<Boolean>("AutoThirdPerson", true));
 
     public FreeLook() {
         super("FreeLook", "FreeLook", Module.Category.PLAYER, true, false, false);
@@ -46,7 +46,7 @@ extends Module {
         if (FreeLook.mc.gameSettings.thirdPersonView > 0) {
             this.dYaw += (float)((double)event.getYaw() * 0.15);
             this.dPitch -= (float)((double)event.getPitch() * 0.15);
-            this.dPitch = MathHelper.clamp((float)this.dPitch, (float)-90.0f, (float)90.0f);
+            this.dPitch = MathHelper.clamp(this.dPitch, -90.0f, 90.0f);
             event.isCancelable();
         }
     }

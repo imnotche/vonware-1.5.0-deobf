@@ -65,9 +65,9 @@ extends Module {
         return hole != null && (hole.getSafety() == SafetyEnum.BEDROCK || hole.getSafety() == SafetyEnum.OBBY || hole.getSafety() == SafetyEnum.MIXED);
     }
 
-    public static enum Mode {
+    public enum Mode {
         Smart,
-        Bind;
+        Bind
 
     }
 }

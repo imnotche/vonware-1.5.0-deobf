@@ -90,7 +90,7 @@ extends Module {
                 if (this.greentext.getValue().booleanValue()) {
                     messageOut = "> " + messageOut;
                 }
-                Spammer.mc.player.connection.sendPacket((Packet)new CPacketChatMessage(messageOut.replaceAll("\ufffd", "")));
+                Spammer.mc.player.connection.sendPacket(new CPacketChatMessage(messageOut.replaceAll("\ufffd", "")));
             }
             this.timer.reset();
         }
@@ -110,9 +110,9 @@ extends Module {
         }
     }
 
-    public static enum Mode {
+    public enum Mode {
         FILE,
-        MSG;
+        MSG
 
     }
 }

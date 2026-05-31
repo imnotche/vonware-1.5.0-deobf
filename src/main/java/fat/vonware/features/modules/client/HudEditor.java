@@ -13,7 +13,7 @@ extends Module {
 
     @Override
     public void onEnable() {
-        Util.mc.displayGuiScreen((GuiScreen)new VonwareGui(true));
+        Util.mc.displayGuiScreen(new VonwareGui(true));
         this.disable();
     }
 }

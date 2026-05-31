@@ -23,7 +23,7 @@ extends Module {
         if (FutureAutoTrap.mc.player == null || FutureAutoTrap.mc.world == null) {
             return "No Players";
         }
-        Optional<EntityPlayer> closestPlayer = FutureAutoTrap.mc.world.playerEntities.stream().filter(player -> player != FutureAutoTrap.mc.player && !player.isDead && (double)FutureAutoTrap.mc.player.getDistance((Entity)player) <= 5.0).min(Comparator.comparingDouble(player -> FutureAutoTrap.mc.player.getDistance((Entity)player)));
+        Optional<EntityPlayer> closestPlayer = FutureAutoTrap.mc.world.playerEntities.stream().filter(player -> player != FutureAutoTrap.mc.player && !player.isDead && (double)FutureAutoTrap.mc.player.getDistance(player) <= 5.0).min(Comparator.comparingDouble(player -> FutureAutoTrap.mc.player.getDistance(player)));
         return closestPlayer.map(EntityPlayer::getName).orElse("No Players");
     }
 

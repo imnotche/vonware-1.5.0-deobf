@@ -48,7 +48,7 @@ extends Button {
     public void mouseClicked(int mouseX, int mouseY, int mouseButton) {
         super.mouseClicked(mouseX, mouseY, mouseButton);
         if (this.isHovering(mouseX, mouseY)) {
-            Util.mc.getSoundHandler().playSound((ISound)PositionedSoundRecord.getMasterRecord((SoundEvent)SoundEvents.UI_BUTTON_CLICK, (float)1.0f));
+            Util.mc.getSoundHandler().playSound(PositionedSoundRecord.getMasterRecord(SoundEvents.UI_BUTTON_CLICK, 1.0f));
         }
     }
 
@@ -66,7 +66,7 @@ extends Button {
                     this.setString(StringButton.removeLastChar(this.currentString.getString()));
                 }
             }
-            if (ChatAllowedCharacters.isAllowedCharacter((char)typedChar)) {
+            if (ChatAllowedCharacters.isAllowedCharacter(typedChar)) {
                 this.setString(this.currentString.getString() + typedChar);
             }
         }

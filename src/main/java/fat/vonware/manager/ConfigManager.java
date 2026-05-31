@@ -204,12 +204,12 @@ implements Util {
         if (!directory.exists()) {
             directory.mkdir();
         }
-        if (!Files.exists(outputFile = Paths.get(featureName = this.config + this.getDirectory(feature) + feature.getName() + ".json", new String[0]), new LinkOption[0])) {
-            Files.createFile(outputFile, new FileAttribute[0]);
+        if (!Files.exists(outputFile = Paths.get(featureName = this.config + this.getDirectory(feature) + feature.getName() + ".json"))) {
+            Files.createFile(outputFile);
         }
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
         String json = gson.toJson(this.writeSettings(feature));
-        BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(Files.newOutputStream(outputFile, new OpenOption[0])));
+        BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(Files.newOutputStream(outputFile)));
         writer.write(json);
         writer.close();
     }
@@ -224,15 +224,15 @@ implements Util {
 
     private void loadSettings(Feature feature) throws IOException {
         String featureName = this.config + this.getDirectory(feature) + feature.getName() + ".json";
-        Path featurePath = Paths.get(featureName, new String[0]);
-        if (!Files.exists(featurePath, new LinkOption[0])) {
+        Path featurePath = Paths.get(featureName);
+        if (!Files.exists(featurePath)) {
             return;
         }
         this.loadPath(featurePath, feature);
     }
 
     private void loadPath(Path path, Feature feature) throws IOException {
-        InputStream stream = Files.newInputStream(path, new OpenOption[0]);
+        InputStream stream = Files.newInputStream(path);
         try {
             ConfigManager.loadFile(new JsonParser().parse(new InputStreamReader(stream)).getAsJsonObject(), feature);
         }

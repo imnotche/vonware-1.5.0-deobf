@@ -23,7 +23,7 @@ extends Module {
             String message = ((SPacketChat)event.getPacket()).getChatComponent().getUnformattedText();
             for (String unicode : this.list) {
                 if (!message.contains(unicode)) continue;
-                NoUnicodeLag.mc.ingameGUI.getChatGUI().printChatMessageWithOptionalDeletion((ITextComponent)new TextComponentString("Blocked possible unicode lag message!"), 3950211);
+                NoUnicodeLag.mc.ingameGUI.getChatGUI().printChatMessageWithOptionalDeletion(new TextComponentString("Blocked possible unicode lag message!"), 3950211);
                 event.setCanceled(true);
             }
         }

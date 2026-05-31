@@ -15,12 +15,12 @@ extends Command {
     @Override
     public void execute(String[] commands) {
         try {
-            SoundManager sndManager = (SoundManager)ObfuscationReflectionHelper.getPrivateValue(SoundHandler.class, mc.getSoundHandler(), "sndManager", "sndManager");
+            SoundManager sndManager = ObfuscationReflectionHelper.getPrivateValue(SoundHandler.class, mc.getSoundHandler(), "sndManager", "sndManager");
             sndManager.reloadSoundSystem();
             Command.sendMessage(ChatFormatting.GREEN + "Reloaded Sound System.");
         }
         catch (Exception e) {
-            System.out.println(ChatFormatting.RED + "Could not restart sound manager: " + e.toString());
+            System.out.println(ChatFormatting.RED + "Could not restart sound manager: " + e);
             e.printStackTrace();
             Command.sendMessage(ChatFormatting.RED + "Couldnt Reload Sound System!");
         }

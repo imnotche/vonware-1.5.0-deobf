@@ -122,7 +122,7 @@ public class TextUtil {
         return output;
     }
 
-    public static enum Color {
+    public enum Color {
         NONE,
         WHITE,
         BLACK,
@@ -139,7 +139,7 @@ public class TextUtil {
         AQUA,
         RED,
         LIGHT_PURPLE,
-        YELLOW;
+        YELLOW
 
     }
 }

@@ -70,30 +70,30 @@ extends Module {
 
     @Override
     public void onRender3D(Render3DEvent event) {
-        if (!(this.isHolding((Item)Items.BOW) && Trajectories.mc.player.isHandActive() || this.isHolding(Items.SNOWBALL) || this.isHolding(Items.ENDER_PEARL) || this.isHolding(Items.EGG) || this.isHolding(Items.EXPERIENCE_BOTTLE))) {
+        if (!(this.isHolding(Items.BOW) && Trajectories.mc.player.isHandActive() || this.isHolding(Items.SNOWBALL) || this.isHolding(Items.ENDER_PEARL) || this.isHolding(Items.EGG) || this.isHolding(Items.EXPERIENCE_BOTTLE))) {
             return;
         }
         Item item = Trajectories.mc.player.getHeldItemMainhand().getItem();
-        boolean bow = this.isHolding((Item)Items.BOW);
+        boolean bow = this.isHolding(Items.BOW);
         double interpolationX = Interpolation.getRenderPosX();
         double interpolationY = Interpolation.getRenderPosY();
         double interpolationZ = Interpolation.getRenderPosZ();
-        double posX = interpolationX - (double)(MathHelper.cos((float)(Trajectories.mc.player.rotationYaw / 180.0f * (float)Math.PI)) * 0.16f);
+        double posX = interpolationX - (double)(MathHelper.cos(Trajectories.mc.player.rotationYaw / 180.0f * (float)Math.PI) * 0.16f);
         double posY = interpolationY + (double)Trajectories.mc.player.getEyeHeight() - 0.1000000014901161;
-        double posZ = interpolationZ - (double)(MathHelper.sin((float)(Trajectories.mc.player.rotationYaw / 180.0f * (float)Math.PI)) * 0.16f);
+        double posZ = interpolationZ - (double)(MathHelper.sin(Trajectories.mc.player.rotationYaw / 180.0f * (float)Math.PI) * 0.16f);
         float maxDist = this.getDistance(item);
-        double motionX = -MathHelper.sin((float)(Trajectories.mc.player.rotationYaw / 180.0f * (float)Math.PI)) * MathHelper.cos((float)(Trajectories.mc.player.rotationPitch / 180.0f * (float)Math.PI)) * maxDist;
-        double motionY = -MathHelper.sin((float)((Trajectories.mc.player.rotationPitch - (float)this.getThrowPitch(item)) / 180.0f * 3.141593f)) * maxDist;
-        double motionZ = MathHelper.cos((float)(Trajectories.mc.player.rotationYaw / 180.0f * (float)Math.PI)) * MathHelper.cos((float)(Trajectories.mc.player.rotationPitch / 180.0f * (float)Math.PI)) * maxDist;
+        double motionX = -MathHelper.sin(Trajectories.mc.player.rotationYaw / 180.0f * (float)Math.PI) * MathHelper.cos(Trajectories.mc.player.rotationPitch / 180.0f * (float)Math.PI) * maxDist;
+        double motionY = -MathHelper.sin((Trajectories.mc.player.rotationPitch - (float)this.getThrowPitch(item)) / 180.0f * 3.141593f) * maxDist;
+        double motionZ = MathHelper.cos(Trajectories.mc.player.rotationYaw / 180.0f * (float)Math.PI) * MathHelper.cos(Trajectories.mc.player.rotationPitch / 180.0f * (float)Math.PI) * maxDist;
         float power = this.calculatePower();
-        float distance = MathHelper.sqrt((double)(motionX * motionX + motionY * motionY + motionZ * motionZ));
+        float distance = MathHelper.sqrt(motionX * motionX + motionY * motionY + motionZ * motionZ);
         float pow = (item instanceof ItemBow ? power * 2.0f : 1.0f) * this.getThrowVelocity(item);
-        motionX /= (double)distance;
-        motionY /= (double)distance;
-        motionZ /= (double)distance;
-        motionY *= (double)pow;
-        motionZ *= (double)pow;
-        motionX *= (double)pow;
+        motionX /= distance;
+        motionY /= distance;
+        motionZ /= distance;
+        motionY *= pow;
+        motionZ *= pow;
+        motionX *= pow;
         if (!Trajectories.mc.player.onGround) {
             motionY += Trajectories.mc.player.motionY;
         }
@@ -116,7 +116,7 @@ extends Module {
                 for (Entity entity : entities) {
                     AxisAlignedBB var8;
                     RayTraceResult possibleEntityLanding;
-                    if (!entity.canBeCollidedWith() || entity == Trajectories.mc.player || (possibleEntityLanding = (var8 = entity.getEntityBoundingBox().expand((double)0.2f, (double)0.2f, (double)0.2f)).calculateIntercept(present, future)) == null) continue;
+                    if (!entity.canBeCollidedWith() || entity == Trajectories.mc.player || (possibleEntityLanding = (var8 = entity.getEntityBoundingBox().expand(0.2f, 0.2f, 0.2f)).calculateIntercept(present, future)) == null) continue;
                     hasLanded = true;
                     landingPosition = possibleEntityLanding;
                 }
@@ -124,48 +124,48 @@ extends Module {
             posX += motionX;
             posY += motionY;
             posZ += motionZ;
-            motionX *= (double)0.99f;
-            motionY *= (double)0.99f;
-            motionZ *= (double)0.99f;
-            motionY -= (double)this.getGravity(Trajectories.mc.player.getHeldItemMainhand().getItem());
+            motionX *= 0.99f;
+            motionY *= 0.99f;
+            motionZ *= 0.99f;
+            motionY -= this.getGravity(Trajectories.mc.player.getHeldItemMainhand().getItem());
             if (!this.prediction.getValue().booleanValue()) continue;
             if (this.mode.getValue() == ColorMode.CUSTOM) {
-                GL11.glColor4f((float)((float)this.predictRed.getValue().intValue() / 255.0f), (float)((float)this.predictGreen.getValue().intValue() / 255.0f), (float)((float)this.predictBlue.getValue().intValue() / 255.0f), (float)((float)this.predictAlpha.getValue().intValue() / 255.0f));
+                GL11.glColor4f((float)this.predictRed.getValue().intValue() / 255.0f, (float)this.predictGreen.getValue().intValue() / 255.0f, (float)this.predictBlue.getValue().intValue() / 255.0f, (float)this.predictAlpha.getValue().intValue() / 255.0f);
             } else {
                 Color globalColor = Global.getGlobalColor();
-                GL11.glColor4f((float)((float)globalColor.getRed() / 255.0f), (float)((float)globalColor.getGreen() / 255.0f), (float)((float)globalColor.getBlue() / 255.0f), (float)((float)this.predictAlpha.getValue().intValue() / 255.0f));
+                GL11.glColor4f((float)globalColor.getRed() / 255.0f, (float)globalColor.getGreen() / 255.0f, (float)globalColor.getBlue() / 255.0f, (float)this.predictAlpha.getValue().intValue() / 255.0f);
             }
-            GL11.glVertex3d((double)(posX - interpolationX), (double)(posY - interpolationY), (double)(posZ - interpolationZ));
+            GL11.glVertex3d(posX - interpolationX, posY - interpolationY, posZ - interpolationZ);
         }
         GL11.glEnd();
         GL11.glPushMatrix();
-        GL11.glTranslated((double)(posX - interpolationX), (double)(posY - interpolationY), (double)(posZ - interpolationZ));
+        GL11.glTranslated(posX - interpolationX, posY - interpolationY, posZ - interpolationZ);
         if (this.landing.getValue().booleanValue() && landingPosition != null && landingPosition.typeOfHit == RayTraceResult.Type.BLOCK) {
             Color globalColor;
             int land = landingPosition.sideHit.getIndex();
             switch (land) {
                 case 1: {
-                    GL11.glRotatef((float)180.0f, (float)1.0f, (float)0.0f, (float)0.0f);
+                    GL11.glRotatef(180.0f, 1.0f, 0.0f, 0.0f);
                     break;
                 }
                 case 2: {
-                    GL11.glRotatef((float)90.0f, (float)1.0f, (float)0.0f, (float)0.0f);
+                    GL11.glRotatef(90.0f, 1.0f, 0.0f, 0.0f);
                     break;
                 }
                 case 3: {
-                    GL11.glRotatef((float)-90.0f, (float)1.0f, (float)0.0f, (float)0.0f);
+                    GL11.glRotatef(-90.0f, 1.0f, 0.0f, 0.0f);
                     break;
                 }
                 case 4: {
-                    GL11.glRotatef((float)-90.0f, (float)0.0f, (float)0.0f, (float)1.0f);
+                    GL11.glRotatef(-90.0f, 0.0f, 0.0f, 1.0f);
                     break;
                 }
                 case 5: {
-                    GL11.glRotatef((float)90.0f, (float)0.0f, (float)0.0f, (float)1.0f);
+                    GL11.glRotatef(90.0f, 0.0f, 0.0f, 1.0f);
                 }
             }
-            GL11.glRotatef((float)-90.0f, (float)1.0f, (float)0.0f, (float)0.0f);
-            GL11.glScalef((float)(this.scale.getValue().floatValue() / 10.0f), (float)(this.scale.getValue().floatValue() / 10.0f), (float)(this.scale.getValue().floatValue() / 10.0f));
+            GL11.glRotatef(-90.0f, 1.0f, 0.0f, 0.0f);
+            GL11.glScalef(this.scale.getValue().floatValue() / 10.0f, this.scale.getValue().floatValue() / 10.0f, this.scale.getValue().floatValue() / 10.0f);
             if (this.outline.getValue().booleanValue()) {
                 if (this.mode.getValue() == ColorMode.CUSTOM) {
                     Trajectories.outline(new Color(this.outlineRed.getValue(), this.outlineGreen.getValue(), this.outlineBlue.getValue(), this.outlineAlpha.getValue()).getRGB(), this.outlineWidth.getValue().floatValue());
@@ -182,28 +182,28 @@ extends Module {
             }
         }
         GL11.glPopMatrix();
-        GL11.glDisable((int)3042);
-        GL11.glDepthMask((boolean)true);
-        GL11.glEnable((int)3553);
-        GL11.glColor4f((float)1.0f, (float)1.0f, (float)1.0f, (float)1.0f);
-        GL11.glEnable((int)2929);
-        GL11.glDisable((int)2848);
+        GL11.glDisable(3042);
+        GL11.glDepthMask(true);
+        GL11.glEnable(3553);
+        GL11.glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+        GL11.glEnable(2929);
+        GL11.glDisable(2848);
         GL11.glPopMatrix();
     }
 
     private void setup(float width) {
-        GL11.glEnable((int)3553);
-        GL11.glDisable((int)2896);
-        GL11.glEnable((int)2848);
-        GL11.glDisable((int)2929);
+        GL11.glEnable(3553);
+        GL11.glDisable(2896);
+        GL11.glEnable(2848);
+        GL11.glDisable(2929);
         GL11.glPushMatrix();
-        GL11.glColor4f((float)1.0f, (float)1.0f, (float)1.0f, (float)1.0f);
-        GL11.glDisable((int)3553);
-        GL11.glDepthMask((boolean)false);
-        GL11.glBlendFunc((int)770, (int)771);
-        GL11.glEnable((int)3042);
-        GL11.glLineWidth((float)width);
-        GL11.glBegin((int)3);
+        GL11.glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+        GL11.glDisable(3553);
+        GL11.glDepthMask(false);
+        GL11.glBlendFunc(770, 771);
+        GL11.glEnable(3042);
+        GL11.glLineWidth(width);
+        GL11.glBegin(3);
     }
 
     private boolean isHolding(Item item) {
@@ -218,28 +218,28 @@ extends Module {
     }
 
     private static void box(float x1, float y1, float x2, float y2, int color) {
-        GlStateManager.color((float)0.0f, (float)0.0f, (float)0.0f);
-        GL11.glColor4f((float)0.0f, (float)0.0f, (float)0.0f, (float)0.0f);
+        GlStateManager.color(0.0f, 0.0f, 0.0f);
+        GL11.glColor4f(0.0f, 0.0f, 0.0f, 0.0f);
         float f = (float)(color >> 24 & 0xFF) / 255.0f;
         float f2 = (float)(color >> 16 & 0xFF) / 255.0f;
         float f3 = (float)(color >> 8 & 0xFF) / 255.0f;
         float f4 = (float)(color & 0xFF) / 255.0f;
-        GL11.glEnable((int)3042);
-        GL11.glDisable((int)3553);
-        GL11.glBlendFunc((int)770, (int)771);
-        GL11.glEnable((int)2848);
+        GL11.glEnable(3042);
+        GL11.glDisable(3553);
+        GL11.glBlendFunc(770, 771);
+        GL11.glEnable(2848);
         GL11.glPushMatrix();
-        GL11.glColor4f((float)f2, (float)f3, (float)f4, (float)f);
-        GL11.glBegin((int)7);
-        GL11.glVertex2d((double)x2, (double)y1);
-        GL11.glVertex2d((double)x1, (double)y1);
-        GL11.glVertex2d((double)x1, (double)y2);
-        GL11.glVertex2d((double)x2, (double)y2);
+        GL11.glColor4f(f2, f3, f4, f);
+        GL11.glBegin(7);
+        GL11.glVertex2d(x2, y1);
+        GL11.glVertex2d(x1, y1);
+        GL11.glVertex2d(x1, y2);
+        GL11.glVertex2d(x2, y2);
         GL11.glEnd();
         GL11.glPopMatrix();
-        GL11.glEnable((int)3553);
-        GL11.glDisable((int)3042);
-        GL11.glDisable((int)2848);
+        GL11.glEnable(3553);
+        GL11.glDisable(3042);
+        GL11.glDisable(2848);
     }
 
     protected float calculatePower() {
@@ -281,22 +281,22 @@ extends Module {
 
     protected ArrayList<Entity> getEntitiesWithinAABB(AxisAlignedBB bb) {
         ArrayList<Entity> list = new ArrayList<Entity>();
-        int chunkMinX = MathHelper.floor((double)((bb.minX - 2.0) / 16.0));
-        int chunkMaxX = MathHelper.floor((double)((bb.maxX + 2.0) / 16.0));
-        int chunkMinZ = MathHelper.floor((double)((bb.minZ - 2.0) / 16.0));
-        int chunkMaxZ = MathHelper.floor((double)((bb.maxZ + 2.0) / 16.0));
+        int chunkMinX = MathHelper.floor((bb.minX - 2.0) / 16.0);
+        int chunkMaxX = MathHelper.floor((bb.maxX + 2.0) / 16.0);
+        int chunkMinZ = MathHelper.floor((bb.minZ - 2.0) / 16.0);
+        int chunkMaxZ = MathHelper.floor((bb.maxZ + 2.0) / 16.0);
         for (int x = chunkMinX; x <= chunkMaxX; ++x) {
             for (int z = chunkMinZ; z <= chunkMaxZ; ++z) {
                 if (Trajectories.mc.world.getChunkProvider().getLoadedChunk(x, z) == null) continue;
-                Trajectories.mc.world.getChunk(x, z).getEntitiesWithinAABBForEntity((Entity)Trajectories.mc.player, bb, list, EntitySelectors.NOT_SPECTATING);
+                Trajectories.mc.world.getChunk(x, z).getEntitiesWithinAABBForEntity(Trajectories.mc.player, bb, list, EntitySelectors.NOT_SPECTATING);
             }
         }
         return list;
     }
 
-    public static enum ColorMode {
+    public enum ColorMode {
         CUSTOM,
-        GLOBAL;
+        GLOBAL
 
     }
 }

@@ -41,8 +41,8 @@ extends Module {
     public Setting<Boolean> autoCenter = new Setting<Boolean>("Auto Center", false);
     public Setting<Integer> timeoutTicks = new Setting<Integer>("Timeout Ticks", 10, 0, 100);
     public Setting<Boolean> autoDisable = new Setting<Boolean>("Auto Disable", true);
-    private Map<Type, Float> events = new HashMap<Type, Float>();
-    private Timer timerval = new Timer();
+    private final Map<Type, Float> events = new HashMap<Type, Float>();
+    private final Timer timerval = new Timer();
     public long velocityTime;
     public int ticksEnabled;
 
@@ -117,7 +117,7 @@ extends Module {
                     blockToUse = Blocks.ENDER_CHEST;
                     break;
                 }
-                if (InventoryUtil.findHotbarBlock((Block)Blocks.PISTON) == -1) break;
+                if (InventoryUtil.findHotbarBlock(Blocks.PISTON) == -1) break;
                 blockToUse = Blocks.PISTON;
             }
         }
@@ -129,7 +129,7 @@ extends Module {
                 int swordSlot = InventoryUtil.getItemFromHotbar(Items.DIAMOND_SWORD);
                 if (swordSlot == -1) continue;
                 NCPUtil.switchTo(swordSlot);
-                Burrow.mc.playerController.attackEntity((EntityPlayer)Burrow.mc.player, entity);
+                Burrow.mc.playerController.attackEntity(Burrow.mc.player, entity);
                 NCPUtil.switchTo(originalSlot);
             }
         }
@@ -139,23 +139,23 @@ extends Module {
             }
             if (this.rotate.getValue().booleanValue()) {
                 float[] rotations = RotationUtil.getRotations(pos);
-                Burrow.mc.player.connection.sendPacket((Packet)new CPacketPlayer.Rotation(rotations[0], rotations[1], Burrow.mc.player.onGround));
+                Burrow.mc.player.connection.sendPacket(new CPacketPlayer.Rotation(rotations[0], rotations[1], Burrow.mc.player.onGround));
             }
-            Burrow.mc.player.connection.sendPacket((Packet)new CPacketPlayer.PositionRotation(Burrow.mc.player.posX, Burrow.mc.player.posY + 0.42, Burrow.mc.player.posZ, Burrow.mc.player.rotationYaw, 90.0f, false));
-            Burrow.mc.player.connection.sendPacket((Packet)new CPacketPlayer.Position(Burrow.mc.player.posX, Burrow.mc.player.posY + 0.75, Burrow.mc.player.posZ, false));
-            Burrow.mc.player.connection.sendPacket((Packet)new CPacketPlayer.Position(Burrow.mc.player.posX, Burrow.mc.player.posY + 1.0, Burrow.mc.player.posZ, false));
-            Burrow.mc.player.connection.sendPacket((Packet)new CPacketPlayer.Position(Burrow.mc.player.posX, Burrow.mc.player.posY + 1.17, Burrow.mc.player.posZ, false));
-            Burrow.mc.player.connection.sendPacket((Packet)new CPacketPlayer.Position(Burrow.mc.player.posX, Burrow.mc.player.posY + 1.17, Burrow.mc.player.posZ, false));
+            Burrow.mc.player.connection.sendPacket(new CPacketPlayer.PositionRotation(Burrow.mc.player.posX, Burrow.mc.player.posY + 0.42, Burrow.mc.player.posZ, Burrow.mc.player.rotationYaw, 90.0f, false));
+            Burrow.mc.player.connection.sendPacket(new CPacketPlayer.Position(Burrow.mc.player.posX, Burrow.mc.player.posY + 0.75, Burrow.mc.player.posZ, false));
+            Burrow.mc.player.connection.sendPacket(new CPacketPlayer.Position(Burrow.mc.player.posX, Burrow.mc.player.posY + 1.0, Burrow.mc.player.posZ, false));
+            Burrow.mc.player.connection.sendPacket(new CPacketPlayer.Position(Burrow.mc.player.posX, Burrow.mc.player.posY + 1.17, Burrow.mc.player.posZ, false));
+            Burrow.mc.player.connection.sendPacket(new CPacketPlayer.Position(Burrow.mc.player.posX, Burrow.mc.player.posY + 1.17, Burrow.mc.player.posZ, false));
             int oldSlot = Burrow.mc.player.inventory.currentItem;
-            Burrow.mc.player.connection.sendPacket((Packet)new CPacketHeldItemChange(InventoryUtil.findHotbarBlock(blockToUse)));
+            Burrow.mc.player.connection.sendPacket(new CPacketHeldItemChange(InventoryUtil.findHotbarBlock(blockToUse)));
             BlockUtil.placeBlock(pos, EnumHand.MAIN_HAND, false, true, true);
-            Burrow.mc.player.connection.sendPacket((Packet)new CPacketHeldItemChange(oldSlot));
-            Burrow.mc.player.connection.sendPacket((Packet)new CPacketPlayer.Position(Burrow.mc.player.posX, Burrow.mc.player.posY + 1.24, Burrow.mc.player.posZ, false));
+            Burrow.mc.player.connection.sendPacket(new CPacketHeldItemChange(oldSlot));
+            Burrow.mc.player.connection.sendPacket(new CPacketPlayer.Position(Burrow.mc.player.posX, Burrow.mc.player.posY + 1.24, Burrow.mc.player.posZ, false));
             if (this.velocityTime > System.currentTimeMillis()) {
-                Burrow.mc.player.connection.sendPacket((Packet)new CPacketPlayer.Position(Burrow.mc.player.posX, Burrow.mc.player.posY + 3.34, Burrow.mc.player.posZ, false));
-                Burrow.mc.player.connection.sendPacket((Packet)new CPacketPlayer.Position(Burrow.mc.player.posX, Burrow.mc.player.posY - 1.0, Burrow.mc.player.posZ, false));
+                Burrow.mc.player.connection.sendPacket(new CPacketPlayer.Position(Burrow.mc.player.posX, Burrow.mc.player.posY + 3.34, Burrow.mc.player.posZ, false));
+                Burrow.mc.player.connection.sendPacket(new CPacketPlayer.Position(Burrow.mc.player.posX, Burrow.mc.player.posY - 1.0, Burrow.mc.player.posZ, false));
             } else {
-                Burrow.mc.player.connection.sendPacket((Packet)new CPacketPlayer.Position(Burrow.mc.player.posX, Burrow.mc.player.posY + 2.34, Burrow.mc.player.posZ, false));
+                Burrow.mc.player.connection.sendPacket(new CPacketPlayer.Position(Burrow.mc.player.posX, Burrow.mc.player.posY + 2.34, Burrow.mc.player.posZ, false));
             }
             if (this.autoDisable.getValue().booleanValue()) {
                 this.disable();
@@ -175,20 +175,20 @@ extends Module {
     public void breakCrystal(BlockPos pos) {
         for (Entity entity : Burrow.mc.world.loadedEntityList) {
             if (!(entity instanceof EntityEnderCrystal) || !entity.getEntityBoundingBox().intersects(new AxisAlignedBB(pos))) continue;
-            Burrow.mc.player.connection.sendPacket((Packet)new CPacketUseEntity(entity));
-            Burrow.mc.player.connection.sendPacket((Packet)new CPacketAnimation(EnumHand.MAIN_HAND));
+            Burrow.mc.player.connection.sendPacket(new CPacketUseEntity(entity));
+            Burrow.mc.player.connection.sendPacket(new CPacketAnimation(EnumHand.MAIN_HAND));
             break;
         }
     }
 
     public boolean canPlace(BlockPos pos) {
-        return Math.abs(Burrow.mc.player.posX - (double)((float)pos.getX() + 0.5f)) < (double)0.79f && Math.abs(Burrow.mc.player.posZ - (double)((float)pos.getZ() + 0.5f)) < (double)0.79f && Burrow.mc.world.getBlockState(pos).getMaterial().isReplaceable() && !Burrow.mc.world.getBlockState(pos.down()).getMaterial().isReplaceable() && Burrow.mc.world.getBlockState(pos.up().up()).getCollisionBoundingBox((IBlockAccess)Burrow.mc.world, pos.up().up()) == null;
+        return Math.abs(Burrow.mc.player.posX - (double)((float)pos.getX() + 0.5f)) < (double)0.79f && Math.abs(Burrow.mc.player.posZ - (double)((float)pos.getZ() + 0.5f)) < (double)0.79f && Burrow.mc.world.getBlockState(pos).getMaterial().isReplaceable() && !Burrow.mc.world.getBlockState(pos.down()).getMaterial().isReplaceable() && Burrow.mc.world.getBlockState(pos.up().up()).getCollisionBoundingBox(Burrow.mc.world, pos.up().up()) == null;
     }
 
-    public static enum Mode {
+    public enum Mode {
         OBSIDIAN,
         ENDER_CHEST,
-        BOTH;
+        BOTH
 
     }
 }

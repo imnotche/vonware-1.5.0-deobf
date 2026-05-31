@@ -54,7 +54,7 @@ public class Animation {
                     ++i;
                 }
             }
-            this.current = MathHelper.clamp((double)this.current, (double)this.start, (double)this.end);
+            this.current = MathHelper.clamp(this.current, this.start, this.end);
             if (this.current >= this.end) {
                 if (this.reverseOnEnd) {
                     this.backwards = !this.backwards;

@@ -29,8 +29,8 @@ extends HudModule {
                 this.rect.setX(1.0f);
                 this.rect.setY(267.0f);
             } else {
-                this.rect.setX(((Float)this.x.getValue()).floatValue());
-                this.rect.setY(((Float)this.y.getValue()).floatValue());
+                this.rect.setX(this.x.getValue().floatValue());
+                this.rect.setY(this.y.getValue().floatValue());
             }
             int color = Global.getGlobalColor().getRGB();
             Vonware.textManager.drawStringWithShadow(displayText, this.rect.getX(), this.rect.getY(), color);

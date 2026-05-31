@@ -30,7 +30,7 @@ extends Module {
     private static ClickGui INSTANCE = new ClickGui();
     public Setting<String> prefix = new Setting<String>("Prefix", ",");
     public Setting<Boolean> guiMove = new Setting<Boolean>("GuiMove", true);
-    private static KeyBinding[] keys = new KeyBinding[]{ClickGui.mc.gameSettings.keyBindForward, ClickGui.mc.gameSettings.keyBindBack, ClickGui.mc.gameSettings.keyBindLeft, ClickGui.mc.gameSettings.keyBindRight, ClickGui.mc.gameSettings.keyBindJump, ClickGui.mc.gameSettings.keyBindSprint};
+    private static final KeyBinding[] keys = new KeyBinding[]{ClickGui.mc.gameSettings.keyBindForward, ClickGui.mc.gameSettings.keyBindBack, ClickGui.mc.gameSettings.keyBindLeft, ClickGui.mc.gameSettings.keyBindRight, ClickGui.mc.gameSettings.keyBindJump, ClickGui.mc.gameSettings.keyBindSprint};
     public Setting<Boolean> customFov = new Setting<Boolean>("CustomFov", false);
     public Setting<Boolean> globalBackground = new Setting<Boolean>("Global BG", true);
     public Setting<Float> fov = new Setting<Float>("Fov", Float.valueOf(150.0f), Float.valueOf(-180.0f), Float.valueOf(180.0f), v -> this.customFov.getValue());
@@ -118,14 +118,14 @@ extends Module {
                 if (!this.guiMove.getValue().booleanValue()) break block3;
                 if (!(ClickGui.mc.currentScreen instanceof GuiOptions) && !(ClickGui.mc.currentScreen instanceof GuiVideoSettings) && !(ClickGui.mc.currentScreen instanceof GuiScreenOptionsSounds) && !(ClickGui.mc.currentScreen instanceof GuiContainer) && !(ClickGui.mc.currentScreen instanceof GuiIngameMenu) && !(ClickGui.mc.currentScreen instanceof VonwareGui)) break block4;
                 for (KeyBinding bind : keys) {
-                    KeyBinding.setKeyBindState((int)bind.getKeyCode(), (boolean)Keyboard.isKeyDown((int)bind.getKeyCode()));
+                    KeyBinding.setKeyBindState(bind.getKeyCode(), Keyboard.isKeyDown(bind.getKeyCode()));
                 }
                 break block3;
             }
             if (ClickGui.mc.currentScreen != null) break block3;
             for (KeyBinding bind : keys) {
-                if (Keyboard.isKeyDown((int)bind.getKeyCode())) continue;
-                KeyBinding.setKeyBindState((int)bind.getKeyCode(), (boolean)false);
+                if (Keyboard.isKeyDown(bind.getKeyCode())) continue;
+                KeyBinding.setKeyBindState(bind.getKeyCode(), false);
             }
         }
     }
@@ -155,7 +155,7 @@ extends Module {
 
     @Override
     public void onEnable() {
-        Util.mc.displayGuiScreen((GuiScreen)new VonwareGui(false));
+        Util.mc.displayGuiScreen(new VonwareGui(false));
     }
 
     @Override
@@ -175,22 +175,22 @@ extends Module {
         return 11 + this.height.getValue();
     }
 
-    public static enum rainbowMode {
+    public enum rainbowMode {
         Static,
-        Sideway;
+        Sideway
 
     }
 
-    public static enum Mode {
+    public enum Mode {
         Normal,
         Snowing,
-        None;
+        None
 
     }
 
-    public static enum rainbowModeArray {
+    public enum rainbowModeArray {
         Static,
-        Up;
+        Up
 
     }
 }

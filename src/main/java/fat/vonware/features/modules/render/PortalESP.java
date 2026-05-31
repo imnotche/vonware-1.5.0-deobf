@@ -78,7 +78,7 @@ extends Module {
     }
 
     private void drawBlock(BlockPos pos) {
-        AxisAlignedBB axisAlignedBB = PortalESP.mc.world.getBlockState(pos).getSelectedBoundingBox((World)PortalESP.mc.world, pos);
+        AxisAlignedBB axisAlignedBB = PortalESP.mc.world.getBlockState(pos).getSelectedBoundingBox(PortalESP.mc.world, pos);
         if (this.outline.getValue().booleanValue()) {
             RenderUtil.drawBBBox(axisAlignedBB, this.getColor(), this.outlineAlpha.getValue());
         }

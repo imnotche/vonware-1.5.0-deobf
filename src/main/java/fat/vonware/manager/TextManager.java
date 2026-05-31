@@ -24,7 +24,7 @@ extends Feature {
     public void init(boolean startup) {
         CustomFont cFont = Vonware.moduleManager.getModuleByClass(CustomFont.class);
         try {
-            this.setFontRenderer(new Font(cFont.fontName.getValue(), (int)cFont.fontStyle.getValue(), cFont.fontSize.getValue()), cFont.antiAlias.getValue(), cFont.fractionalMetrics.getValue());
+            this.setFontRenderer(new Font(cFont.fontName.getValue(), cFont.fontStyle.getValue(), cFont.fontSize.getValue()), cFont.antiAlias.getValue(), cFont.fractionalMetrics.getValue());
         }
         catch (Exception exception) {
             // empty catch block
@@ -146,8 +146,8 @@ extends Feature {
         }
         double scaledWidthD = this.scaledWidth / this.scaleFactor;
         double scaledHeightD = this.scaledHeight / this.scaleFactor;
-        this.scaledWidth = MathHelper.ceil((double)scaledWidthD);
-        this.scaledHeight = MathHelper.ceil((double)scaledHeightD);
+        this.scaledWidth = MathHelper.ceil(scaledWidthD);
+        this.scaledHeight = MathHelper.ceil(scaledHeightD);
     }
 
     public String getIdleSign() {

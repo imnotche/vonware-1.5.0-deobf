@@ -45,7 +45,7 @@ extends Module {
         for (Entity entity : CrystalSpawns.mc.world.loadedEntityList) {
             if (!(entity instanceof EntityEnderCrystal) || thingers.containsKey(entity.getUniqueID())) continue;
             thingers.put(entity.getUniqueID(), new Thingering(this, entity));
-            CrystalSpawns.thingers.get((Object)entity.getUniqueID()).starTime = System.currentTimeMillis();
+            CrystalSpawns.thingers.get(entity.getUniqueID()).starTime = System.currentTimeMillis();
         }
     }
 
@@ -68,46 +68,46 @@ extends Module {
 
     public static void drawCircle(Entity entity, float partialTicks, double rad, float plusY, float alpha) {
         GL11.glPushMatrix();
-        GL11.glDisable((int)3553);
+        GL11.glDisable(3553);
         CrystalSpawns.startSmooth();
-        GL11.glDisable((int)2929);
-        GL11.glDepthMask((boolean)false);
-        GL11.glLineWidth((float)Float.intBitsToFloat(Float.floatToIntBits(0.8191538f) ^ 0x7F11B410));
-        GL11.glBegin((int)3);
+        GL11.glDisable(2929);
+        GL11.glDepthMask(false);
+        GL11.glLineWidth(Float.intBitsToFloat(Float.floatToIntBits(0.8191538f) ^ 0x7F11B410));
+        GL11.glBegin(3);
         double x = entity.lastTickPosX + (entity.posX - entity.lastTickPosX) * (double)partialTicks - CrystalSpawns.mc.getRenderManager().viewerPosX;
         double y = entity.lastTickPosY + (entity.posY - entity.lastTickPosY) * (double)partialTicks - CrystalSpawns.mc.getRenderManager().viewerPosY;
         double z = entity.lastTickPosZ + (entity.posZ - entity.lastTickPosZ) * (double)partialTicks - CrystalSpawns.mc.getRenderManager().viewerPosZ;
         for (int i = 0; i <= 90; ++i) {
             if (CrystalSpawns.getInstance().Rainbow.getValue().booleanValue()) {
-                GL11.glColor4f((float)((float)ColorUtil.rainbow(50).getRed() / 255.0f), (float)((float)ColorUtil.rainbow(50).getGreen() / 255.0f), (float)((float)ColorUtil.rainbow(50).getBlue() / 255.0f), (float)alpha);
+                GL11.glColor4f((float)ColorUtil.rainbow(50).getRed() / 255.0f, (float)ColorUtil.rainbow(50).getGreen() / 255.0f, (float)ColorUtil.rainbow(50).getBlue() / 255.0f, alpha);
             } else {
-                GL11.glColor4f((float)((float)CrystalSpawns.getInstance().Red.getValue().intValue() / 255.0f), (float)((float)CrystalSpawns.getInstance().Green.getValue().intValue() / 255.0f), (float)((float)CrystalSpawns.getInstance().Blue.getValue().intValue() / 255.0f), (float)alpha);
+                GL11.glColor4f((float)CrystalSpawns.getInstance().Red.getValue().intValue() / 255.0f, (float)CrystalSpawns.getInstance().Green.getValue().intValue() / 255.0f, (float)CrystalSpawns.getInstance().Blue.getValue().intValue() / 255.0f, alpha);
             }
-            GL11.glVertex3d((double)(x + rad * Math.cos((double)i * Double.longBitsToDouble(Double.doubleToLongBits(0.038923223119235344) ^ 0x7FBACC45F0F011C7L) / Double.longBitsToDouble(Double.doubleToLongBits(0.010043755046771538) ^ 0x7FC211D1FBA3AC6BL))), (double)(y + (double)(plusY / Float.intBitsToFloat(Float.floatToIntBits(0.13022153f) ^ 0x7F2558CB))), (double)(z + rad * Math.sin((double)i * Double.longBitsToDouble(Double.doubleToLongBits(0.012655047216797511) ^ 0x7F90CB18FB234FBFL) / Double.longBitsToDouble(Double.doubleToLongBits(0.00992417958121009) ^ 0x7FC2D320D5ED6BD3L))));
+            GL11.glVertex3d(x + rad * Math.cos((double)i * Double.longBitsToDouble(Double.doubleToLongBits(0.038923223119235344) ^ 0x7FBACC45F0F011C7L) / Double.longBitsToDouble(Double.doubleToLongBits(0.010043755046771538) ^ 0x7FC211D1FBA3AC6BL)), y + (double)(plusY / Float.intBitsToFloat(Float.floatToIntBits(0.13022153f) ^ 0x7F2558CB)), z + rad * Math.sin((double)i * Double.longBitsToDouble(Double.doubleToLongBits(0.012655047216797511) ^ 0x7F90CB18FB234FBFL) / Double.longBitsToDouble(Double.doubleToLongBits(0.00992417958121009) ^ 0x7FC2D320D5ED6BD3L)));
         }
         GL11.glEnd();
-        GL11.glDepthMask((boolean)true);
-        GL11.glEnable((int)2929);
+        GL11.glDepthMask(true);
+        GL11.glEnable(2929);
         CrystalSpawns.endSmooth();
-        GL11.glEnable((int)3553);
+        GL11.glEnable(3553);
         GL11.glPopMatrix();
     }
 
     public static void startSmooth() {
-        GL11.glEnable((int)2848);
-        GL11.glEnable((int)2881);
-        GL11.glEnable((int)2832);
-        GL11.glEnable((int)3042);
-        GL11.glBlendFunc((int)770, (int)771);
-        GL11.glHint((int)3154, (int)4354);
-        GL11.glHint((int)3155, (int)4354);
-        GL11.glHint((int)3153, (int)4354);
+        GL11.glEnable(2848);
+        GL11.glEnable(2881);
+        GL11.glEnable(2832);
+        GL11.glEnable(3042);
+        GL11.glBlendFunc(770, 771);
+        GL11.glHint(3154, 4354);
+        GL11.glHint(3155, 4354);
+        GL11.glHint(3153, 4354);
     }
 
     public static void endSmooth() {
-        GL11.glDisable((int)2848);
-        GL11.glDisable((int)2881);
-        GL11.glEnable((int)2832);
+        GL11.glDisable(2848);
+        GL11.glDisable(2881);
+        GL11.glEnable(2832);
     }
 
     public static class Thingering {

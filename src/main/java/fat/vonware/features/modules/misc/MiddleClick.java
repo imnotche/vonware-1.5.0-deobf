@@ -32,7 +32,7 @@ extends Module {
         if (MiddleClick.fullNullCheck()) {
             return;
         }
-        if (MiddleClick.mc.currentScreen == null && Mouse.isButtonDown((int)2)) {
+        if (MiddleClick.mc.currentScreen == null && Mouse.isButtonDown(2)) {
             if (!this.clicked && MiddleClick.mc.currentScreen == null) {
                 this.onClick();
                 this.clicked = true;

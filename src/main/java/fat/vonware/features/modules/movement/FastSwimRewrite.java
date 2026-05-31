@@ -52,10 +52,10 @@ extends Module {
             if (!this.accelerate.getValue().booleanValue() && this.timer.passed(250L)) {
                 if (!FastSwimRewrite.mc.player.onGround) {
                     if (FastSwimRewrite.mc.player.isInsideOfMaterial(Material.LAVA)) {
-                        MovementUtil.strafe(event, (double)this.hLava.getValue());
+                        MovementUtil.strafe(event, this.hLava.getValue());
                         this.handleVerticalMovement(event, this.downLava.getValue(), this.hLava.getValue());
                     } else if (FastSwimRewrite.mc.player.isInsideOfMaterial(Material.WATER)) {
-                        MovementUtil.strafe(event, (double)this.hWater.getValue());
+                        MovementUtil.strafe(event, this.hWater.getValue());
                         this.handleVerticalMovement(event, this.downWater.getValue(), this.hWater.getValue());
                     }
                 }

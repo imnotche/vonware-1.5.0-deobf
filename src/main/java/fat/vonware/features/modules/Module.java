@@ -113,18 +113,18 @@ extends Feature {
         this.enabled.setValue(Boolean.TRUE);
         this.onToggle();
         this.onEnable();
-        Module.mc.ingameGUI.getChatGUI().printChatMessageWithOptionalDeletion((ITextComponent)this.getNotifierOn(), 1);
+        Module.mc.ingameGUI.getChatGUI().printChatMessageWithOptionalDeletion(this.getNotifierOn(), 1);
         if (this.isOn() && this.hasListener && !this.alwaysListening) {
-            MinecraftForge.EVENT_BUS.register((Object)this);
+            MinecraftForge.EVENT_BUS.register(this);
         }
     }
 
     public void disable() {
         if (this.hasListener && !this.alwaysListening) {
-            MinecraftForge.EVENT_BUS.unregister((Object)this);
+            MinecraftForge.EVENT_BUS.unregister(this);
         }
         this.enabled.setValue(false);
-        Module.mc.ingameGUI.getChatGUI().printChatMessageWithOptionalDeletion((ITextComponent)this.getNotifierOff(), 1);
+        Module.mc.ingameGUI.getChatGUI().printChatMessageWithOptionalDeletion(this.getNotifierOff(), 1);
         this.onToggle();
         this.onDisable();
     }
@@ -197,7 +197,7 @@ extends Feature {
 
     public void toggle() {
         ClientEvent event = new ClientEvent(!this.isEnabled() ? 1 : 0, this);
-        MinecraftForge.EVENT_BUS.post((Event)event);
+        MinecraftForge.EVENT_BUS.post(event);
         if (!event.isCanceled()) {
             this.setEnabled(!this.isEnabled());
         }
@@ -250,7 +250,7 @@ extends Feature {
         return this.hasListener && this.isOn() || this.alwaysListening;
     }
 
-    public static enum Category {
+    public enum Category {
         COMBAT("Combat"),
         EXPLOIT("Exploit"),
         MISC("Misc"),
@@ -263,7 +263,7 @@ extends Feature {
 
         private final String name;
 
-        private Category(String name) {
+        Category(String name) {
             this.name = name;
         }
 

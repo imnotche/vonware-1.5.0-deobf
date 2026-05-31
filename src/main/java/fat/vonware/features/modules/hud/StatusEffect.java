@@ -40,8 +40,8 @@ extends HudModule {
     public void onRender2D(Render2DEvent event) {
         int remainingSpeedTime;
         super.onRender2D(event);
-        this.rect.setX(((Float)this.x.getValue()).floatValue());
-        this.rect.setY(((Float)this.y.getValue()).floatValue());
+        this.rect.setX(this.x.getValue().floatValue());
+        this.rect.setY(this.y.getValue().floatValue());
         if (this.autoPosition.getValue().booleanValue()) {
             this.rect.setX(1.0f);
             this.rect.setY(254.0f);
@@ -75,7 +75,7 @@ extends HudModule {
     }
 
     private int getRemainingSpeedTime() {
-        PotionEffect speedEffect = Minecraft.getMinecraft().player.getActivePotionEffect(Potion.getPotionById((int)1));
+        PotionEffect speedEffect = Minecraft.getMinecraft().player.getActivePotionEffect(Potion.getPotionById(1));
         if (speedEffect != null) {
             return speedEffect.getDuration() / 20;
         }
@@ -83,7 +83,7 @@ extends HudModule {
     }
 
     private int getRemainingWeaknessTime() {
-        PotionEffect weaknessEffect = Minecraft.getMinecraft().player.getActivePotionEffect(Potion.getPotionById((int)18));
+        PotionEffect weaknessEffect = Minecraft.getMinecraft().player.getActivePotionEffect(Potion.getPotionById(18));
         if (weaknessEffect != null) {
             return weaknessEffect.getDuration() / 20;
         }

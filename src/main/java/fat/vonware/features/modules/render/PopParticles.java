@@ -30,9 +30,9 @@ extends Module {
         blue = new Setting<Integer>("Blue", 200, 0, 255);
     }
 
-    public static enum ParticleType {
+    public enum ParticleType {
         TRANS,
-        CUSTOM;
+        CUSTOM
 
     }
 }

@@ -109,7 +109,7 @@ extends HudModule {
         int count = 0;
         block0: for (ItemStack stack : Minecraft.getMinecraft().player.inventory.mainInventory) {
             if (stack.getItem() != Items.SPLASH_POTION) continue;
-            for (PotionEffect effect : PotionUtils.getEffectsFromStack((ItemStack)stack)) {
+            for (PotionEffect effect : PotionUtils.getEffectsFromStack(stack)) {
                 if (effect.getPotion() != MobEffects.INSTANT_HEALTH) continue;
                 count += stack.getCount();
                 continue block0;

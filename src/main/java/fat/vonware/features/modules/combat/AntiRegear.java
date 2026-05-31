@@ -84,13 +84,13 @@ extends Module {
         }
         this.isBreakingBlock = false;
         this.breakingPos = null;
-        for (BlockPos pos : BlockPos.getAllInBox((BlockPos)AntiRegear.mc.player.getPosition().add((double)(-this.range.getValue().floatValue()), (double)(-this.range.getValue().floatValue()), (double)(-this.range.getValue().floatValue())), (BlockPos)AntiRegear.mc.player.getPosition().add((double)this.range.getValue().floatValue(), (double)this.range.getValue().floatValue(), (double)this.range.getValue().floatValue()))) {
+        for (BlockPos pos : BlockPos.getAllInBox(AntiRegear.mc.player.getPosition().add(-this.range.getValue().floatValue(), -this.range.getValue().floatValue(), -this.range.getValue().floatValue()), AntiRegear.mc.player.getPosition().add(this.range.getValue().floatValue(), this.range.getValue().floatValue(), this.range.getValue().floatValue()))) {
             Block block = AntiRegear.mc.world.getBlockState(pos).getBlock();
             if (!(block instanceof BlockShulkerBox) && (!this.enderChest.getValue().booleanValue() || !(block instanceof BlockEnderChest))) continue;
             if (this.PickOnly.getValue().booleanValue() && !(AntiRegear.mc.player.inventory.getCurrentItem().getItem() instanceof ItemPickaxe)) {
                 return;
             }
-            if (this.isBlockBehindWall(pos) && pos.distanceSq((Vec3i)AntiRegear.mc.player.getPosition()) > (double)(this.WallRange.getValue().floatValue() * this.WallRange.getValue().floatValue()) || !this.isEnemyNearby(pos)) continue;
+            if (this.isBlockBehindWall(pos) && pos.distanceSq(AntiRegear.mc.player.getPosition()) > (double)(this.WallRange.getValue().floatValue() * this.WallRange.getValue().floatValue()) || !this.isEnemyNearby(pos)) continue;
             this.faceBlock(pos);
             AntiRegear.mc.playerController.onPlayerDamageBlock(pos, EnumFacing.UP);
             AntiRegear.mc.player.swingArm(EnumHand.MAIN_HAND);
@@ -105,7 +105,7 @@ extends Module {
         Vec3d posVec;
         Vec3d eyesPos = new Vec3d(AntiRegear.mc.player.posX, AntiRegear.mc.player.posY + (double)AntiRegear.mc.player.getEyeHeight(), AntiRegear.mc.player.posZ);
         RayTraceResult result = AntiRegear.mc.world.rayTraceBlocks(eyesPos, posVec = new Vec3d((double)pos.getX() + 0.5, (double)pos.getY() + 0.5, (double)pos.getZ() + 0.5), false, true, false);
-        return result != null && result.typeOfHit == RayTraceResult.Type.BLOCK && !result.getBlockPos().equals((Object)pos);
+        return result != null && result.typeOfHit == RayTraceResult.Type.BLOCK && !result.getBlockPos().equals(pos);
     }
 
     private boolean isEnemyNearby(BlockPos pos) {
@@ -133,9 +133,9 @@ extends Module {
         }
     }
 
-    public static enum RotationMode {
+    public enum RotationMode {
         Packet,
-        Vanilla;
+        Vanilla
 
     }
 }

@@ -55,7 +55,7 @@ extends Module {
         if (Trails.fullNullCheck()) {
             return;
         }
-        if (this.ids.keySet().isEmpty()) {
+        if (this.ids.isEmpty()) {
             return;
         }
         for (Integer id : this.ids.keySet()) {
@@ -72,7 +72,7 @@ extends Module {
                 List<Trace.TracePos> trace;
                 Vec3d vec3d;
                 Vec3d vec = entity.getPositionVector();
-                if (vec.equals((Object)ORIGIN)) continue;
+                if (vec.equals(ORIGIN)) continue;
                 if (!this.traces.containsKey(id) || idTrace == null) {
                     this.traces.put(id, new Trace(0, null, Trails.mc.world.provider.getDimensionType(), vec, new ArrayList<Trace.TracePos>()));
                     idTrace = this.traces.get(id);
@@ -83,7 +83,7 @@ extends Module {
                     trace = new ArrayList<Trace.TracePos>();
                     this.traces.put(id, new Trace(this.traceLists.get(id).size() + 1, null, Trails.mc.world.provider.getDimensionType(), vec, new ArrayList<Trace.TracePos>()));
                 }
-                if (trace.isEmpty() || !vec.equals((Object)vec3d)) {
+                if (trace.isEmpty() || !vec.equals(vec3d)) {
                     trace.add(new Trace.TracePos(vec));
                 }
             }
@@ -102,9 +102,9 @@ extends Module {
     @SubscribeEvent
     public void onPacketReceive(PacketEvent.Receive event) {
         if (event.getPacket() instanceof SPacketSpawnObject) {
-            SPacketSpawnObject packet = (SPacketSpawnObject)event.getPacket();
+            SPacketSpawnObject packet = event.getPacket();
             if (this.pearls.getValue() != false && packet.getType() == 65 || this.arrows.getValue() != false && packet.getType() == 60 || this.snowballs.getValue().booleanValue() && packet.getType() == 61) {
-                TimeAnimation animation = new TimeAnimation(this.time.getValue() * 1000, 0.0, this.alpha.getValue().intValue(), false, AnimationMode.LINEAR);
+                TimeAnimation animation = new TimeAnimation(this.time.getValue() * 1000L, 0.0, this.alpha.getValue().intValue(), false, AnimationMode.LINEAR);
                 animation.stop();
                 this.ids.put(packet.getEntityID(), animation);
                 this.traceLists.put(packet.getEntityID(), new ArrayList());
@@ -126,17 +126,17 @@ extends Module {
         }
         RenderUtil.prepareGL3D();
         for (Map.Entry<Integer, List<Trace>> entry : this.traceLists.entrySet()) {
-            GL11.glLineWidth((float)this.width.getValue().floatValue());
+            GL11.glLineWidth(this.width.getValue().floatValue());
             TimeAnimation animation = this.ids.get(entry.getKey());
             animation.add(event.getPartialTicks());
-            GL11.glColor4f((float)((float)this.red.getValue().intValue() / 255.0f), (float)((float)this.green.getValue().intValue() / 255.0f), (float)((float)this.blue.getValue().intValue() / 255.0f), (float)MathHelper.clamp((float)((float)((double)((float)this.alpha.getValue().intValue() / 255.0f) - animation.getCurrent() / 255.0)), (float)0.0f, (float)255.0f));
+            GL11.glColor4f((float)this.red.getValue().intValue() / 255.0f, (float)this.green.getValue().intValue() / 255.0f, (float)this.blue.getValue().intValue() / 255.0f, MathHelper.clamp((float)((double)((float)this.alpha.getValue().intValue() / 255.0f) - animation.getCurrent() / 255.0), 0.0f, 255.0f));
             entry.getValue().forEach(trace -> {
-                GL11.glBegin((int)3);
+                GL11.glBegin(3);
                 trace.getTrace().forEach(this::renderVec);
                 GL11.glEnd();
             });
-            GL11.glColor4f((float)((float)this.red.getValue().intValue() / 255.0f), (float)((float)this.green.getValue().intValue() / 255.0f), (float)((float)this.blue.getValue().intValue() / 255.0f), (float)MathHelper.clamp((float)((float)((double)((float)this.alpha.getValue().intValue() / 255.0f) - animation.getCurrent() / 255.0)), (float)0.0f, (float)255.0f));
-            GL11.glBegin((int)3);
+            GL11.glColor4f((float)this.red.getValue().intValue() / 255.0f, (float)this.green.getValue().intValue() / 255.0f, (float)this.blue.getValue().intValue() / 255.0f, MathHelper.clamp((float)((double)((float)this.alpha.getValue().intValue() / 255.0f) - animation.getCurrent() / 255.0), 0.0f, 255.0f));
+            GL11.glBegin(3);
             Trace trace2 = this.traces.get(entry.getKey());
             if (trace2 != null) {
                 trace2.getTrace().forEach(this::renderVec);
@@ -150,6 +150,6 @@ extends Module {
         double x = tracePos.getPos().x - Trails.mc.getRenderManager().renderPosX;
         double y = tracePos.getPos().y - Trails.mc.getRenderManager().renderPosY;
         double z = tracePos.getPos().z - Trails.mc.getRenderManager().renderPosZ;
-        GL11.glVertex3d((double)x, (double)y, (double)z);
+        GL11.glVertex3d(x, y, z);
     }
 }

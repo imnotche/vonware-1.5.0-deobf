@@ -90,7 +90,7 @@ extends Module {
         }
         RenderMethods.startRender();
         for (HoleUtil.Hole hole : this.holes) {
-            AxisAlignedBB holeBB = hole.doubleHole ? new AxisAlignedBB((double)hole.pos1.getX(), (double)hole.pos1.getY(), (double)hole.pos1.getZ(), (double)(hole.pos2.getX() + 1), (double)(hole.pos2.getY() + 1), (double)(hole.pos2.getZ() + 1)) : new AxisAlignedBB(hole.pos1);
+            AxisAlignedBB holeBB = hole.doubleHole ? new AxisAlignedBB(hole.pos1.getX(), hole.pos1.getY(), hole.pos1.getZ(), hole.pos2.getX() + 1, hole.pos2.getY() + 1, hole.pos2.getZ() + 1) : new AxisAlignedBB(hole.pos1);
             RenderMethods.drawOutline(Interpolation.interpolateAxis(holeBB), this.lineWidth.getValue().floatValue(), Global.getGlobalColor());
         }
         RenderMethods.endRender();
@@ -107,13 +107,13 @@ extends Module {
         if (this.inventoryCheck.getValue().booleanValue()) {
             InventoryUtil.check(this);
         }
-        if (HoleFill.fullNullCheck() || HoleFill.mc.player.noClip || EntityUtil.isSuffocating((EntityPlayer)HoleFill.mc.player)) {
+        if (HoleFill.fullNullCheck() || HoleFill.mc.player.noClip || EntityUtil.isSuffocating(HoleFill.mc.player)) {
             return;
         }
         if (this.onGround.getValue().booleanValue() && !HoleFill.mc.player.onGround) {
             return;
         }
-        if (this.self.getValue().booleanValue() && !HoleUtil.isHole(HoleFill.mc.player.getPosition()) && !HoleFillUtil.isBurrow((EntityPlayer)HoleFill.mc.player)) {
+        if (this.self.getValue().booleanValue() && !HoleUtil.isHole(HoleFill.mc.player.getPosition()) && !HoleFillUtil.isBurrow(HoleFill.mc.player)) {
             return;
         }
         this.target = EntityUtil.getTarget(this.smartTargetRange.getValue().doubleValue());
@@ -181,7 +181,7 @@ extends Module {
     public void loadHoles() {
         this.holes = HoleUtil.getHoles(this.xDist.getValue().doubleValue(), HoleFill.mc.player.getPosition(), this.doubles.getValue()).stream().filter(hole -> {
             boolean isAllowedHole = true;
-            AxisAlignedBB bb = hole.doubleHole ? new AxisAlignedBB((double)hole.pos1.getX(), (double)hole.pos1.getY(), (double)hole.pos1.getZ(), (double)(hole.pos2.getX() + 1), (double)(hole.pos2.getY() + 1), (double)(hole.pos2.getZ() + 1)) : new AxisAlignedBB(hole.pos1);
+            AxisAlignedBB bb = hole.doubleHole ? new AxisAlignedBB(hole.pos1.getX(), hole.pos1.getY(), hole.pos1.getZ(), hole.pos2.getX() + 1, hole.pos2.getY() + 1, hole.pos2.getZ() + 1) : new AxisAlignedBB(hole.pos1);
             for (Entity e : HoleFill.mc.world.getEntitiesWithinAABB(Entity.class, bb)) {
                 if (e instanceof EntityItem) continue;
                 isAllowedHole = false;
@@ -191,7 +191,7 @@ extends Module {
         }).filter(hole -> {
             boolean isAllowedSmart = false;
             if (this.smart.getValue().booleanValue()) {
-                if (this.target != null && this.target.getDistance((double)hole.pos1.getX() + 0.5, (double)(hole.pos1.getY() + 1), (double)hole.pos1.getZ() + 0.5) < this.smartBlockRange.getValue().doubleValue()) {
+                if (this.target != null && this.target.getDistance((double)hole.pos1.getX() + 0.5, hole.pos1.getY() + 1, (double)hole.pos1.getZ() + 0.5) < this.smartBlockRange.getValue().doubleValue()) {
                     isAllowedSmart = true;
                 }
             } else {
@@ -202,11 +202,11 @@ extends Module {
             double distanceToHole;
             BlockPos pos = hole.pos1.add(0, 1, 0);
             boolean isVerticalAllowed = (double)hole.pos1.getY() - HoleFill.mc.player.posY <= (double)this.yDist.getValue().floatValue();
-            if (this.selfRange.getValue().booleanValue() && (distanceToHole = HoleFill.mc.player.getDistance((double)hole.pos1.getX(), (double)hole.pos1.getY(), (double)hole.pos1.getZ())) < (double)this.noSelfRange.getValue().floatValue()) {
+            if (this.selfRange.getValue().booleanValue() && (distanceToHole = HoleFill.mc.player.getDistance(hole.pos1.getX(), hole.pos1.getY(), hole.pos1.getZ())) < (double)this.noSelfRange.getValue().floatValue()) {
                 return false;
             }
-            boolean raytrace = HoleFill.mc.world.rayTraceBlocks(RotationUtil.getEyesPos(), new Vec3d((Vec3i)pos)) != null;
-            return !raytrace || HoleFill.mc.player.getDistance((double)pos.getX(), (double)pos.getY(), (double)pos.getZ()) <= this.wallRange.getValue().doubleValue() && isVerticalAllowed;
+            boolean raytrace = HoleFill.mc.world.rayTraceBlocks(RotationUtil.getEyesPos(), new Vec3d(pos)) != null;
+            return !raytrace || HoleFill.mc.player.getDistance(pos.getX(), pos.getY(), pos.getZ()) <= this.wallRange.getValue().doubleValue() && isVerticalAllowed;
         }).collect(Collectors.toList());
     }
 
@@ -224,16 +224,16 @@ extends Module {
         return ChatFormatting.RED + "None" + ChatFormatting.RESET;
     }
 
-    public static enum RotationType {
+    public enum RotationType {
         Packet,
-        Normal;
+        Normal
 
     }
 
-    public static enum SwitchMode {
+    public enum SwitchMode {
         Silent,
         SilentPacket,
-        Slot;
+        Slot
 
     }
 }

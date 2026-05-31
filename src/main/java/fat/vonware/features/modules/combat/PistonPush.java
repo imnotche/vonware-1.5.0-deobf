@@ -85,13 +85,13 @@ extends Module {
 
     public boolean attackCrystal(BlockPos blockPos) {
         for (Entity entity : PistonPush.mc.world.loadedEntityList.stream().filter(PistonPush::attackCrystal1).sorted(Comparator.comparing(PistonPush::attackCrystal2)).collect(Collectors.toList())) {
-            if (!(entity instanceof EntityEnderCrystal) || !(entity.getDistance((double)blockPos.getX(), (double)blockPos.getY(), (double)blockPos.getZ()) < 4.0)) continue;
+            if (!(entity instanceof EntityEnderCrystal) || !(entity.getDistance(blockPos.getX(), blockPos.getY(), blockPos.getZ()) < 4.0)) continue;
             if (!this.breakTimer.passedMs(300L)) {
                 return true;
             }
             this.breakTimer.reset();
-            PistonPush.mc.player.connection.sendPacket((Packet)new CPacketUseEntity(entity));
-            PistonPush.mc.player.connection.sendPacket((Packet)new CPacketAnimation(EnumHand.MAIN_HAND));
+            PistonPush.mc.player.connection.sendPacket(new CPacketUseEntity(entity));
+            PistonPush.mc.player.connection.sendPacket(new CPacketAnimation(EnumHand.MAIN_HAND));
             BlockPos blockPos2 = new BlockPos(entity.posX, entity.posY, entity.posZ);
             EnumFacing enumFacing = BlockUtil.getFirstFacing(blockPos2);
             if (enumFacing == null) {
@@ -99,7 +99,7 @@ extends Module {
             }
             BlockPos blockPos3 = blockPos2.offset(enumFacing);
             EnumFacing enumFacing2 = enumFacing.getOpposite();
-            Vec3d vec3d = new Vec3d((Vec3i)blockPos3).add(0.5, 0.5, 0.5).add(new Vec3d(enumFacing2.getDirectionVec()).scale(0.5));
+            Vec3d vec3d = new Vec3d(blockPos3).add(0.5, 0.5, 0.5).add(new Vec3d(enumFacing2.getDirectionVec()).scale(0.5));
             RotationUtil.faceVector(vec3d, true);
             return true;
         }
@@ -113,7 +113,7 @@ extends Module {
         }
         BlockPos blockPos2 = blockPos.offset(enumFacing);
         EnumFacing enumFacing2 = enumFacing.getOpposite();
-        Vec3d vec3d = new Vec3d((Vec3i)blockPos2).add(0.5, 0.5, 0.5).add(new Vec3d(enumFacing2.getDirectionVec()).scale(0.5));
+        Vec3d vec3d = new Vec3d(blockPos2).add(0.5, 0.5, 0.5).add(new Vec3d(enumFacing2.getDirectionVec()).scale(0.5));
         float[] fArray = RotationUtil.getLegitRotations(vec3d);
         return (int)fArray[0];
     }
@@ -125,14 +125,14 @@ extends Module {
         }
         BlockPos blockPos2 = blockPos.offset(enumFacing);
         EnumFacing enumFacing2 = enumFacing.getOpposite();
-        Vec3d vec3d = new Vec3d((Vec3i)blockPos2).add(0.5, 0.5, 0.5).add(new Vec3d(enumFacing2.getDirectionVec()).scale(0.5));
+        Vec3d vec3d = new Vec3d(blockPos2).add(0.5, 0.5, 0.5).add(new Vec3d(enumFacing2.getDirectionVec()).scale(0.5));
         float[] fArray = RotationUtil.getLegitRotations(vec3d);
         return (int)fArray[1];
     }
 
     @Override
     public void onUpdate() {
-        if (!this.delayTime.passedMs(this.delay.getValue() * 50)) {
+        if (!this.delayTime.passedMs(this.delay.getValue() * 50L)) {
             return;
         }
         if (InventoryUtil.findHotbarBlock(Blocks.REDSTONE_BLOCK) == -1) {
@@ -301,15 +301,15 @@ extends Module {
         EntityPlayer entityPlayer = null;
         double d2 = d;
         for (EntityPlayer entityPlayer2 : PistonPush.mc.world.playerEntities) {
-            if (!this.canPush(entityPlayer2).booleanValue() || EntityUtil.isntValid((Entity)entityPlayer2, d) || !entityPlayer2.onGround && this.onlyGround.getValue().booleanValue() || Vonware.friendManager.isFriend(entityPlayer2.getName()) || PistonPush.mc.player.posY - entityPlayer2.posY >= 5.0) continue;
+            if (!this.canPush(entityPlayer2).booleanValue() || EntityUtil.isntValid(entityPlayer2, d) || !entityPlayer2.onGround && this.onlyGround.getValue().booleanValue() || Vonware.friendManager.isFriend(entityPlayer2.getName()) || PistonPush.mc.player.posY - entityPlayer2.posY >= 5.0) continue;
             if (entityPlayer == null) {
                 entityPlayer = entityPlayer2;
-                d2 = PistonPush.mc.player.getDistanceSq((Entity)entityPlayer2);
+                d2 = PistonPush.mc.player.getDistanceSq(entityPlayer2);
                 continue;
             }
-            if (PistonPush.mc.player.getDistanceSq((Entity)entityPlayer2) >= d2) continue;
+            if (PistonPush.mc.player.getDistanceSq(entityPlayer2) >= d2) continue;
             entityPlayer = entityPlayer2;
-            d2 = PistonPush.mc.player.getDistanceSq((Entity)entityPlayer2);
+            d2 = PistonPush.mc.player.getDistanceSq(entityPlayer2);
         }
         return entityPlayer;
     }

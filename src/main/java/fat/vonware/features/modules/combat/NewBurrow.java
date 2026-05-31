@@ -154,7 +154,7 @@ extends Module {
     }
 
     public static void swingPacket(EnumHand hand) {
-        Objects.requireNonNull(mc.getConnection()).sendPacket((Packet)new CPacketAnimation(hand));
+        Objects.requireNonNull(mc.getConnection()).sendPacket(new CPacketAnimation(hand));
     }
 
     public static void switchToHotbarSlot(int slot, boolean silent) {
@@ -162,10 +162,10 @@ extends Module {
             return;
         }
         if (silent) {
-            NewBurrow.mc.player.connection.sendPacket((Packet)new CPacketHeldItemChange(slot));
+            NewBurrow.mc.player.connection.sendPacket(new CPacketHeldItemChange(slot));
             NewBurrow.mc.playerController.updateController();
         } else {
-            NewBurrow.mc.player.connection.sendPacket((Packet)new CPacketHeldItemChange(slot));
+            NewBurrow.mc.player.connection.sendPacket(new CPacketHeldItemChange(slot));
             NewBurrow.mc.player.inventory.currentItem = slot;
             NewBurrow.mc.playerController.updateController();
         }
@@ -191,7 +191,7 @@ extends Module {
             }
         }
         if (event.getPacket() instanceof SPacketPlayerPosLook) {
-            SPacketPlayerPosLook packet = (SPacketPlayerPosLook)event.getPacket();
+            SPacketPlayerPosLook packet = event.getPacket();
             double x = packet.getX();
             double y = packet.getY();
             double z = packet.getZ();
@@ -204,9 +204,9 @@ extends Module {
             if (packet.getFlags().contains(SPacketPlayerPosLook.EnumFlags.Z)) {
                 z += NewBurrow.mc.player.posZ;
             }
-            this.last_x = MathHelper.clamp((double)x, (double)-3.0E7, (double)3.0E7);
+            this.last_x = MathHelper.clamp(x, -3.0E7, 3.0E7);
             this.last_y = y;
-            this.last_z = MathHelper.clamp((double)z, (double)-3.0E7, (double)3.0E7);
+            this.last_z = MathHelper.clamp(z, -3.0E7, 3.0E7);
         }
     }
 
@@ -216,7 +216,7 @@ extends Module {
         BlockPos upUp;
         IBlockState upState;
         BlockPos currentPos;
-        if (this.wait.getValue().booleanValue() && !(currentPos = this.getPlayerPos()).equals((Object)this.startPos)) {
+        if (this.wait.getValue().booleanValue() && !(currentPos = this.getPlayerPos()).equals(this.startPos)) {
             this.disable();
             return;
         }
@@ -224,14 +224,14 @@ extends Module {
             return;
         }
         EntityPlayerSP rEntity = NewBurrow.mc.player;
-        BlockPos pos = NewBurrow.getPosition((Entity)rEntity);
+        BlockPos pos = NewBurrow.getPosition(rEntity);
         if (!NewBurrow.mc.world.getBlockState(pos).getMaterial().isReplaceable()) {
             if (!this.wait.getValue().booleanValue()) {
                 this.disable();
             }
             return;
         }
-        BlockPos posHead = NewBurrow.getPosition((Entity)rEntity).up().up();
+        BlockPos posHead = NewBurrow.getPosition(rEntity).up().up();
         if (!NewBurrow.mc.world.getBlockState(posHead).getMaterial().isReplaceable() && this.wait.getValue().booleanValue()) {
             return;
         }
@@ -239,7 +239,7 @@ extends Module {
         boolean crystals = false;
         float currentDmg = Float.MAX_VALUE;
         for (Entity entity : NewBurrow.mc.world.getEntitiesWithinAABB(Entity.class, new AxisAlignedBB(pos))) {
-            if (entity == null || NewBurrow.mc.player.equals((Object)entity) || !entity.preventEntitySpawning) continue;
+            if (entity == null || NewBurrow.mc.player.equals(entity) || !entity.preventEntitySpawning) continue;
             if (entity instanceof EntityEnderCrystal && this.attack.getValue().booleanValue()) {
                 EntityUtil.attackEntity(entity, true, true);
                 crystals = true;
@@ -271,7 +271,7 @@ extends Module {
             }
             return;
         }
-        slot = this.anvil.getValue() != false ? InventoryUtil.findHotbarBlock(Blocks.ANVIL) : (this.beacon.getValue() != false ? InventoryUtil.findHotbarBlock((Block)Blocks.BEACON) : (this.echest.getValue() != false || NewBurrow.mc.world.getBlockState(pos.down()).getBlock() == Blocks.ENDER_CHEST ? InventoryUtil.findHotbarBlock(Blocks.ENDER_CHEST) : InventoryUtil.findHotbarBlock(BlockObsidian.class)));
+        slot = this.anvil.getValue() != false ? InventoryUtil.findHotbarBlock(Blocks.ANVIL) : (this.beacon.getValue() != false ? InventoryUtil.findHotbarBlock(Blocks.BEACON) : (this.echest.getValue() != false || NewBurrow.mc.world.getBlockState(pos.down()).getBlock() == Blocks.ENDER_CHEST ? InventoryUtil.findHotbarBlock(Blocks.ENDER_CHEST) : InventoryUtil.findHotbarBlock(BlockObsidian.class)));
         if (slot == -1) {
             Command.sendMessage("No Block found!");
             return;
@@ -283,13 +283,13 @@ extends Module {
             }
             return;
         }
-        double y = this.applyScale(this.getY((Entity)rEntity, this.offsetMode.getValue()));
+        double y = this.applyScale(this.getY(rEntity, this.offsetMode.getValue()));
         if (Double.isNaN(y)) {
             return;
         }
         BlockPos on = pos.offset(f);
-        float[] r = NewBurrow.getRotations(on, f.getOpposite(), (Entity)rEntity);
-        RayTraceResult result = NewBurrow.getRayTraceResultWithEntity(r[0], r[1], (Entity)rEntity);
+        float[] r = NewBurrow.getRotations(on, f.getOpposite(), rEntity);
+        RayTraceResult result = NewBurrow.getRayTraceResultWithEntity(r[0], r[1], rEntity);
         float[] vec = NewBurrow.hitVecToPlaceVec(on, result.hitVec);
         boolean sneaking = !NewBurrow.shouldSneak(on, true);
         EntityPlayerSP finalREntity = rEntity;
@@ -307,7 +307,7 @@ extends Module {
         }
         if (this.conflict.getValue().booleanValue() || this.rotate.getValue().booleanValue()) {
             if (this.rotate.getValue().booleanValue()) {
-                if (finalREntity.getPositionVector().equals((Object)this.getVec())) {
+                if (finalREntity.getPositionVector().equals(this.getVec())) {
                     NewBurrow.doRotation(r[0], r[1], true);
                 } else {
                     NewBurrow.doPosRot(finalREntity.posX, finalREntity.posY, finalREntity.posZ, r[0], r[1], true);
@@ -316,19 +316,19 @@ extends Module {
                 NewBurrow.doPosition(finalREntity.posX, finalREntity.posY, finalREntity.posZ, true);
             }
         }
-        NewBurrow.doY((Entity)finalREntity, finalREntity.posY + 0.42, this.onGround.getValue());
-        NewBurrow.doY((Entity)finalREntity, finalREntity.posY + 0.75, this.onGround.getValue());
-        NewBurrow.doY((Entity)finalREntity, finalREntity.posY + 1.01, this.onGround.getValue());
-        NewBurrow.doY((Entity)finalREntity, finalREntity.posY + 1.16, this.onGround.getValue());
+        NewBurrow.doY(finalREntity, finalREntity.posY + 0.42, this.onGround.getValue());
+        NewBurrow.doY(finalREntity, finalREntity.posY + 0.75, this.onGround.getValue());
+        NewBurrow.doY(finalREntity, finalREntity.posY + 1.01, this.onGround.getValue());
+        NewBurrow.doY(finalREntity, finalREntity.posY + 1.16, this.onGround.getValue());
         InventoryUtil.switchToHotbarSlot(slot, false);
         if (!sneaking) {
-            NewBurrow.mc.player.connection.sendPacket((Packet)new CPacketEntityAction((Entity)NewBurrow.mc.player, CPacketEntityAction.Action.START_SNEAKING));
+            NewBurrow.mc.player.connection.sendPacket(new CPacketEntityAction(NewBurrow.mc.player, CPacketEntityAction.Action.START_SNEAKING));
         }
         NewBurrow.place(on, f.getOpposite(), slot, vec[0], vec[1], vec[2]);
         if (this.highBlock.getValue().booleanValue()) {
-            NewBurrow.doY((Entity)finalREntity, finalREntity.posY + 1.67, this.onGround.getValue());
-            NewBurrow.doY((Entity)finalREntity, finalREntity.posY + 2.01, this.onGround.getValue());
-            NewBurrow.doY((Entity)finalREntity, finalREntity.posY + 2.42, this.onGround.getValue());
+            NewBurrow.doY(finalREntity, finalREntity.posY + 1.67, this.onGround.getValue());
+            NewBurrow.doY(finalREntity, finalREntity.posY + 2.01, this.onGround.getValue());
+            NewBurrow.doY(finalREntity, finalREntity.posY + 2.42, this.onGround.getValue());
             BlockPos highPos = pos.up();
             EnumFacing face = EnumFacing.DOWN;
             NewBurrow.place(highPos.offset(face), face.getOpposite(), slot, vec[0], vec[1], vec[2]);
@@ -336,9 +336,9 @@ extends Module {
         NewBurrow.swing(slot);
         InventoryUtil.switchToHotbarSlot(lastSlot, false);
         if (!sneaking) {
-            NewBurrow.mc.player.connection.sendPacket((Packet)new CPacketEntityAction((Entity)NewBurrow.mc.player, CPacketEntityAction.Action.STOP_SNEAKING));
+            NewBurrow.mc.player.connection.sendPacket(new CPacketEntityAction(NewBurrow.mc.player, CPacketEntityAction.Action.STOP_SNEAKING));
         }
-        NewBurrow.doY((Entity)rEntity, y, false);
+        NewBurrow.doY(rEntity, y, false);
         this.timer.reset();
         if (!this.wait.getValue().booleanValue() || this.placeDisable.getValue().booleanValue()) {
             this.disable();
@@ -346,7 +346,7 @@ extends Module {
     }
 
     public static void swing(int slot) {
-        NewBurrow.mc.player.connection.sendPacket((Packet)new CPacketAnimation(NewBurrow.getHand(slot)));
+        NewBurrow.mc.player.connection.sendPacket(new CPacketAnimation(NewBurrow.getHand(slot)));
     }
 
     public Vec3d getVec() {
@@ -354,7 +354,7 @@ extends Module {
     }
 
     public static float[] getRotations(BlockPos pos, EnumFacing facing, Entity from) {
-        return NewBurrow.getRotations(pos, facing, from, (IBlockAccess)NewBurrow.mc.world, NewBurrow.mc.world.getBlockState(pos));
+        return NewBurrow.getRotations(pos, facing, from, NewBurrow.mc.world, NewBurrow.mc.world.getBlockState(pos));
     }
 
     public static float[] getRotations(BlockPos pos, EnumFacing facing, Entity from, IBlockAccess world, IBlockState state) {
@@ -378,7 +378,7 @@ extends Module {
         double xDiff = x - fromX;
         double yDiff = y - (fromY + (double)fromHeight);
         double zDiff = z - fromZ;
-        double dist = MathHelper.sqrt((double)(xDiff * xDiff + zDiff * zDiff));
+        double dist = MathHelper.sqrt(xDiff * xDiff + zDiff * zDiff);
         float yaw = (float)(Math.atan2(zDiff, xDiff) * 180.0 / Math.PI) - 90.0f;
         float pitch = (float)(-(Math.atan2(yDiff, dist) * 180.0 / Math.PI));
         float prevYaw = NewBurrow.mc.player.rotationYaw;
@@ -391,7 +391,7 @@ extends Module {
     }
 
     public static void doRotation(float yaw, float pitch, boolean onGround) {
-        NewBurrow.mc.player.connection.sendPacket((Packet)NewBurrow.rotation(yaw, pitch, onGround));
+        NewBurrow.mc.player.connection.sendPacket(NewBurrow.rotation(yaw, pitch, onGround));
     }
 
     public static CPacketPlayer rotation(float yaw, float pitch, boolean onGround) {
@@ -418,7 +418,7 @@ extends Module {
     }
 
     public static void doPosition(double x, double y, double z, boolean onGround) {
-        NewBurrow.mc.player.connection.sendPacket((Packet)NewBurrow.position(x, y, z, onGround));
+        NewBurrow.mc.player.connection.sendPacket(NewBurrow.position(x, y, z, onGround));
     }
 
     public static CPacketPlayer position(double x, double y, double z) {
@@ -430,7 +430,7 @@ extends Module {
     }
 
     public static void doPosRot(double x, double y, double z, float yaw, float pitch, boolean onGround) {
-        NewBurrow.mc.player.connection.sendPacket((Packet)NewBurrow.positionRotation(x, y, z, yaw, pitch, onGround));
+        NewBurrow.mc.player.connection.sendPacket(NewBurrow.positionRotation(x, y, z, yaw, pitch, onGround));
     }
 
     public static CPacketPlayer positionRotation(double x, double y, double z, float yaw, float pitch, boolean onGround) {
@@ -452,7 +452,7 @@ extends Module {
 
     public static void place(BlockPos on, EnumFacing facing, EnumHand hand, float x, float y, float z) {
         try {
-            NewBurrow.mc.player.connection.sendPacket((Packet)new CPacketPlayerTryUseItemOnBlock(on, facing, hand, x, y, z));
+            NewBurrow.mc.player.connection.sendPacket(new CPacketPlayerTryUseItemOnBlock(on, facing, hand, x, y, z));
         }
         catch (Exception exception) {
             Command.sendMessage("Failed to place the block");
@@ -508,7 +508,7 @@ extends Module {
     }
 
     protected BlockPos getPlayerPos() {
-        return this.deltaY.getValue() != false && Math.abs(NewBurrow.mc.player.motionY) > 0.1 ? new BlockPos((Entity)NewBurrow.mc.player) : NewBurrow.getPosition((Entity)NewBurrow.mc.player);
+        return this.deltaY.getValue() != false && Math.abs(NewBurrow.mc.player.motionY) > 0.1 ? new BlockPos(NewBurrow.mc.player) : NewBurrow.getPosition(NewBurrow.mc.player);
     }
 
     public static BlockPos getPosition(Entity entity) {
@@ -564,7 +564,7 @@ extends Module {
     }
 
     public static boolean shouldSneak(BlockPos pos, boolean manager) {
-        return NewBurrow.shouldSneak(pos, (IBlockAccess)NewBurrow.mc.world, manager);
+        return NewBurrow.shouldSneak(pos, NewBurrow.mc.world, manager);
     }
 
     public static boolean shouldSneak(BlockPos pos, IBlockAccess provider, boolean manager) {
@@ -597,10 +597,10 @@ extends Module {
     }
 
     public static Vec3d getVec3d(float yaw, float pitch) {
-        float vx = -MathHelper.sin((float)NewBurrow.rad(yaw)) * MathHelper.cos((float)NewBurrow.rad(pitch));
-        float vz = MathHelper.cos((float)NewBurrow.rad(yaw)) * MathHelper.cos((float)NewBurrow.rad(pitch));
-        float vy = -MathHelper.sin((float)NewBurrow.rad(pitch));
-        return new Vec3d((double)vx, (double)vy, (double)vz);
+        float vx = -MathHelper.sin(NewBurrow.rad(yaw)) * MathHelper.cos(NewBurrow.rad(pitch));
+        float vz = MathHelper.cos(NewBurrow.rad(yaw)) * MathHelper.cos(NewBurrow.rad(pitch));
+        float vy = -MathHelper.sin(NewBurrow.rad(pitch));
+        return new Vec3d(vx, vy, vz);
     }
 
     public static float rad(float angle) {
@@ -612,7 +612,7 @@ extends Module {
     }
 
     public static double getEyeHeight() {
-        return NewBurrow.getEyeHeight((Entity)NewBurrow.mc.player);
+        return NewBurrow.getEyeHeight(NewBurrow.mc.player);
     }
 
     public static double getEyeHeight(Entity entity) {
@@ -629,9 +629,9 @@ extends Module {
         return slot;
     }
 
-    public static enum OffsetMode {
+    public enum OffsetMode {
         Constant,
-        Smart;
+        Smart
 
     }
 }

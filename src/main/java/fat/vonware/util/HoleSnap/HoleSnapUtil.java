@@ -33,7 +33,7 @@ public class HoleSnapUtil {
     public static boolean isHole(BlockPos pos) {
         int amount = 0;
         for (BlockPos p : holeOffsets) {
-            if (Util.mc.world.getBlockState(pos.add((Vec3i)p)).getMaterial().isReplaceable()) continue;
+            if (Util.mc.world.getBlockState(pos.add(p)).getMaterial().isReplaceable()) continue;
             ++amount;
         }
         return amount == 5;
@@ -55,7 +55,7 @@ public class HoleSnapUtil {
     public static boolean isPureTerrainHole(BlockPos pos) {
         boolean isHole = true;
         for (BlockPos off : holeOffsets) {
-            Block block = Util.mc.world.getBlockState(pos.add((Vec3i)off)).getBlock();
+            Block block = Util.mc.world.getBlockState(pos.add(off)).getBlock();
             if (HoleSnapUtil.isTerrainBlock(block)) continue;
             isHole = false;
             break;
@@ -67,12 +67,12 @@ public class HoleSnapUtil {
         boolean isHole = true;
         int obsidianCount = 0;
         for (BlockPos off : holeOffsets) {
-            Block block = Util.mc.world.getBlockState(pos.add((Vec3i)off)).getBlock();
-            if (!HoleSnapUtil.isSafeBlock(pos.add((Vec3i)off))) {
+            Block block = Util.mc.world.getBlockState(pos.add(off)).getBlock();
+            if (!HoleSnapUtil.isSafeBlock(pos.add(off))) {
                 isHole = false;
                 continue;
             }
-            if (!HoleSnapUtil.isObsidian(pos.add((Vec3i)off))) continue;
+            if (!HoleSnapUtil.isObsidian(pos.add(off))) continue;
             ++obsidianCount;
         }
         if (Util.mc.world.getBlockState(pos.add(0, 2, 0)).getBlock() != Blocks.AIR || Util.mc.world.getBlockState(pos.add(0, 1, 0)).getBlock() != Blocks.AIR || obsidianCount < 1) {
@@ -84,7 +84,7 @@ public class HoleSnapUtil {
     public static boolean isBedrockHoles(BlockPos pos) {
         boolean isHole = true;
         for (BlockPos off : holeOffsets) {
-            Block block = Util.mc.world.getBlockState(pos.add((Vec3i)off)).getBlock();
+            Block block = Util.mc.world.getBlockState(pos.add(off)).getBlock();
             if (block == Blocks.BEDROCK) continue;
             isHole = false;
             break;
@@ -97,16 +97,16 @@ public class HoleSnapUtil {
         boolean hasBedrock = false;
         boolean hasObsidian = false;
         for (BlockPos off : holeOffsets) {
-            Block block = Util.mc.world.getBlockState(pos.add((Vec3i)off)).getBlock();
+            Block block = Util.mc.world.getBlockState(pos.add(off)).getBlock();
             if (block == Blocks.BEDROCK) {
                 hasBedrock = true;
                 continue;
             }
-            if (HoleSnapUtil.isObsidian(pos.add((Vec3i)off))) {
+            if (HoleSnapUtil.isObsidian(pos.add(off))) {
                 hasObsidian = true;
                 continue;
             }
-            if (HoleSnapUtil.isSafeBlock(pos.add((Vec3i)off))) continue;
+            if (HoleSnapUtil.isSafeBlock(pos.add(off))) continue;
             isHole = false;
         }
         return isHole && hasBedrock && hasObsidian && Util.mc.world.getBlockState(pos.add(0, 2, 0)).getBlock() == Blocks.AIR && Util.mc.world.getBlockState(pos.add(0, 1, 0)).getBlock() == Blocks.AIR;
@@ -177,7 +177,7 @@ public class HoleSnapUtil {
                 int y = sphere ? cy - (int)range : cy;
                 while (true) {
                     double d = y;
-                    double d2 = sphere ? (double)cy + range : (double)cy + range;
+                    double d2 = (double) cy + range;
                     if (!(d < d2)) break;
                     double dist = (cx - x) * (cx - x) + (cz - z) * (cz - z) + (sphere ? (cy - y) * (cy - y) : 0);
                     if (dist < range * range && (!hollow || dist >= (range - 1.0) * (range - 1.0))) {

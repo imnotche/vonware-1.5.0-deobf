@@ -56,20 +56,20 @@ implements Util {
 
     public static double getDefaultMoveSpeed() {
         double baseSpeed = 0.2873;
-        if (PlayerUtil.mc.player != null && PlayerUtil.mc.player.isPotionActive(Potion.getPotionById((int)1))) {
-            int amplifier = Util.mc.player.getActivePotionEffect(Potion.getPotionById((int)1)).getAmplifier();
+        if (PlayerUtil.mc.player != null && PlayerUtil.mc.player.isPotionActive(Potion.getPotionById(1))) {
+            int amplifier = Util.mc.player.getActivePotionEffect(Potion.getPotionById(1)).getAmplifier();
             baseSpeed *= 1.0 + 0.2 * (double)(amplifier + 1);
         }
         return baseSpeed;
     }
 
     public static EntityPlayer getNearestPlayer(double range) {
-        List<EntityPlayer> playerList = PlayerUtil.mc.world.playerEntities.stream().filter(p -> (double)PlayerUtil.mc.player.getDistance((Entity)p) <= range).filter(p -> !PlayerUtil.basicChecksEntity(p)).filter(p -> PlayerUtil.mc.player.entityId != p.entityId).filter(p -> !EntityUtil.isDead((Entity)p)).collect(Collectors.toList());
+        List<EntityPlayer> playerList = PlayerUtil.mc.world.playerEntities.stream().filter(p -> (double)PlayerUtil.mc.player.getDistance(p) <= range).filter(p -> !PlayerUtil.basicChecksEntity(p)).filter(p -> PlayerUtil.mc.player.entityId != p.entityId).filter(p -> !EntityUtil.isDead(p)).collect(Collectors.toList());
         List<EntityPlayer> players = playerList.stream().filter(p -> Vonware.friendManager.isNotFriend(p.getName())).collect(Collectors.toList());
         if (players.isEmpty()) {
             players.addAll(playerList);
         }
-        return players.stream().min(Comparator.comparing(arg_0 -> ((EntityPlayerSP)PlayerUtil.mc.player).getDistance(arg_0))).orElse(null);
+        return players.stream().min(Comparator.comparing(arg_0 -> PlayerUtil.mc.player.getDistance(arg_0))).orElse(null);
     }
 
     public static boolean basicChecksEntity(EntityPlayer pl) {
@@ -77,7 +77,7 @@ implements Util {
     }
 
     public static boolean isCreative() {
-        return PlayerUtil.isCreative((EntityPlayer)PlayerUtil.mc.player);
+        return PlayerUtil.isCreative(PlayerUtil.mc.player);
     }
 
     public static boolean isCreative(EntityPlayer player) {
@@ -85,7 +85,7 @@ implements Util {
     }
 
     public static boolean isSpectator() {
-        return PlayerUtil.isSpectator((EntityPlayer)PlayerUtil.mc.player);
+        return PlayerUtil.isSpectator(PlayerUtil.mc.player);
     }
 
     public static boolean isSpectator(EntityPlayer player) {
@@ -128,14 +128,14 @@ implements Util {
 
     public static boolean isCtrlKeyDown() {
         if (Minecraft.IS_RUNNING_ON_MAC) {
-            return Keyboard.isKeyDown((int)219) || Keyboard.isKeyDown((int)220);
+            return Keyboard.isKeyDown(219) || Keyboard.isKeyDown(220);
         }
-        return Keyboard.isKeyDown((int)29) || Keyboard.isKeyDown((int)157);
+        return Keyboard.isKeyDown(29) || Keyboard.isKeyDown(157);
     }
 
     public static EntityPlayer copyPlayer(EntityPlayer playerIn, boolean animations) {
         final int count = playerIn.getItemInUseCount();
-        EntityPlayer copy = new EntityPlayer((World)PlayerUtil.mc.world, new GameProfile(UUID.randomUUID(), playerIn.getName())){
+        EntityPlayer copy = new EntityPlayer(PlayerUtil.mc.world, new GameProfile(UUID.randomUUID(), playerIn.getName())){
 
             public boolean isSpectator() {
                 return false;
@@ -159,7 +159,7 @@ implements Util {
         copy.setPrimaryHand(playerIn.getPrimaryHand());
         copy.ticksExisted = playerIn.ticksExisted;
         copy.setEntityId(playerIn.getEntityId());
-        copy.copyLocationAndAnglesFrom((Entity)playerIn);
+        copy.copyLocationAndAnglesFrom(playerIn);
         return copy;
     }
 
@@ -191,7 +191,7 @@ implements Util {
             os.close();
             BufferedInputStream in = new BufferedInputStream(conn.getInputStream());
             String res = PlayerUtil.convertStreamToString(in);
-            ((InputStream)in).close();
+            in.close();
             conn.disconnect();
             return res;
         }
@@ -213,7 +213,7 @@ implements Util {
                 JsonObject node = e.getAsJsonObject();
                 String name = node.get("name").getAsString();
                 long changedAt = node.has("changedToAt") ? node.get("changedToAt").getAsLong() : 0L;
-                temp.add(name + "\u00c2\u00a78" + new Date(changedAt).toString());
+                temp.add(name + "\u00c2\u00a78" + new Date(changedAt));
             }
             Collections.sort(temp);
             return temp;
@@ -292,7 +292,7 @@ implements Util {
             if (player == null) {
                 String url = "https://api.mojang.com/user/profiles/" + this.uuid.replace("-", "") + "/names";
                 try {
-                    String nameJson = IOUtils.toString((URL)new URL(url));
+                    String nameJson = IOUtils.toString(new URL(url));
                     if (nameJson.contains(",")) {
                         List<String> names = Arrays.asList(nameJson.split(","));
                         Collections.reverse(names);
@@ -346,7 +346,7 @@ implements Util {
                     } else {
                         try {
                             String id = element.getAsJsonArray().get(0).getAsJsonObject().get("id").getAsString();
-                            this.uuid = UUIDTypeAdapter.fromString((String)id);
+                            this.uuid = UUIDTypeAdapter.fromString(id);
                         }
                         catch (Exception e) {
                             e.printStackTrace();

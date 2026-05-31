@@ -17,11 +17,11 @@ extends Feature {
     private final Map<EntityPlayer, PotionList> potions = new ConcurrentHashMap<EntityPlayer, PotionList>();
 
     public void init() {
-        MinecraftForge.EVENT_BUS.register((Object)this);
+        MinecraftForge.EVENT_BUS.register(this);
     }
 
     public List<PotionEffect> getOwnPotions() {
-        return this.getPlayerPotions((EntityPlayer)PotionManager.mc.player);
+        return this.getPlayerPotions(PotionManager.mc.player);
     }
 
     public List<PotionEffect> getPlayerPotions(EntityPlayer player) {
@@ -54,7 +54,7 @@ extends Feature {
 
     public String getPotionString(PotionEffect effect) {
         Potion potion = effect.getPotion();
-        return I18n.format(potion.getName()) + " " + (effect.getAmplifier() + 1) + " " + ChatFormatting.WHITE + Potion.getPotionDurationString((PotionEffect)effect, (float)1.0f);
+        return I18n.format(potion.getName()) + " " + (effect.getAmplifier() + 1) + " " + ChatFormatting.WHITE + Potion.getPotionDurationString(effect, 1.0f);
     }
 
     public String getTextRadarPotion(EntityPlayer player) {
@@ -62,7 +62,7 @@ extends Feature {
         PotionEffect strength = array[0];
         PotionEffect weakness = array[1];
         PotionEffect speed = array[2];
-        return "" + (strength != null ? "\u00a7c S" + (strength.getAmplifier() + 1) + " " : "") + (weakness != null ? "\u00a78 W " : "") + (speed != null ? "\u00a7b S" + (speed.getAmplifier() + 1) + " " : "");
+        return (strength != null ? "\u00a7c S" + (strength.getAmplifier() + 1) + " " : "") + (weakness != null ? "\u00a78 W " : "") + (speed != null ? "\u00a7b S" + (speed.getAmplifier() + 1) + " " : "");
     }
 
     public String getColoredPotionString(PotionEffect effect) {

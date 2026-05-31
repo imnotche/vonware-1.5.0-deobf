@@ -8,8 +8,8 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(value={Minecraft.class})
 public interface IMinecraft {
     @Accessor(value="timer")
-    public Timer getTimer();
+    Timer getTimer();
 
     @Accessor(value="rightClickDelayTimer")
-    public void setRightClickDelayTimer(int var1);
+    void setRightClickDelayTimer(int var1);
 }

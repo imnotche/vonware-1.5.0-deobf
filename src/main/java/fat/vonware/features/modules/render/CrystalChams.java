@@ -91,16 +91,16 @@ extends Module {
         return info;
     }
 
-    public static enum Model {
+    public enum Model {
         xqz,
         Vanilla,
-        Off;
+        Off
 
     }
 
-    public static enum Page {
+    public enum Page {
         Colors,
-        Main;
+        Main
 
     }
 }

@@ -35,9 +35,9 @@ extends Module {
         return this.type.getValue().name();
     }
 
-    public static enum Mode {
+    public enum Mode {
         Instant,
-        Soft;
+        Soft
 
     }
 }

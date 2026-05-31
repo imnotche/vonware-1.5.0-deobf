@@ -86,25 +86,25 @@ extends Module {
             return;
         }
         this.setStrings();
-        if (this.move.getValue().booleanValue() && this.moveTimer.passed(this.delay.getValue() * 1500) && (double)(dist = (float)this.speed) > 1.0) {
+        if (this.move.getValue().booleanValue() && this.moveTimer.passed(this.delay.getValue() * 1500L) && (double)(dist = (float)this.speed) > 1.0) {
             this.events.put(Type.WALK, Float.valueOf(dist));
             this.speed = 0.0;
             this.moveTimer.reset();
         }
-        if (!this.events.isEmpty() && this.timer.passed(this.delay.getValue() * 1000)) {
+        if (!this.events.isEmpty() && this.timer.passed(this.delay.getValue() * 1000L)) {
             try {
-                int index = this.random.nextInt(this.events.entrySet().size());
-                block6: for (int i = 0; i < this.events.entrySet().size(); ++i) {
+                int index = this.random.nextInt(this.events.size());
+                block6: for (int i = 0; i < this.events.size(); ++i) {
                     ArrayList<Map.Entry<Type, Float>> list;
                     Map.Entry entry;
-                    if (i != index || (entry = (Map.Entry)(list = new ArrayList<Map.Entry<Type, Float>>(this.events.entrySet())).get(i)).getValue() == null || entry.getKey() == null || EntityUtil.isDead((Entity)Announcer.mc.player)) continue;
+                    if (i != index || (entry = (list = new ArrayList<Map.Entry<Type, Float>>(this.events.entrySet())).get(i)).getValue() == null || entry.getKey() == null || EntityUtil.isDead(Announcer.mc.player)) continue;
                     switch (this.mode.getValue()) {
                         case Broadcast: {
-                            PacketUtil.send(new CPacketChatMessage(this.getMessage((Type)((Object)entry.getKey()), ((Float)entry.getValue()).floatValue())));
+                            PacketUtil.send(new CPacketChatMessage(this.getMessage((Type) entry.getKey(), ((Float)entry.getValue()).floatValue())));
                             continue block6;
                         }
                         case Clientside: {
-                            Command.sendSilentMessage(this.getMessage((Type)((Object)entry.getKey()), ((Float)entry.getValue()).floatValue()));
+                            Command.sendSilentMessage(this.getMessage((Type) entry.getKey(), ((Float)entry.getValue()).floatValue()));
                         }
                     }
                 }
@@ -186,7 +186,7 @@ extends Module {
     }
 
     protected void addEvent(Type type) {
-        this.events.put(type, Float.valueOf(this.events.getOrDefault((Object)type, Float.valueOf(0.0f)).floatValue() + 1.0f));
+        this.events.put(type, Float.valueOf(this.events.getOrDefault(type, Float.valueOf(0.0f)).floatValue() + 1.0f));
     }
 
     protected String getMessage(Type type, float count) {
@@ -209,7 +209,7 @@ extends Module {
                 return this.eatMessage.replace("{amount}", count + "").replace("{name}", itemName).replace(".0", "");
             }
             case WALK: {
-                return this.walkMessage.replace("{blocks}", String.format("%.2f", Float.valueOf(count)) + "");
+                return this.walkMessage.replace("{blocks}", String.format("%.2f", Float.valueOf(count)));
             }
         }
         return "[default]";
@@ -219,17 +219,17 @@ extends Module {
         return str.substring(0, 1).toUpperCase() + str.substring(1);
     }
 
-    public static enum AnnounceMode {
+    public enum AnnounceMode {
         Broadcast,
-        Clientside;
+        Clientside
 
     }
 
-    public static enum Type {
+    public enum Type {
         WALK,
         PLACE,
         BREAK,
-        EAT;
+        EAT
 
     }
 }

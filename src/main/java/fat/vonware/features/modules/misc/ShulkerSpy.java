@@ -86,9 +86,9 @@ extends Module {
         if (tagCompound != null && tagCompound.hasKey("BlockEntityTag", 10) && (blockEntityTag = tagCompound.getCompoundTag("BlockEntityTag")).hasKey("Items", 9)) {
             GlStateManager.enableTexture2D();
             GlStateManager.disableLighting();
-            GlStateManager.color((float)1.0f, (float)1.0f, (float)1.0f, (float)1.0f);
+            GlStateManager.color(1.0f, 1.0f, 1.0f, 1.0f);
             GlStateManager.enableBlend();
-            GlStateManager.tryBlendFuncSeparate((GlStateManager.SourceFactor)GlStateManager.SourceFactor.SRC_ALPHA, (GlStateManager.DestFactor)GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, (GlStateManager.SourceFactor)GlStateManager.SourceFactor.ONE, (GlStateManager.DestFactor)GlStateManager.DestFactor.ZERO);
+            GlStateManager.tryBlendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
             mc.getTextureManager().bindTexture(new ResourceLocation("textures/container.png"));
             this.drawTexturedRect(x, y, 0, 0, 176, 16, 500);
             this.drawTexturedRect(x, y + 16, 0, 16, 176, 57, 500);
@@ -102,7 +102,7 @@ extends Module {
             GlStateManager.enableColorMaterial();
             GlStateManager.enableLighting();
             NonNullList<ItemStack> nonnulllist = NonNullList.withSize(27, ItemStack.EMPTY);
-            ItemStackHelper.loadAllItems((NBTTagCompound)blockEntityTag, nonnulllist);
+            ItemStackHelper.loadAllItems(blockEntityTag, nonnulllist);
             for (int i = 0; i < nonnulllist.size(); ++i) {
                 int iX = x + i % 9 * 18 + 8;
                 int iY = y + i / 9 * 18 + 18;
@@ -114,7 +114,7 @@ extends Module {
             }
             GlStateManager.disableLighting();
             GlStateManager.disableBlend();
-            GlStateManager.color((float)1.0f, (float)1.0f, (float)1.0f, (float)1.0f);
+            GlStateManager.color(1.0f, 1.0f, 1.0f, 1.0f);
         }
     }
 
@@ -122,10 +122,10 @@ extends Module {
         Tessellator tessellator = Tessellator.getInstance();
         BufferBuilder BufferBuilder2 = tessellator.getBuffer();
         BufferBuilder2.begin(7, DefaultVertexFormats.POSITION_TEX);
-        BufferBuilder2.pos((double)x, (double)(y + height), (double)zLevel).tex((double)((float)textureX * 0.00390625f), (double)((float)(textureY + height) * 0.00390625f)).endVertex();
-        BufferBuilder2.pos((double)(x + width), (double)(y + height), (double)zLevel).tex((double)((float)(textureX + width) * 0.00390625f), (double)((float)(textureY + height) * 0.00390625f)).endVertex();
-        BufferBuilder2.pos((double)(x + width), (double)y, (double)zLevel).tex((double)((float)(textureX + width) * 0.00390625f), (double)((float)textureY * 0.00390625f)).endVertex();
-        BufferBuilder2.pos((double)x, (double)y, (double)zLevel).tex((double)((float)textureX * 0.00390625f), (double)((float)textureY * 0.00390625f)).endVertex();
+        BufferBuilder2.pos(x, y + height, zLevel).tex((float)textureX * 0.00390625f, (float)(textureY + height) * 0.00390625f).endVertex();
+        BufferBuilder2.pos(x + width, y + height, zLevel).tex((float)(textureX + width) * 0.00390625f, (float)(textureY + height) * 0.00390625f).endVertex();
+        BufferBuilder2.pos(x + width, y, zLevel).tex((float)(textureX + width) * 0.00390625f, (float)textureY * 0.00390625f).endVertex();
+        BufferBuilder2.pos(x, y, zLevel).tex((float)textureX * 0.00390625f, (float)textureY * 0.00390625f).endVertex();
         tessellator.draw();
     }
 }

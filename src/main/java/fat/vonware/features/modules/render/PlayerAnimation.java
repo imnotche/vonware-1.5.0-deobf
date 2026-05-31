@@ -49,9 +49,9 @@ extends Module {
         }
     }
 
-    public static enum Mode {
+    public enum Mode {
         Crouch,
-        Still;
+        Still
 
     }
 }

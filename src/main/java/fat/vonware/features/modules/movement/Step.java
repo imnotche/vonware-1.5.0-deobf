@@ -81,25 +81,25 @@ extends Module {
                         second = 0.49;
                     }
                 }
-                Step.mc.player.connection.sendPacket((Packet)new CPacketPlayer.Position(posX, y + first, posZ, false));
+                Step.mc.player.connection.sendPacket(new CPacketPlayer.Position(posX, y + first, posZ, false));
                 if (!(y + second < y + height)) break block12;
-                Step.mc.player.connection.sendPacket((Packet)new CPacketPlayer.Position(posX, y + second, posZ, false));
+                Step.mc.player.connection.sendPacket(new CPacketPlayer.Position(posX, y + second, posZ, false));
                 break block12;
             }
             if (height < 1.6) {
                 double[] offset;
                 for (double off : offset = new double[]{0.42, 0.33, 0.24, 0.083, -0.078}) {
-                    Step.mc.player.connection.sendPacket((Packet)new CPacketPlayer.Position(posX, y + off, posZ, false));
+                    Step.mc.player.connection.sendPacket(new CPacketPlayer.Position(posX, y + off, posZ, false));
                 }
             } else if (height < 2.1) {
                 double[] heights;
                 for (double off : heights = new double[]{0.425, 0.821, 0.699, 0.599, 1.022, 1.372, 1.652, 1.869}) {
-                    Step.mc.player.connection.sendPacket((Packet)new CPacketPlayer.Position(posX, y + off, posZ, false));
+                    Step.mc.player.connection.sendPacket(new CPacketPlayer.Position(posX, y + off, posZ, false));
                 }
             } else {
                 double[] heights;
                 for (double off : heights = new double[]{0.425, 0.821, 0.699, 0.599, 1.022, 1.372, 1.652, 1.869, 2.019, 1.907}) {
-                    Step.mc.player.connection.sendPacket((Packet)new CPacketPlayer.Position(posX, y + off, posZ, false));
+                    Step.mc.player.connection.sendPacket(new CPacketPlayer.Position(posX, y + off, posZ, false));
                 }
             }
         }
@@ -116,15 +116,15 @@ extends Module {
         double posX = Step.mc.player.posX;
         double posZ = Step.mc.player.posZ;
         if (height < 1.1) {
-            Step.mc.player.connection.sendPacket((Packet)new CPacketPlayer.Position(posX, y + 0.42, posZ, false));
+            Step.mc.player.connection.sendPacket(new CPacketPlayer.Position(posX, y + 0.42, posZ, false));
         } else {
-            Step.mc.player.connection.sendPacket((Packet)new CPacketPlayer.Position(posX, y + 0.75, posZ, false));
+            Step.mc.player.connection.sendPacket(new CPacketPlayer.Position(posX, y + 0.75, posZ, false));
         }
     }
 
-    public static enum StepMode {
+    public enum StepMode {
         NCP,
-        Vanilla;
+        Vanilla
 
     }
 }

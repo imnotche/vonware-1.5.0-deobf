@@ -46,13 +46,13 @@ extends Module {
 
     private void handleTotemPop(EntityPlayer player) {
         String message;
-        if (player == null || !this.self.getValue().booleanValue() && player.equals((Object)PopCounter.mc.player)) {
+        if (player == null || !this.self.getValue().booleanValue() && player.equals(PopCounter.mc.player)) {
             return;
         }
         String playerName = player.getName();
         int pops = TotemPopContainer.getOrDefault(playerName, 0) + 1;
         TotemPopContainer.put(playerName, pops);
-        if (this.selfType.getValue() == SelfType.You && player.equals((Object)PopCounter.mc.player)) {
+        if (this.selfType.getValue() == SelfType.You && player.equals(PopCounter.mc.player)) {
             message = this.getYouMessage(pops);
         } else if (this.popType.getValue() == PopMode.Vonware) {
             message = TextFormatting.DARK_GRAY + "[" + TextFormatting.DARK_AQUA + "PopCounter" + TextFormatting.DARK_GRAY + "] " + TextFormatting.GRAY + playerName + " popped " + pops + " " + (pops == 1 ? "totem" : "totems") + "!";
@@ -88,12 +88,12 @@ extends Module {
     }
 
     private void handleDeath(EntityPlayer player) {
-        if (player == null || !this.self.getValue().booleanValue() && player.equals((Object)PopCounter.mc.player)) {
+        if (player == null || !this.self.getValue().booleanValue() && player.equals(PopCounter.mc.player)) {
             return;
         }
         String playerName = player.getName();
         int pops = TotemPopContainer.getOrDefault(playerName, 0);
-        if (this.selfType.getValue() == SelfType.You && player.equals((Object)PopCounter.mc.player)) {
+        if (this.selfType.getValue() == SelfType.You && player.equals(PopCounter.mc.player)) {
             if (!this.deathMessageSent) {
                 String message = this.getYouDeathMessage(pops);
                 Command.sendSilentMessage(message);
@@ -142,19 +142,19 @@ extends Module {
         }
     }
 
-    public static enum SelfType {
+    public enum SelfType {
         You,
-        Name;
+        Name
 
     }
 
-    public static enum PopMode {
+    public enum PopMode {
         Vonware,
         Cartel,
         GhostMafiaClient,
         Future,
         DotGod,
-        CatmiFan;
+        CatmiFan
 
     }
 }

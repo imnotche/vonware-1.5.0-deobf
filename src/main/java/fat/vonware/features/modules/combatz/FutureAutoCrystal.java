@@ -96,13 +96,13 @@ extends Module {
         CPacketUseEntity useEntityPacket;
         long currentTime = System.currentTimeMillis();
         if (event.getPacket() instanceof CPacketPlayerTryUseItemOnBlock) {
-            CPacketPlayerTryUseItemOnBlock placePacket = (CPacketPlayerTryUseItemOnBlock)event.getPacket();
+            CPacketPlayerTryUseItemOnBlock placePacket = event.getPacket();
             if (this.isHoldingCrystal()) {
                 this.crystalPlacements.add(currentTime);
                 this.crystalPlacedTimer.reset();
                 this.actionPerformed = true;
             }
-        } else if (event.getPacket() instanceof CPacketUseEntity && (useEntityPacket = (CPacketUseEntity)event.getPacket()).getEntityFromWorld((World)FutureAutoCrystal.mc.world) instanceof EntityPlayer) {
+        } else if (event.getPacket() instanceof CPacketUseEntity && (useEntityPacket = event.getPacket()).getEntityFromWorld(FutureAutoCrystal.mc.world) instanceof EntityPlayer) {
             this.actionPerformed = true;
         }
         this.cleanUpQueue(this.crystalPlacements, currentTime);
@@ -131,14 +131,14 @@ extends Module {
         if (nearestPlayer == null) {
             return String.format("%d, No Target, 0.0", Math.round((double)this.crystalPlacements.size() / 1.0 / 2.1));
         }
-        double crystalsPerSecond = (double)this.crystalPlacements.size() / 1.0;
+        double crystalsPerSecond = (double) this.crystalPlacements.size();
         this.cleanUpQueue(this.crystalPlacements, System.currentTimeMillis());
         long roundedCrystalsPerSecond = Math.round(crystalsPerSecond /= 2.0);
         String playerName = this.getDisplayName(nearestPlayer);
         if (playerName == null) {
             playerName = "No Target";
         }
-        double distance = FutureAutoCrystal.mc.player.getDistance((Entity)nearestPlayer);
+        double distance = FutureAutoCrystal.mc.player.getDistance(nearestPlayer);
         return String.format("%d, %s, %.1f", roundedCrystalsPerSecond, playerName, distance);
     }
 
@@ -155,7 +155,7 @@ extends Module {
         boolean friendInRange = false;
         for (EntityPlayer player : FutureAutoCrystal.mc.world.playerEntities) {
             if (player == FutureAutoCrystal.mc.player) continue;
-            double distance = FutureAutoCrystal.mc.player.getDistance((Entity)player);
+            double distance = FutureAutoCrystal.mc.player.getDistance(player);
             if (Vonware.friendManager.isFriend(player)) {
                 if (distance >= nearestDistance) continue;
                 friendInRange = true;
@@ -182,17 +182,17 @@ extends Module {
         this.crystalBreaks.add(System.currentTimeMillis());
     }
 
-    public static enum SwapMode {
+    public enum SwapMode {
         NONE,
         SILENT,
-        NORMAL;
+        NORMAL
 
     }
 
-    public static enum YawStepMode {
+    public enum YawStepMode {
         OFF,
         SEMI,
-        FULL;
+        FULL
 
     }
 }

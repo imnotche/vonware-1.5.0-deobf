@@ -14,7 +14,7 @@ extends Command {
 
     public IgnoreCommand() {
         super("ignore", new String[]{"ignore"});
-        MinecraftForge.EVENT_BUS.register((Object)this);
+        MinecraftForge.EVENT_BUS.register(this);
     }
 
     @Override
@@ -56,7 +56,7 @@ extends Command {
                     IgnoreCommand.sendMessage("The ignore list is empty.");
                     break;
                 }
-                IgnoreCommand.sendMessage("Ignore list: " + String.join((CharSequence)", ", ignoreList));
+                IgnoreCommand.sendMessage("Ignore list: " + String.join(", ", ignoreList));
                 break;
             }
             default: {

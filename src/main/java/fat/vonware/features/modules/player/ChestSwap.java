@@ -42,9 +42,9 @@ extends Module {
         if (slot == -1) {
             return;
         }
-        ChestSwap.mc.playerController.windowClick(ChestSwap.mc.player.inventoryContainer.windowId, slot, 0, ClickType.PICKUP, (EntityPlayer)ChestSwap.mc.player);
-        ChestSwap.mc.playerController.windowClick(ChestSwap.mc.player.inventoryContainer.windowId, 6, 0, ClickType.PICKUP, (EntityPlayer)ChestSwap.mc.player);
-        ChestSwap.mc.playerController.windowClick(ChestSwap.mc.player.inventoryContainer.windowId, slot, 0, ClickType.PICKUP, (EntityPlayer)ChestSwap.mc.player);
+        ChestSwap.mc.playerController.windowClick(ChestSwap.mc.player.inventoryContainer.windowId, slot, 0, ClickType.PICKUP, ChestSwap.mc.player);
+        ChestSwap.mc.playerController.windowClick(ChestSwap.mc.player.inventoryContainer.windowId, 6, 0, ClickType.PICKUP, ChestSwap.mc.player);
+        ChestSwap.mc.playerController.windowClick(ChestSwap.mc.player.inventoryContainer.windowId, slot, 0, ClickType.PICKUP, ChestSwap.mc.player);
         ChestSwap.mc.playerController.updateController();
     }
 
@@ -53,11 +53,11 @@ extends Module {
         float highestProtection = 0.0f;
         for (int i = 0; i < ChestSwap.mc.player.inventoryContainer.getInventory().size(); ++i) {
             ItemStack stack;
-            if (this.isIrrelevantSlot(i) || (stack = (ItemStack)ChestSwap.mc.player.inventoryContainer.getInventory().get(i)).isEmpty() || stack.getItem() == Items.AIR) continue;
+            if (this.isIrrelevantSlot(i) || (stack = ChestSwap.mc.player.inventoryContainer.getInventory().get(i)).isEmpty() || stack.getItem() == Items.AIR) continue;
             if (stack.getItem() instanceof ItemArmor) {
                 float protection;
                 ItemArmor armor = (ItemArmor)stack.getItem();
-                if (armor.armorType != EntityEquipmentSlot.CHEST || !((protection = this.calculateProtection(armor, stack)) > highestProtection) || EnchantmentHelper.hasBindingCurse((ItemStack)stack)) continue;
+                if (armor.armorType != EntityEquipmentSlot.CHEST || !((protection = this.calculateProtection(armor, stack)) > highestProtection) || EnchantmentHelper.hasBindingCurse(stack)) continue;
                 highestProtection = protection;
                 bestSlot = i;
                 continue;
@@ -74,7 +74,7 @@ extends Module {
 
     private float calculateProtection(ItemArmor armor, ItemStack stack) {
         float baseProtection = armor.damageReduceAmount;
-        int protectionLevel = EnchantmentHelper.getEnchantmentLevel((Enchantment)Enchantments.PROTECTION, (ItemStack)stack);
+        int protectionLevel = EnchantmentHelper.getEnchantmentLevel(Enchantments.PROTECTION, stack);
         return baseProtection + (float)protectionLevel;
     }
 }

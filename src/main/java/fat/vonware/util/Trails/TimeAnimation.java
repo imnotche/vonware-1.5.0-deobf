@@ -65,7 +65,7 @@ public class TimeAnimation {
             } else if (this.mode == AnimationMode.EXPONENTIAL) {
                 // empty if block
             }
-            this.current = MathHelper.clamp((double)this.current, (double)this.start, (double)this.end);
+            this.current = MathHelper.clamp(this.current, this.start, this.end);
             if (this.current >= this.end || this.backwards && this.current <= this.start) {
                 if (this.reverseOnEnd) {
                     this.reverse();

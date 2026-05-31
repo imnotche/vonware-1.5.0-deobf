@@ -81,7 +81,7 @@ extends HudModule {
             GlStateManager.disableDepth();
             if (this.pulse.getValue().booleanValue()) {
                 color = this.pulseColor(this.getTotemColor(), 0).getRGB();
-                this.pulseProgress += (long)this.pulseSpeed.getValue().intValue();
+                this.pulseProgress += this.pulseSpeed.getValue().intValue();
             } else if (this.mode.getValue() == Mode.CUSTOM) {
                 color = this.red.getValue() << 16 | this.green.getValue() << 8 | this.blue.getValue();
             } else {
@@ -107,9 +107,9 @@ extends HudModule {
         return new Color(Color.HSBtoRGB(hsb[0], hsb[1], hsb[2]));
     }
 
-    public static enum Mode {
+    public enum Mode {
         CUSTOM,
-        GLOBAL;
+        GLOBAL
 
     }
 }

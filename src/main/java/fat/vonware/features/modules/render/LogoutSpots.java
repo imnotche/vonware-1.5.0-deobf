@@ -196,10 +196,10 @@ extends Module {
         GlStateManager.pushMatrix();
         RenderHelper.enableStandardItemLighting();
         GlStateManager.disableLighting();
-        GlStateManager.translate((float)((float)x), (float)((float)y + 1.4f), (float)((float)z));
-        GlStateManager.rotate((float)(-LogoutSpots.mc.getRenderManager().playerViewY), (float)0.0f, (float)1.0f, (float)0.0f);
-        GlStateManager.rotate((float)LogoutSpots.mc.getRenderManager().playerViewX, (float)(LogoutSpots.mc.gameSettings.thirdPersonView == 2 ? -1.0f : 1.0f), (float)0.0f, (float)0.0f);
-        GlStateManager.scale((double)(-scale), (double)(-scale), (double)scale);
+        GlStateManager.translate((float)x, (float)y + 1.4f, (float)z);
+        GlStateManager.rotate(-LogoutSpots.mc.getRenderManager().playerViewY, 0.0f, 1.0f, 0.0f);
+        GlStateManager.rotate(LogoutSpots.mc.getRenderManager().playerViewX, LogoutSpots.mc.gameSettings.thirdPersonView == 2 ? -1.0f : 1.0f, 0.0f, 0.0f);
+        GlStateManager.scale(-scale, -scale, scale);
         GlStateManager.disableDepth();
         GlStateManager.enableBlend();
         int borderCol = this.syncBorder.getValue() != false ? Global.getGlobalColor().getRGB() : 0x6F000000;
@@ -211,8 +211,8 @@ extends Module {
         GlStateManager.popMatrix();
     }
 
-    public static enum RenderMode {
-        BOX;
+    public enum RenderMode {
+        BOX
 
     }
 }

@@ -57,9 +57,9 @@ implements Util {
         }
         BlockPos neighbour = pos.offset(side);
         EnumFacing opposite = side.getOpposite();
-        Vec3d hitVec = new Vec3d((Vec3i)neighbour).add(0.5, 0.5, 0.5).add(new Vec3d(opposite.getDirectionVec()).scale(0.5));
+        Vec3d hitVec = new Vec3d(neighbour).add(0.5, 0.5, 0.5).add(new Vec3d(opposite.getDirectionVec()).scale(0.5));
         if (!HoleFillUtil.mc.player.isSneaking() && HoleFillUtil.shouldShiftClick(neighbour)) {
-            Objects.requireNonNull(mc.getConnection()).sendPacket((Packet)new CPacketEntityAction((Entity)HoleFillUtil.mc.player, CPacketEntityAction.Action.START_SNEAKING));
+            Objects.requireNonNull(mc.getConnection()).sendPacket(new CPacketEntityAction(HoleFillUtil.mc.player, CPacketEntityAction.Action.START_SNEAKING));
         }
         if (rotate) {
             float[] rotation = HoleFillUtil.getRotations(hitVec);
@@ -67,7 +67,7 @@ implements Util {
         }
         EnumActionResult action = HoleFillUtil.mc.playerController.processRightClickBlock(HoleFillUtil.mc.player, HoleFillUtil.mc.world, neighbour, opposite, hitVec, EnumHand.MAIN_HAND);
         if (HoleFillUtil.mc.player.isSneaking() && HoleFillUtil.shouldShiftClick(neighbour)) {
-            Objects.requireNonNull(mc.getConnection()).sendPacket((Packet)new CPacketEntityAction((Entity)HoleFillUtil.mc.player, CPacketEntityAction.Action.STOP_SNEAKING));
+            Objects.requireNonNull(mc.getConnection()).sendPacket(new CPacketEntityAction(HoleFillUtil.mc.player, CPacketEntityAction.Action.STOP_SNEAKING));
         }
         if (action == EnumActionResult.SUCCESS) {
             HoleFillUtil.mc.player.swingArm(EnumHand.MAIN_HAND);
@@ -90,7 +90,7 @@ implements Util {
         }
         switch (rotation) {
             case Packet: {
-                HoleFillUtil.mc.player.connection.sendPacket((Packet)new CPacketPlayer.Rotation(angles[0], angles[1], HoleFillUtil.mc.player.onGround));
+                HoleFillUtil.mc.player.connection.sendPacket(new CPacketPlayer.Rotation(angles[0], angles[1], HoleFillUtil.mc.player.onGround));
                 break;
             }
             case Normal: {
@@ -113,9 +113,9 @@ implements Util {
             return new float[]{0.0f, 0.0f};
         }
         double xDiff = x - HoleFillUtil.mc.player.posX;
-        double yDiff = y - EntityUtil.getEyeHeight((Entity)HoleFillUtil.mc.player);
+        double yDiff = y - EntityUtil.getEyeHeight(HoleFillUtil.mc.player);
         double zDiff = z - HoleFillUtil.mc.player.posZ;
-        double dist = MathHelper.sqrt((double)(xDiff * xDiff + zDiff * zDiff));
+        double dist = MathHelper.sqrt(xDiff * xDiff + zDiff * zDiff);
         float yaw = (float)(Math.atan2(zDiff, xDiff) * 180.0 / Math.PI) - 90.0f;
         float pitch = (float)(-(Math.atan2(yDiff, dist) * 180.0 / Math.PI));
         float diff = yaw - HoleFillUtil.mc.player.rotationYaw;

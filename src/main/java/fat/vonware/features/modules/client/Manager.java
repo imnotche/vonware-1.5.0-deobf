@@ -28,14 +28,14 @@ extends Module {
     @SubscribeEvent
     public void onTick(TickEvent.ClientTickEvent event) {
         if (this.gameTitleBoolean.getValue().booleanValue()) {
-            Display.setTitle((String)this.gameTitle.getValue());
+            Display.setTitle(this.gameTitle.getValue());
         }
     }
 
     public void alert(String name, boolean remove) {
         if (this.isEnabled() && this.friendNotifier.getValue().booleanValue() && mc.getConnection() != null) {
             String msg = remove ? "You've been Removed!" : "You've been Friended!";
-            mc.getConnection().sendPacket((Packet)new CPacketChatMessage("/msg " + name + " " + msg));
+            mc.getConnection().sendPacket(new CPacketChatMessage("/msg " + name + " " + msg));
         }
     }
 
@@ -46,13 +46,13 @@ extends Module {
         return INSTANCE;
     }
 
-    public static enum Notifier {
+    public enum Notifier {
         Future,
         DotGod,
         Vonware,
         GhostMafiaClient,
         Cartel,
-        CatmiFan;
+        CatmiFan
 
     }
 }

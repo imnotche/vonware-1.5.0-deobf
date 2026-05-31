@@ -92,14 +92,14 @@ extends Module {
         }
     }
 
-    public static enum PacketType {
+    public enum PacketType {
         UP(1337.0),
         DOWN(-1337.0),
         ZERO(0.0);
 
         private final double yPos;
 
-        private PacketType(double yPos) {
+        PacketType(double yPos) {
             this.yPos = yPos;
         }
 

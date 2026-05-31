@@ -33,31 +33,31 @@ public class ParticleSystem {
     }
 
     private void drawLine(float f, float f2, float f3, float f4, float r, float g, float b, float a) {
-        GL11.glColor4f((float)r, (float)g, (float)b, (float)a);
-        GL11.glLineWidth((float)0.5f);
-        GL11.glBegin((int)1);
-        GL11.glVertex2f((float)f, (float)f2);
-        GL11.glVertex2f((float)f3, (float)f4);
+        GL11.glColor4f(r, g, b, a);
+        GL11.glLineWidth(0.5f);
+        GL11.glBegin(1);
+        GL11.glVertex2f(f, f2);
+        GL11.glVertex2f(f3, f4);
         GL11.glEnd();
     }
 
     public void render() {
         GL11.glPushMatrix();
-        GL11.glEnable((int)3042);
-        GL11.glDisable((int)3553);
-        GL11.glBlendFunc((int)770, (int)771);
-        GL11.glDisable((int)2884);
-        GL11.glDisable((int)3553);
-        GL11.glDisable((int)2929);
-        GL11.glDepthMask((boolean)false);
+        GL11.glEnable(3042);
+        GL11.glDisable(3553);
+        GL11.glBlendFunc(770, 771);
+        GL11.glDisable(2884);
+        GL11.glDisable(3553);
+        GL11.glDisable(2929);
+        GL11.glDepthMask(false);
         if (Minecraft.getMinecraft().currentScreen == null) {
             return;
         }
         for (Particle particle : this.particleList) {
-            GL11.glColor4f((float)((float)ClickGui.getInstance().pRed.getValue().intValue() / 255.0f), (float)((float)ClickGui.getInstance().pGreen.getValue().intValue() / 255.0f), (float)((float)ClickGui.getInstance().pBlue.getValue().intValue() / 255.0f), (float)((float)ClickGui.getInstance().pAlpha.getValue().intValue() / 255.0f));
-            GL11.glPointSize((float)particle.getSize());
-            GL11.glBegin((int)0);
-            GL11.glVertex2f((float)particle.getX(), (float)particle.getY());
+            GL11.glColor4f((float)ClickGui.getInstance().pRed.getValue().intValue() / 255.0f, (float)ClickGui.getInstance().pGreen.getValue().intValue() / 255.0f, (float)ClickGui.getInstance().pBlue.getValue().intValue() / 255.0f, (float)ClickGui.getInstance().pAlpha.getValue().intValue() / 255.0f);
+            GL11.glPointSize(particle.getSize());
+            GL11.glBegin(0);
+            GL11.glVertex2f(particle.getX(), particle.getY());
             GL11.glEnd();
             int Width = Mouse.getEventX() * Minecraft.getMinecraft().currentScreen.width / Minecraft.getMinecraft().displayWidth;
             int Height = Minecraft.getMinecraft().currentScreen.height - Mouse.getEventY() * Minecraft.getMinecraft().currentScreen.height / Minecraft.getMinecraft().displayHeight - 1;
@@ -75,16 +75,16 @@ public class ParticleSystem {
             this.drawLine(particle.getX(), particle.getY(), nearestParticle.getX(), nearestParticle.getY(), (float)ClickGui.getInstance().pRed.getValue().intValue() / 255.0f, (float)ClickGui.getInstance().pGreen.getValue().intValue() / 255.0f, (float)ClickGui.getInstance().pBlue.getValue().intValue() / 255.0f, alpha);
         }
         GL11.glPushMatrix();
-        GL11.glTranslatef((float)0.5f, (float)0.5f, (float)0.5f);
-        GL11.glNormal3f((float)0.0f, (float)1.0f, (float)0.0f);
-        GL11.glEnable((int)3553);
+        GL11.glTranslatef(0.5f, 0.5f, 0.5f);
+        GL11.glNormal3f(0.0f, 1.0f, 0.0f);
+        GL11.glEnable(3553);
         GL11.glPopMatrix();
-        GL11.glDepthMask((boolean)true);
-        GL11.glEnable((int)2884);
-        GL11.glEnable((int)3553);
-        GL11.glEnable((int)2929);
-        GL11.glEnable((int)3553);
-        GL11.glDisable((int)3042);
+        GL11.glDepthMask(true);
+        GL11.glEnable(2884);
+        GL11.glEnable(3553);
+        GL11.glEnable(2929);
+        GL11.glEnable(3553);
+        GL11.glDisable(3042);
         GL11.glPopMatrix();
     }
 }

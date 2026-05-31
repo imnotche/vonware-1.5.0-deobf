@@ -98,7 +98,7 @@ extends Module {
                 this.wasRecording = true;
             }
             if (this.ticks++ % 2 == 0) {
-                this.playerPositions.add(new Position((EntityPlayer)FakePlayer.mc.player));
+                this.playerPositions.add(new Position(FakePlayer.mc.player));
             }
         }
     }

@@ -24,7 +24,7 @@ implements Util {
     }
 
     public static boolean isJumping() {
-        return MovementUtil.mc.gameSettings.keyBindJump.isKeyDown() || Keyboard.isKeyDown((int)MovementUtil.mc.gameSettings.keyBindJump.getKeyCode()) && !(MovementUtil.mc.currentScreen instanceof GuiChat);
+        return MovementUtil.mc.gameSettings.keyBindJump.isKeyDown() || Keyboard.isKeyDown(MovementUtil.mc.gameSettings.keyBindJump.getKeyCode()) && !(MovementUtil.mc.currentScreen instanceof GuiChat);
     }
 
     public static boolean isMoving() {
@@ -53,7 +53,7 @@ implements Util {
     }
 
     public static double[] strafe(double speed) {
-        return MovementUtil.strafe((Entity)MovementUtil.mc.player, speed);
+        return MovementUtil.strafe(MovementUtil.mc.player, speed);
     }
 
     public static double[] strafe(Entity entity, double speed) {
