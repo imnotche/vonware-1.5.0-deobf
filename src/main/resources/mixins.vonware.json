@@ -1,0 +1,33 @@
+{
+  "required": true,
+  "compatibilityLevel": "JAVA_8",
+  "package": "fat.vonware.mixin.mixins",
+  "refmap": "mixins.vonware.refmap.json",
+  "mixins": [
+    "MixinEntityPlayerSP",
+    "MixinEntityRenderer",
+    "MixinFontRenderer",
+    "MixinGuiContainer",
+    "MixinGuiScreen",
+    "MixinMinecraft",
+    "MixinNetworkManager",
+    "MixinPlayerControllerMP",
+    "MixinRenderEnderCrystal",
+    "MixinParticleTotem",
+    "MixinWorldClient",
+    "MixinRenderLivingBase",
+    "MixinItemRenderer",
+    "MixinRenderItem",
+    "MixinEntity",
+    "accessor.IEntityRenderer",
+    "accessor.IMinecraft",
+    "accessor.IRenderManager",
+    "accessor.IEntityPlayerSP",
+    "accessor.IPlayerControllerMP",
+    "MixinEntityLivingBase",
+    "MixinLayerArmorBase",
+    "MixinGuiNewChat",
+    "MixinWorld",
+    "accessor.ITimer"
+  ]
+}
