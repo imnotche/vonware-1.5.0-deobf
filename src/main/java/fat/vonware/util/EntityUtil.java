@@ -221,7 +221,7 @@ implements Util {
     }
 
     public static EntityPlayer getTarget(double targetRange) {
-        return EntityUtil.mc.world.getLoadedEntityList().stream().filter(Objects::nonNull).filter(entity -> entity instanceof EntityPlayer).filter(EntityUtil::isAlive).filter(entity -> !entity.getName().equals(EntityUtil.mc.player.getName())).filter(entity -> entity.getEntityId() != EntityUtil.mc.player.getEntityId()).filter(entity -> !Vonware.friendManager.isFriend(((EntityPlayer)entity).getDisplayNameString())).filter(entity -> (double)EntityUtil.mc.player.getDistance(entity) <= targetRange).min(Comparator.comparingDouble(entity -> EntityUtil.mc.player.getDistance(entity))).orElse(null);
+        return EntityUtil.mc.world.getLoadedEntityList().stream().filter(Objects::nonNull).filter(entity -> entity instanceof EntityPlayer).map(EntityPlayer.class::cast).filter(EntityUtil::isAlive).filter(entity -> !entity.getName().equals(EntityUtil.mc.player.getName())).filter(entity -> entity.getEntityId() != EntityUtil.mc.player.getEntityId()).filter(entity -> !Vonware.friendManager.isFriend(entity.getDisplayNameString())).filter(entity -> (double)EntityUtil.mc.player.getDistance(entity) <= targetRange).min(Comparator.comparingDouble(entity -> EntityUtil.mc.player.getDistance(entity))).orElse(null);
     }
 
     public static Vec3d[] getVarOffsets(int n, int n2, int n3) {

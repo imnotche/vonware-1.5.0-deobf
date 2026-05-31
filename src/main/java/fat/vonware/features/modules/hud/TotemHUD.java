@@ -44,7 +44,7 @@ extends HudModule {
 
     @Override
     public String getDisplayInfo() {
-        int totems = TotemHUD.mc.player.inventory.mainInventory.stream().filter(itemStack -> itemStack.getItem() == Items.TOTEM_OF_UNDYING).mapToInt(ItemStack::func_190916_E).sum();
+        int totems = TotemHUD.mc.player.inventory.mainInventory.stream().filter(itemStack -> itemStack.getItem() == Items.TOTEM_OF_UNDYING).mapToInt(ItemStack::getCount).sum();
         if (TotemHUD.mc.player.getHeldItemOffhand().getItem() == Items.TOTEM_OF_UNDYING) {
             totems += TotemHUD.mc.player.getHeldItemOffhand().getCount();
         }
@@ -52,7 +52,7 @@ extends HudModule {
     }
 
     public void renderTotemHUD() {
-        int totems = TotemHUD.mc.player.inventory.mainInventory.stream().filter(itemStack -> itemStack.getItem() == Items.TOTEM_OF_UNDYING).mapToInt(ItemStack::func_190916_E).sum();
+        int totems = TotemHUD.mc.player.inventory.mainInventory.stream().filter(itemStack -> itemStack.getItem() == Items.TOTEM_OF_UNDYING).mapToInt(ItemStack::getCount).sum();
         if (TotemHUD.mc.player.getHeldItemOffhand().getItem() == Items.TOTEM_OF_UNDYING) {
             totems += TotemHUD.mc.player.getHeldItemOffhand().getCount();
         }

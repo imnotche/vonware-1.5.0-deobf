@@ -1,5 +1,6 @@
 package fat.vonware.features.modules.client;
 
+import fat.vonware.Vonware;
 import fat.vonware.features.command.Command;
 import fat.vonware.features.modules.Module;
 import fat.vonware.features.setting.Setting;
@@ -20,7 +21,7 @@ extends Module {
     private int lastEntityCountMessage = 0;
     private boolean lastPingAlert = false;
     private boolean lastArmorStandAlert = false;
-    private final String prefix = TextFormatting.DARK_AQUA + "[" + TextFormatting.AQUA + "Cartel.CC" + TextFormatting.DARK_AQUA + "] ";
+    private final String prefix = TextFormatting.DARK_AQUA + "[" + TextFormatting.AQUA + Vonware.MODNAME + TextFormatting.DARK_AQUA + "] ";
 
     public Monitor() {
         super("Monitor", "Monitors ping and FPS performance", Module.Category.CLIENT, true, false, false);

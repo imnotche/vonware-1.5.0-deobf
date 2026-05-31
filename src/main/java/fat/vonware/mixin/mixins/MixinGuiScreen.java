@@ -28,8 +28,8 @@ extends Gui {
             ci.cancel();
             NBTTagCompound tagCompound = stack.getTagCompound();
             if (tagCompound != null && tagCompound.hasKey("BlockEntityTag", 10) && tagCompound.getCompoundTag("BlockEntityTag").hasKey("Items", 9)) {
-                NonNullList itemList = NonNullList.withSize((int)27, (Object)ItemStack.EMPTY);
-                ItemStackHelper.loadAllItems((NBTTagCompound)tagCompound.getCompoundTag("BlockEntityTag"), (NonNullList)itemList);
+                NonNullList<ItemStack> itemList = NonNullList.withSize(27, ItemStack.EMPTY);
+                ItemStackHelper.loadAllItems((NBTTagCompound)tagCompound.getCompoundTag("BlockEntityTag"), itemList);
                 GlStateManager.pushMatrix();
                 GlStateManager.disableLighting();
                 GlStateManager.disableDepth();

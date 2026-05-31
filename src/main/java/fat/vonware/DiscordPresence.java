@@ -36,8 +36,7 @@ public class DiscordPresence {
             while (!Thread.currentThread().isInterrupted()) {
                 try {
                     if (RPC.INSTANCE.showserverip.getValue().booleanValue()) {
-                        String details;
-                        String string = Minecraft.getMinecraft().isIntegratedServerRunning() ? "SinglePlayer" : (details = Minecraft.getMinecraft().getCurrentServerData() != null ? Minecraft.getMinecraft().getCurrentServerData().serverIP.toLowerCase() : "Main Menu");
+                        String details = Minecraft.getMinecraft().isIntegratedServerRunning() ? "SinglePlayer" : (Minecraft.getMinecraft().getCurrentServerData() != null ? Minecraft.getMinecraft().getCurrentServerData().serverIP.toLowerCase() : "Main Menu");
                         if (RPC.INSTANCE.mode.getValue() == RPC.Mode.VONWARE) {
                             DiscordPresence.VONWARE_PRESENCE.details = details;
                         } else if (RPC.INSTANCE.mode.getValue() == RPC.Mode.CARTEL) {
@@ -74,7 +73,7 @@ public class DiscordPresence {
                         VONWARE_RPC.Discord_UpdatePresence(VONWARE_PRESENCE);
                     } else if (RPC.INSTANCE.mode.getValue() == RPC.Mode.CARTEL) {
                         DiscordPresence.CARTEL_PRESENCE.largeImageKey = "cartel5";
-                        DiscordPresence.CARTEL_PRESENCE.largeImageText = "Cartel.cc-Beta-v1.5.0+build.4783a9e";
+                        DiscordPresence.CARTEL_PRESENCE.largeImageText = Vonware.MODNAME + "-Beta-" + Vonware.MODVER;
                         CARTEL_RPC.Discord_UpdatePresence(CARTEL_PRESENCE);
                     } else if (RPC.INSTANCE.mode.getValue() == RPC.Mode.DotGod) {
                         DiscordPresence.DotGod_PRESENCE.largeImageKey = "dotgod2";

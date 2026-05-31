@@ -123,7 +123,7 @@ extends Module {
             }
         }
         if (this.antiWeakness.getValue().booleanValue() && Burrow.mc.player.isPotionActive(MobEffects.WEAKNESS)) {
-            List nearbyEntities = Burrow.mc.world.getEntitiesWithinAABB(Entity.class, Burrow.mc.player.getEntityBoundingBox().grow(5.0));
+            List<Entity> nearbyEntities = Burrow.mc.world.getEntitiesWithinAABB(Entity.class, Burrow.mc.player.getEntityBoundingBox().grow(5.0));
             for (Entity entity : nearbyEntities) {
                 if (!(entity instanceof EntityEnderCrystal)) continue;
                 int originalSlot = Burrow.mc.player.inventory.currentItem;

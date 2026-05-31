@@ -1,6 +1,7 @@
 package fat.vonware.features.modules.hud;
 
 import fat.vonware.Global;
+import fat.vonware.Vonware;
 import fat.vonware.event.events.Render2DEvent;
 import fat.vonware.features.modules.HudModule;
 import fat.vonware.features.modules.Module;
@@ -79,11 +80,11 @@ extends HudModule {
                 break;
             }
             case CARTEL: {
-                string = "Cartel.cc";
+                string = Vonware.MODNAME;
                 break;
             }
             case CARTELTWO: {
-                string = "Cartel.cc Beta-v1.5.0+build.4783a9e";
+                string = Vonware.MODNAME + "-Beta-" + Vonware.MODVER;
                 break;
             }
             case KEN_CARSON: {

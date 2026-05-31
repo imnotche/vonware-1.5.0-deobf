@@ -154,7 +154,7 @@ extends Module {
         Entity renderEntity = RenderMethods.getEntity();
         Frustum frustum = Interpolation.createFrustum(renderEntity);
         Vec3d interp = Interpolation.interpolateEntity(renderEntity);
-        List playerList = Nametags.mc.world.playerEntities;
+        List<EntityPlayer> playerList = Nametags.mc.world.playerEntities;
         playerList.sort(Comparator.comparing(player -> Float.valueOf(Nametags.mc.player.getDistance((Entity)player))));
         for (EntityPlayer player2 : playerList) {
             AxisAlignedBB bb = player2.getEntityBoundingBox();
@@ -321,7 +321,7 @@ extends Module {
     }
 
     private void renderEnchants(ItemStack stack, int xOffset, int yOffset) {
-        Set e = EnchantmentHelper.getEnchantments((ItemStack)stack).keySet();
+        Set<Enchantment> e = EnchantmentHelper.getEnchantments((ItemStack)stack).keySet();
         ArrayList<String> enchantTexts = new ArrayList<String>(e.size());
         for (Enchantment enchantment : e) {
             if (!(this.simple.getValue() == false || enchantment.getName().contains("all") || enchantment.getName().contains("knockback") && this.simpleSwords.getValue() == false || enchantment.getName().contains("fire") && this.simpleSwords.getValue() == false || enchantment.getName().contains("arrowDamage") || enchantment.getName().contains("explosion") || enchantment.getName().contains("fall") && this.superSimple.getValue() == false || enchantment.getName().contains("durability") && this.superSimple.getValue() == false || enchantment.getName().contains("mending") && this.superSimple.getValue() == false)) continue;
@@ -339,7 +339,7 @@ extends Module {
 
     private String getEnchantText(Enchantment ench, int lvl) {
         int lvlOffset;
-        ResourceLocation resource = (ResourceLocation)Enchantment.REGISTRY.getNameForObject((Object)ench);
+        ResourceLocation resource = Enchantment.REGISTRY.getNameForObject(ench);
         String name = resource == null ? ench.getName() : resource.toString();
         int n = lvlOffset = lvl > 1 ? 12 : 13;
         if (name.length() > lvlOffset) {

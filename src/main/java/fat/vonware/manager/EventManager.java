@@ -96,21 +96,21 @@ extends Feature {
 
     @SubscribeEvent
     public void onPacketReceive(PacketEvent.Receive event) {
-        SPacketEntityStatus packet;
+        SPacketEntityStatus statusPacket;
         if (event.getStage() != 0) {
             return;
         }
         Vonware.serverManager.onPacketReceived();
-        if (event.getPacket() instanceof SPacketEntityStatus && (packet = (SPacketEntityStatus)event.getPacket()).getOpCode() == 35 && packet.getEntity((World)Util.mc.world) instanceof EntityPlayer) {
-            EntityPlayer player = (EntityPlayer)packet.getEntity((World)Util.mc.world);
+        if (event.getPacket() instanceof SPacketEntityStatus && (statusPacket = (SPacketEntityStatus)event.getPacket()).getOpCode() == 35 && statusPacket.getEntity((World)Util.mc.world) instanceof EntityPlayer) {
+            EntityPlayer player = (EntityPlayer)statusPacket.getEntity((World)Util.mc.world);
             MinecraftForge.EVENT_BUS.post((Event)new TotemPopEvent(player));
         }
         if (event.getPacket() instanceof SPacketPlayerListItem && !EventManager.fullNullCheck() && this.logoutTimer.passedS(1.0)) {
-            packet = (SPacketPlayerListItem)event.getPacket();
+            SPacketPlayerListItem packet = (SPacketPlayerListItem)event.getPacket();
             if (!SPacketPlayerListItem.Action.ADD_PLAYER.equals((Object)packet.getAction()) && !SPacketPlayerListItem.Action.REMOVE_PLAYER.equals((Object)packet.getAction())) {
                 return;
             }
-            packet.getEntries().stream().filter(Objects::nonNull).filter(data -> !Strings.isNullOrEmpty(data.getProfile().getName()) || data.getProfile().getId() != null).forEach(arg_0 -> EventManager.lambda$onPacketReceive$1((SPacketPlayerListItem)packet, arg_0));
+            packet.getEntries().stream().filter(Objects::nonNull).filter(data -> !Strings.isNullOrEmpty(data.getProfile().getName()) || data.getProfile().getId() != null).forEach(arg_0 -> EventManager.lambda$onPacketReceive$1(packet, arg_0));
         }
         if (event.getPacket() instanceof SPacketTimeUpdate) {
             Vonware.serverManager.update();

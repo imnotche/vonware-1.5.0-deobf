@@ -40,7 +40,7 @@ implements Util {
 
     public static void rotate(float[] rotations, boolean ground) {
         boolean isMoving = MovementUtil.isMoving();
-        CPacketPlayer.PositionRotation packet = isMoving ? new CPacketPlayer.PositionRotation(PacketUtil.mc.player.posX, PacketUtil.mc.player.posY, PacketUtil.mc.player.posZ, rotations[0], rotations[1], ground) : new CPacketPlayer.Rotation(rotations[0], rotations[1], ground);
+        CPacketPlayer packet = isMoving ? new CPacketPlayer.PositionRotation(PacketUtil.mc.player.posX, PacketUtil.mc.player.posY, PacketUtil.mc.player.posZ, rotations[0], rotations[1], ground) : new CPacketPlayer.Rotation(rotations[0], rotations[1], ground);
         PacketUtil.send(packet);
     }
 }

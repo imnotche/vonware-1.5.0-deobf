@@ -57,7 +57,7 @@ extends HudModule {
             this.rect.setY(15.0f);
         }
         int offset = 0;
-        List playersList = TextRadar.mc.world.playerEntities;
+        List<EntityPlayer> playersList = TextRadar.mc.world.playerEntities;
         Map<String, Integer> players = new HashMap();
         for (EntityPlayer entityPlayer : playersList) {
             if (entityPlayer == null || entityPlayer == TextRadar.mc.player || entityPlayer.isDead) continue;

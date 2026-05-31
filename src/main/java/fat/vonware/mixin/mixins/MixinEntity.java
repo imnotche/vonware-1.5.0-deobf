@@ -156,7 +156,7 @@ public abstract class MixinEntity {
 
     @Overwrite
     public void move(MoverType type, double x, double y, double z) {
-        Entity _this = (Entity)this;
+        Entity _this = (Entity)(Object)this;
         if (this.noClip) {
             this.setEntityBoundingBox(this.getEntityBoundingBox().offset(x, y, z));
             this.resetPositionToBB();

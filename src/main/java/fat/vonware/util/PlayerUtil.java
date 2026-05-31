@@ -64,12 +64,12 @@ implements Util {
     }
 
     public static EntityPlayer getNearestPlayer(double range) {
-        List playerList = PlayerUtil.mc.world.playerEntities.stream().filter(p -> (double)PlayerUtil.mc.player.getDistance((Entity)p) <= range).filter(p -> !PlayerUtil.basicChecksEntity(p)).filter(p -> PlayerUtil.mc.player.entityId != p.entityId).filter(p -> !EntityUtil.isDead((Entity)p)).collect(Collectors.toList());
-        List players = playerList.stream().filter(p -> Vonware.friendManager.isNotFriend(p.getName())).collect(Collectors.toList());
+        List<EntityPlayer> playerList = PlayerUtil.mc.world.playerEntities.stream().filter(p -> (double)PlayerUtil.mc.player.getDistance((Entity)p) <= range).filter(p -> !PlayerUtil.basicChecksEntity(p)).filter(p -> PlayerUtil.mc.player.entityId != p.entityId).filter(p -> !EntityUtil.isDead((Entity)p)).collect(Collectors.toList());
+        List<EntityPlayer> players = playerList.stream().filter(p -> Vonware.friendManager.isNotFriend(p.getName())).collect(Collectors.toList());
         if (players.isEmpty()) {
             players.addAll(playerList);
         }
-        return players.stream().min(Comparator.comparing(arg_0 -> ((EntityPlayerSP)PlayerUtil.mc.player).func_70032_d(arg_0))).orElse(null);
+        return players.stream().min(Comparator.comparing(arg_0 -> ((EntityPlayerSP)PlayerUtil.mc.player).getDistance(arg_0))).orElse(null);
     }
 
     public static boolean basicChecksEntity(EntityPlayer pl) {
@@ -328,7 +328,7 @@ implements Util {
         public void run() {
             NetworkPlayerInfo profile;
             try {
-                ArrayList infoMap = new ArrayList(Objects.requireNonNull(Util.mc.getConnection()).getPlayerInfoMap());
+                ArrayList<NetworkPlayerInfo> infoMap = new ArrayList<NetworkPlayerInfo>(Objects.requireNonNull(Util.mc.getConnection()).getPlayerInfoMap());
                 profile = infoMap.stream().filter(networkPlayerInfo -> networkPlayerInfo.getGameProfile().getName().equalsIgnoreCase(this.name)).findFirst().orElse(null);
                 assert (profile != null);
                 this.uuid = profile.getGameProfile().getId();

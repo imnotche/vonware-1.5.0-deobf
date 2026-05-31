@@ -111,7 +111,7 @@ implements Util {
     }
 
     public void loadConfig(String name) {
-        List files = Arrays.stream((Object[])Objects.requireNonNull(new File("vonware").listFiles())).filter(File::isDirectory).collect(Collectors.toList());
+        List<File> files = Arrays.stream(Objects.requireNonNull(new File("vonware").listFiles())).filter(File::isDirectory).collect(Collectors.toList());
         this.config = files.contains(new File("vonware/" + name + "/")) ? "vonware/" + name + "/" : "vonware/config/";
         Vonware.friendManager.onLoad();
         for (Feature feature : this.features) {
@@ -126,7 +126,7 @@ implements Util {
     }
 
     public boolean configExists(String name) {
-        List files = Arrays.stream((Object[])Objects.requireNonNull(new File("vonware").listFiles())).filter(File::isDirectory).collect(Collectors.toList());
+        List<File> files = Arrays.stream(Objects.requireNonNull(new File("vonware").listFiles())).filter(File::isDirectory).collect(Collectors.toList());
         return files.contains(new File("vonware/" + name + "/"));
     }
 

@@ -61,7 +61,7 @@ extends Module {
         if (player == null) {
             return;
         }
-        List pearls = mc.world.getEntitiesWithinAABB(EntityEnderPearl.class, new AxisAlignedBB(player.posX - 50.0, player.posY - 50.0, player.posZ - 50.0, player.posX + 50.0, player.posY + 50.0, player.posZ + 50.0));
+        List<EntityEnderPearl> pearls = mc.world.getEntitiesWithinAABB(EntityEnderPearl.class, new AxisAlignedBB(player.posX - 50.0, player.posY - 50.0, player.posZ - 50.0, player.posX + 50.0, player.posY + 50.0, player.posZ + 50.0));
         for (EntityEnderPearl pearl : pearls) {
             String throwerName = this.pearlThrowers.get(pearl);
             if (throwerName == null) continue;

@@ -1,6 +1,7 @@
 package fat.vonware.features.modules.movement;
 
 import com.mojang.realmsclient.gui.ChatFormatting;
+import fat.vonware.Vonware;
 import fat.vonware.event.events.MoveEvent;
 import fat.vonware.event.events.PacketEvent;
 import fat.vonware.features.Feature;
@@ -105,7 +106,7 @@ extends Module {
             this.timer.setTickLength(this.oldTimer);
         }
         if (HoleSnap.mc.player.isInLava() || HoleSnap.mc.player.isInWater()) {
-            Command.sendSilentMessage(TextFormatting.DARK_AQUA + "[" + TextFormatting.AQUA + "Cartel.CC" + TextFormatting.DARK_AQUA + "] " + TextFormatting.AQUA + "Unable to HoleSnap in liquid!");
+            Command.sendSilentMessage(TextFormatting.DARK_AQUA + "[" + TextFormatting.AQUA + Vonware.MODNAME + TextFormatting.DARK_AQUA + "] " + TextFormatting.AQUA + "Unable to HoleSnap in liquid!");
             this.disable();
         }
     }
@@ -113,7 +114,7 @@ extends Module {
     @SubscribeEvent
     public void onLagback(PacketEvent.Receive event) {
         if (event.getPacket() instanceof SPacketPlayerPosLook) {
-            Command.sendSilentMessage(TextFormatting.DARK_AQUA + "[" + TextFormatting.AQUA + "Cartel.CC" + TextFormatting.DARK_AQUA + "] " + TextFormatting.AQUA + "Rubberband detected, disabling.");
+            Command.sendSilentMessage(TextFormatting.DARK_AQUA + "[" + TextFormatting.AQUA + Vonware.MODNAME + TextFormatting.DARK_AQUA + "] " + TextFormatting.AQUA + "Rubberband detected, disabling.");
             this.disable();
         }
     }

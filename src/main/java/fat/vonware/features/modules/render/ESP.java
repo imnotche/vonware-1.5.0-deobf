@@ -78,7 +78,7 @@ extends Module {
     public void onRender3D(Render3DEvent event) {
         Entity renderEntity = RenderMethods.getEntity();
         Frustum frustum = Interpolation.createFrustum(renderEntity);
-        List entityList = ESP.mc.world.loadedEntityList;
+        List<Entity> entityList = ESP.mc.world.loadedEntityList;
         entityList.sort(Comparator.comparing(entity -> Float.valueOf(ESP.mc.player.getDistance(entity))));
         RenderMethods.startRender();
         for (Entity entity2 : entityList) {

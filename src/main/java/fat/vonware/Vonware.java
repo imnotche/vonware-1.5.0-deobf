@@ -88,7 +88,7 @@ public class Vonware {
             DiscordPresence.start();
         }
         LOGGER.info("Vonware successfully loaded!\n");
-        Display.setTitle((String)"Cartel.cc v1.5.0+build.4783a9e");
+        Display.setTitle(Vonware.MODNAME + " " + Vonware.MODVER);
     }
 
     public static void unload(boolean unload) {

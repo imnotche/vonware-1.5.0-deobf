@@ -176,7 +176,7 @@ public class Setting<T> {
     }
 
     public void increaseEnumNoEvent() {
-        this.value = EnumConverter.increaseEnum((Enum)this.value);
+        this.value = (T)EnumConverter.increaseEnum((Enum)this.value);
     }
 
     public String getType() {
@@ -242,7 +242,7 @@ public class Setting<T> {
         }
         if (currentIndex != -1) {
             int newIndex = (currentIndex + amount + array.length) % array.length;
-            this.setValue(array[newIndex]);
+            this.setValue((T)array[newIndex]);
         }
     }
 }

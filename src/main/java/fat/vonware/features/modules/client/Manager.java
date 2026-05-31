@@ -14,7 +14,7 @@ extends Module {
     public Setting<Notifier> notifier = new Setting<Notifier>("Command Notifier", Notifier.Vonware);
     public Setting<Boolean> friendNotifier = new Setting<Boolean>("Friend Notifier", false);
     public Setting<Boolean> gameTitleBoolean = new Setting<Boolean>("Game Title", false);
-    public Setting<String> gameTitle = new Setting<String>("Cartel.cc", "cartel.cc", v -> this.gameTitleBoolean.getValue());
+    public Setting<String> gameTitle = new Setting<>("Cartel.cc", "cartel.cc", v -> this.gameTitleBoolean.getValue());
 
     public Manager() {
         super("Manager", "Change settings", Module.Category.CLIENT, true, false, true);

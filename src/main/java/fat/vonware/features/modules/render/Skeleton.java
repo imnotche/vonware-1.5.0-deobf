@@ -96,7 +96,7 @@ extends Module {
         GlStateManager.depthMask((boolean)false);
         Entity renderEntity = RenderMethods.getEntity();
         Frustum frustum = Interpolation.createFrustum(renderEntity);
-        List playerList = Skeleton.mc.world.playerEntities;
+        List<EntityPlayer> playerList = Skeleton.mc.world.playerEntities;
         EntityPlayerSP o = Skeleton.mc.player;
         this.rotationList.keySet().removeIf(player -> player == null || player.equals(o) || player.isPlayerSleeping() || player.isSpectator() || EntityUtil.isDead((Entity)player));
         for (EntityPlayer player2 : playerList) {

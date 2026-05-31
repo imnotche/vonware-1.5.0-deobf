@@ -101,7 +101,7 @@ extends Module {
                 return;
             }
         } else if (this.HowplaceBlock.getValue() == PlaceBlockMode.Near) {
-            for (Object sur : (Object)new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {1, -1}, {-1, 1}, {-1, -1}}) {
+            for (int[] sur : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {1, -1}, {-1, 1}, {-1, -1}}) {
                 for (int h : new int[]{1, 0}) {
                     if (!(BlockUtil.getBlock(AutoShulker.mc.player.posX + (double)sur[0], AutoShulker.mc.player.posY + (double)h, AutoShulker.mc.player.posZ + (double)sur[1]) instanceof BlockAir) || BlockUtil.getPlaceableSide(new BlockPos(AutoShulker.mc.player.posX + (double)sur[0], AutoShulker.mc.player.posY + (double)h, AutoShulker.mc.player.posZ + (double)sur[1])) == null || !(BlockUtil.getBlock(AutoShulker.mc.player.posX + (double)sur[0], AutoShulker.mc.player.posY + (double)h + 1.0, AutoShulker.mc.player.posZ + (double)sur[1]) instanceof BlockAir) || this.intersectsWithEntity(new BlockPos(AutoShulker.mc.player.posX + (double)sur[0], AutoShulker.mc.player.posY + (double)h, AutoShulker.mc.player.posZ + (double)sur[1]))) continue;
                     this.blockAim = new BlockPos(AutoShulker.mc.player.posX + (double)sur[0], AutoShulker.mc.player.posY + (double)h, AutoShulker.mc.player.posZ + (double)sur[1]);

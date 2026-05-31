@@ -38,7 +38,7 @@ extends Module {
     @Override
     public void onUpdate() {
         if (this.items.getValue().booleanValue()) {
-            NoRender.mc.world.loadedEntityList.stream().filter(EntityItem.class::isInstance).map(EntityItem.class::cast).forEach(Entity::func_70106_y);
+            NoRender.mc.world.loadedEntityList.stream().filter(EntityItem.class::isInstance).map(EntityItem.class::cast).forEach(Entity::setDead);
         }
         if (this.noWeather.getValue().booleanValue() && NoRender.mc.world.isRaining()) {
             NoRender.mc.world.setRainStrength(0.0f);

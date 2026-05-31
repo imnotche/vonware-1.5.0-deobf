@@ -6,7 +6,7 @@ import fat.vonware.features.setting.Setting;
 public class PopParticles
 extends Module {
     public static PopParticles INSTANCE;
-    public static Setting<Enum<ParticleType>> mode;
+    public static Setting<ParticleType> mode;
     public static Setting<Float> duration;
     public static Setting<Integer> red;
     public static Setting<Integer> green;

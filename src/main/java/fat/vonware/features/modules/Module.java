@@ -137,7 +137,7 @@ extends Feature {
                     return text;
                 }
                 case Cartel: {
-                    TextComponentString text = new TextComponentString(TextFormatting.DARK_AQUA + "[" + TextFormatting.AQUA + "Cartel.CC" + TextFormatting.DARK_AQUA + "] " + ChatFormatting.DARK_AQUA + this.getDisplayName() + ChatFormatting.AQUA + " was" + ChatFormatting.GREEN + ChatFormatting.BOLD + " enabled!");
+                    TextComponentString text = new TextComponentString(TextFormatting.DARK_AQUA + "[" + TextFormatting.AQUA + Vonware.MODNAME + TextFormatting.DARK_AQUA + "] " + ChatFormatting.DARK_AQUA + this.getDisplayName() + ChatFormatting.AQUA + " was" + ChatFormatting.GREEN + ChatFormatting.BOLD + " enabled!");
                     return text;
                 }
                 case Future: {
@@ -170,7 +170,7 @@ extends Feature {
                     return text;
                 }
                 case Cartel: {
-                    TextComponentString text = new TextComponentString(TextFormatting.DARK_AQUA + "[" + TextFormatting.AQUA + "Cartel.CC" + TextFormatting.DARK_AQUA + "] " + ChatFormatting.DARK_AQUA + this.getDisplayName() + ChatFormatting.AQUA + " was" + ChatFormatting.RED + ChatFormatting.BOLD + " disabled!");
+                    TextComponentString text = new TextComponentString(TextFormatting.DARK_AQUA + "[" + TextFormatting.AQUA + Vonware.MODNAME + TextFormatting.DARK_AQUA + "] " + ChatFormatting.DARK_AQUA + this.getDisplayName() + ChatFormatting.AQUA + " was" + ChatFormatting.RED + ChatFormatting.BOLD + " disabled!");
                     return text;
                 }
                 case Future: {

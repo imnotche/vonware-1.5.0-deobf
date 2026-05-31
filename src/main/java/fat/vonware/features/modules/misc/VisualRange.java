@@ -34,7 +34,7 @@ extends Module {
 
     @Override
     public void onUpdate() {
-        ArrayList tickPlayerList = new ArrayList(VisualRange.mc.world.playerEntities);
+        ArrayList<EntityPlayer> tickPlayerList = new ArrayList<EntityPlayer>(VisualRange.mc.world.playerEntities);
         if (tickPlayerList.size() > 0) {
             for (EntityPlayer player : tickPlayerList) {
                 if (player.getName().equals(VisualRange.mc.player.getName()) || this.knownPlayers.contains(player)) continue;
@@ -68,8 +68,8 @@ extends Module {
             return;
         }
         ArrayList<String> peoplenew = new ArrayList<String>();
-        List playerEntities = Util.mc.world.playerEntities;
-        for (Entity e : playerEntities) {
+        List<EntityPlayer> playerEntities = Util.mc.world.playerEntities;
+        for (EntityPlayer e : playerEntities) {
             if (e.getName().equals(Util.mc.player.getName())) continue;
             peoplenew.add(e.getName());
         }

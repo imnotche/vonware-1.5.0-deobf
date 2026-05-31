@@ -24,7 +24,7 @@ extends Module {
             return "No Players";
         }
         Optional<EntityPlayer> closestPlayer = FutureAutoTrap.mc.world.playerEntities.stream().filter(player -> player != FutureAutoTrap.mc.player && !player.isDead && (double)FutureAutoTrap.mc.player.getDistance((Entity)player) <= 5.0).min(Comparator.comparingDouble(player -> FutureAutoTrap.mc.player.getDistance((Entity)player)));
-        return closestPlayer.map(EntityPlayer::func_70005_c_).orElse("No Players");
+        return closestPlayer.map(EntityPlayer::getName).orElse("No Players");
     }
 
     @Override
