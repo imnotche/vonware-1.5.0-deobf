@@ -54,7 +54,7 @@ extends Render<T> {
     @Inject(method={"renderModel"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/model/ModelBase;render(Lnet/minecraft/entity/Entity;FFFFFF)V", shift=At.Shift.BEFORE)}, cancellable=true)
     private void renderModelHook(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, float scale, CallbackInfo info) {
         Chams mod = Chams.INSTANCE;
-        RenderLivingBase renderLiving = (RenderLivingBase) this;
+        RenderLivingBase renderLiving = RenderLivingBase.class.cast(this);
         ModelBase model = renderLiving.getMainModel();
         if (mod.isOn() && entity instanceof EntityPlayer) {
             Color color;
