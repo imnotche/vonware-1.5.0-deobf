@@ -131,7 +131,6 @@ extends Module {
     }
 
     protected void renderSkeleton(EntityPlayer player, float[][] rotations) {
-        float sneak;
         GlStateManager.pushMatrix();
         if (Vonware.friendManager.isFriend(player)) {
             Color frdColor = this.getFriendColour();
@@ -144,7 +143,7 @@ extends Module {
         GlStateManager.translate((double)interpolateEntity.x, (double)interpolateEntity.y, (double)interpolateEntity.z);
         GlStateManager.rotate((float)(-player.renderYawOffset), (float)0.0f, (float)1.0f, (float)0.0f);
         GlStateManager.translate((double)0.0, (double)0.0, (double)(player.isSneaking() ? -0.235 : 0.0));
-        float f = sneak = player.isSneaking() ? 0.6f : 0.75f;
+        float sneak = player.isSneaking() ? 0.6f : 0.75f;
         if (player.isElytraFlying()) {
             float f2 = (float)player.getTicksElytraFlying() + mc.getRenderPartialTicks();
             float f22 = MathHelper.clamp((float)(f2 * f2 / 100.0f), (float)0.0f, (float)1.0f);

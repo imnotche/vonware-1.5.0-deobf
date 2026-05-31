@@ -14,7 +14,6 @@ import fat.vonware.features.Feature;
 import fat.vonware.features.command.Command;
 import fat.vonware.util.Timer;
 import fat.vonware.util.Util;
-import java.util.Objects;
 import java.util.UUID;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.renderer.GlStateManager;
@@ -110,7 +109,12 @@ extends Feature {
             if (!SPacketPlayerListItem.Action.ADD_PLAYER.equals((Object)packet.getAction()) && !SPacketPlayerListItem.Action.REMOVE_PLAYER.equals((Object)packet.getAction())) {
                 return;
             }
-            packet.getEntries().stream().filter(Objects::nonNull).filter(data -> !Strings.isNullOrEmpty(data.getProfile().getName()) || data.getProfile().getId() != null).forEach(arg_0 -> EventManager.lambda$onPacketReceive$1(packet, arg_0));
+            for (SPacketPlayerListItem.AddPlayerData data : packet.getEntries()) {
+                if (data == null || Strings.isNullOrEmpty(data.getProfile().getName()) && data.getProfile().getId() == null) {
+                    continue;
+                }
+                EventManager.handlePlayerListUpdate(packet, data);
+            }
         }
         if (event.getPacket() instanceof SPacketTimeUpdate) {
             Vonware.serverManager.update();
@@ -190,7 +194,7 @@ extends Feature {
         }
     }
 
-    private static /* synthetic */ void lambda$onPacketReceive$1(SPacketPlayerListItem packet, SPacketPlayerListItem.AddPlayerData data) {
+    private static void handlePlayerListUpdate(SPacketPlayerListItem packet, SPacketPlayerListItem.AddPlayerData data) {
         UUID id = data.getProfile().getId();
         switch (packet.getAction()) {
             case ADD_PLAYER: {

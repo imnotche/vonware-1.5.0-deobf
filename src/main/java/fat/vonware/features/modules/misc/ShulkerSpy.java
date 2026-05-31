@@ -101,12 +101,12 @@ extends Module {
             GlStateManager.enableRescaleNormal();
             GlStateManager.enableColorMaterial();
             GlStateManager.enableLighting();
-            NonNullList nonnulllist = NonNullList.withSize((int)27, (Object)ItemStack.EMPTY);
-            ItemStackHelper.loadAllItems((NBTTagCompound)blockEntityTag, (NonNullList)nonnulllist);
+            NonNullList<ItemStack> nonnulllist = NonNullList.withSize(27, ItemStack.EMPTY);
+            ItemStackHelper.loadAllItems((NBTTagCompound)blockEntityTag, nonnulllist);
             for (int i = 0; i < nonnulllist.size(); ++i) {
                 int iX = x + i % 9 * 18 + 8;
                 int iY = y + i / 9 * 18 + 18;
-                ItemStack itemStack = (ItemStack)nonnulllist.get(i);
+                ItemStack itemStack = nonnulllist.get(i);
                 ShulkerSpy.mc.getItemRenderer().itemRenderer.zLevel = 501.0f;
                 RenderUtil.itemRender.renderItemAndEffectIntoGUI(itemStack, iX, iY);
                 RenderUtil.itemRender.renderItemOverlayIntoGUI(ShulkerSpy.mc.fontRenderer, itemStack, iX, iY, null);

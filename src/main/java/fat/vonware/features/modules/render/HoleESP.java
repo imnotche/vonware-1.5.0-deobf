@@ -194,7 +194,7 @@ extends Module {
                 }
                 if (alpha < 0) continue;
                 int finalAlpha = this.fadeAlpha.getValue() != false ? (int)((double)alpha * 0.1) : alpha;
-                int n = lineAlpha = this.fadeAlpha.getValue() != false ? finalAlpha * 4 : this.wireAlpha.getValue();
+                lineAlpha = this.fadeAlpha.getValue() != false ? finalAlpha * 4 : this.wireAlpha.getValue();
                 if (this.glow.getValue().booleanValue()) {
                     RenderUtil.prepare();
                     RenderUtil.renderBB(7, bb, ColorUtil.changeAlpha(color, finalAlpha), ColorUtil.changeAlpha(color, 0));

@@ -28,7 +28,6 @@ extends Module {
 
     @Override
     public void onEnable() {
-        ArrayList people = new ArrayList();
         this.knownPlayers = new ArrayList<EntityPlayer>();
     }
 

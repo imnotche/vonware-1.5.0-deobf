@@ -117,9 +117,8 @@ extends Module {
             int slot6;
             int slot4;
             ItemStack helm;
-            boolean throwingExp;
             PacketXP packetExp = PacketXP.INSTANCE;
-            boolean bl = throwingExp = InventoryUtil.holdingItem(ItemExpBottle.class) && AutoArmor.mc.gameSettings.keyBindUseItem.isKeyDown() || packetExp.mode.getValue() == PacketXP.Mode.Key && packetExp.isOn() && ((Bind)packetExp.bind.getValue()).getKey() != -1 || packetExp.isOn() && packetExp.mode.getValue() == PacketXP.Mode.MiddleClick && Mouse.isButtonDown((int)2);
+            boolean throwingExp = InventoryUtil.holdingItem(ItemExpBottle.class) && AutoArmor.mc.gameSettings.keyBindUseItem.isKeyDown() || packetExp.mode.getValue() == PacketXP.Mode.Key && packetExp.isOn() && ((Bind)packetExp.bind.getValue()).getKey() != -1 || packetExp.isOn() && packetExp.mode.getValue() == PacketXP.Mode.MiddleClick && Mouse.isButtonDown((int)2);
             if (this.autoMend.getValue().booleanValue() && throwingExp && (this.isSafe() || EntityUtil.isSafe((Entity)AutoArmor.mc.player, 1, false))) {
                 ItemStack helm2 = AutoArmor.mc.player.inventoryContainer.getSlot(5).getStack();
                 if (!helm2.isEmpty && EntityUtil.getDamagePercent(helm2) >= this.helmetThreshold.getValue()) {

@@ -37,7 +37,7 @@ extends Feature {
         PotionEffect[] array = new PotionEffect[3];
         for (PotionEffect effect : this.getPlayerPotions(player)) {
             Potion potion = effect.getPotion();
-            switch (I18n.format((String)potion.getName(), (Object[])new Object[0]).toLowerCase()) {
+            switch (I18n.format(potion.getName()).toLowerCase()) {
                 case "strength": {
                     array[0] = effect;
                 }
@@ -54,7 +54,7 @@ extends Feature {
 
     public String getPotionString(PotionEffect effect) {
         Potion potion = effect.getPotion();
-        return I18n.format((String)potion.getName(), (Object[])new Object[0]) + " " + (effect.getAmplifier() + 1) + " " + ChatFormatting.WHITE + Potion.getPotionDurationString((PotionEffect)effect, (float)1.0f);
+        return I18n.format(potion.getName()) + " " + (effect.getAmplifier() + 1) + " " + ChatFormatting.WHITE + Potion.getPotionDurationString((PotionEffect)effect, (float)1.0f);
     }
 
     public String getTextRadarPotion(EntityPlayer player) {

@@ -59,11 +59,10 @@ extends Render<T> {
         if (mod.isOn() && entity instanceof EntityPlayer) {
             Color color;
             Color rainbowColor;
-            float newLimbSwingAmount;
             info.cancel();
             boolean isFriend = Vonware.friendManager.isFriend(entity.getName());
             float newLimbSwing = mod.noInterp.getValue() != false ? 0.0f : limbSwing;
-            float f = newLimbSwingAmount = mod.noInterp.getValue() != false ? 0.0f : limbSwingAmount;
+            float newLimbSwingAmount = mod.noInterp.getValue() != false ? 0.0f : limbSwingAmount;
             if (!mod.self.getValue().booleanValue() && entity instanceof EntityPlayerSP) {
                 model.render(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale);
                 return;

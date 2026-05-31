@@ -45,9 +45,8 @@ extends Module {
 
     @SubscribeEvent
     public void onPhase(MoveEvent event) {
-        float shiftDelay;
         boolean isVoid = Phase.mc.player.posY == 1.0 && this.longerOnVoid.getValue() != false && !this.shiftDelay.getValue().equals(this.shiftDelay.getMin());
-        float f = shiftDelay = isVoid ? this.shiftDelay.getValue().floatValue() * 2.0f : this.shiftDelay.getValue().floatValue();
+        float shiftDelay = isVoid ? this.shiftDelay.getValue().floatValue() * 2.0f : this.shiftDelay.getValue().floatValue();
         if (Phase.mc.gameSettings.keyBindSneak.isKeyDown() && EntityUtil.isPhasing() && this.shiftDown.getValue().booleanValue() && Phase.mc.player.collidedVertically && this.shiftTimer.passed((long)(shiftDelay * 100.0f))) {
             if (this.antiVoid.getValue().booleanValue() && Phase.mc.player.posY == 1.0) {
                 return;
@@ -67,8 +66,7 @@ extends Module {
 
     @SubscribeEvent
     public void onMove(MoveEvent event) {
-        boolean valid;
-        boolean bl = valid = EntityUtil.isPhasing() && !Phase.mc.player.isOnLadder() && Phase.mc.player.collidedHorizontally;
+        boolean valid = EntityUtil.isPhasing() && !Phase.mc.player.isOnLadder() && Phase.mc.player.collidedHorizontally;
         this.collisions = valid ? ++this.collisions : 0;
         if (this.collisions >= this.minCollisions.getValue() && valid && this.timer.passed((long)(this.delay.getValue().floatValue() * 100.0f))) {
             double[] movement = MovementUtil.directionSpeed(this.speed.getValue().floatValue() / 100.0f);

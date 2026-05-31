@@ -200,9 +200,8 @@ extends Module {
             return isAllowedSmart;
         }).filter(hole -> {
             double distanceToHole;
-            boolean isVerticalAllowed;
             BlockPos pos = hole.pos1.add(0, 1, 0);
-            boolean bl = isVerticalAllowed = (double)hole.pos1.getY() - HoleFill.mc.player.posY <= (double)this.yDist.getValue().floatValue();
+            boolean isVerticalAllowed = (double)hole.pos1.getY() - HoleFill.mc.player.posY <= (double)this.yDist.getValue().floatValue();
             if (this.selfRange.getValue().booleanValue() && (distanceToHole = HoleFill.mc.player.getDistance((double)hole.pos1.getX(), (double)hole.pos1.getY(), (double)hole.pos1.getZ())) < (double)this.noSelfRange.getValue().floatValue()) {
                 return false;
             }

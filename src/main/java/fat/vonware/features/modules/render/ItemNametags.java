@@ -41,7 +41,7 @@ extends Module {
             return;
         }
         this.frustum.setPosition(ItemNametags.mc.getRenderViewEntity().posX, ItemNametags.mc.getRenderViewEntity().posY, ItemNametags.mc.getRenderViewEntity().posZ);
-        List entities = ItemNametags.mc.world.loadedEntityList;
+        List<Entity> entities = ItemNametags.mc.world.loadedEntityList;
         int size = entities.size();
         float partialTicks = mc.getRenderPartialTicks();
         GlStateManager.enableBlend();

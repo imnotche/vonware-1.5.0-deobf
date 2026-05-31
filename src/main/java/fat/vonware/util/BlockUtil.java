@@ -61,13 +61,13 @@ implements Util {
     }
 
     public static NonNullList<BlockPos> getBox(float range) {
-        NonNullList positions = NonNullList.create();
+        NonNullList<BlockPos> positions = NonNullList.create();
         positions.addAll(BlockUtil.getSphere(new BlockPos(Math.floor(BlockUtil.mc.player.posX), Math.floor(BlockUtil.mc.player.posY), Math.floor(BlockUtil.mc.player.posZ)), range, 0, false, true, 0));
         return positions;
     }
 
     public static NonNullList<BlockPos> getBox(float range, BlockPos pos) {
-        NonNullList positions = NonNullList.create();
+        NonNullList<BlockPos> positions = NonNullList.create();
         positions.addAll(BlockUtil.getSphere(pos, range, 0, false, true, 0));
         return positions;
     }

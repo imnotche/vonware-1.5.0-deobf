@@ -237,7 +237,6 @@ implements Util {
     private static JsonElement getResources(URL url, String request, JsonElement element) throws Exception {
         HttpsURLConnection connection = null;
         try {
-            JsonElement data;
             connection = (HttpsURLConnection)url.openConnection();
             connection.setDoOutput(true);
             connection.setRequestMethod(request);
@@ -255,8 +254,7 @@ implements Util {
             }
             scanner.close();
             String json = builder.toString();
-            JsonElement jsonElement = data = PARSER.parse(json);
-            return jsonElement;
+            return PARSER.parse(json);
         }
         finally {
             if (connection != null) {

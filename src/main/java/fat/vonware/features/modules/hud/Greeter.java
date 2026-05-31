@@ -45,14 +45,13 @@ extends HudModule {
     @Override
     @SubscribeEvent
     public void onRender2D(Render2DEvent event) {
-        float xPos;
         super.onRender2D(event);
         if (this.greeter.getValue() == GreeterMode.NONE) {
             return;
         }
         float yPos = this.autoPosition.getValue() != false ? 2.0f : this.rect.getY();
         String text = this.getText();
-        float f = xPos = this.autoPosition.getValue() != false ? 385.0f : this.rect.getX();
+        float xPos = this.autoPosition.getValue() != false ? 385.0f : this.rect.getX();
         if (this.autoCenter.getValue().booleanValue()) {
             xPos = (float)((event.getScreenWidth() - (double)this.renderer.getStringWidth(text)) / 2.0);
         }

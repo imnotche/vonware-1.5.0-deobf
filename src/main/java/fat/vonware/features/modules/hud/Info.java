@@ -59,7 +59,7 @@ extends HudModule {
             String color = this.potions.getValue() == Potions.GRAY ? TextFormatting.GRAY.toString() : TextFormatting.WHITE.toString();
             boolean brackets = this.potions.getValue() == Potions.BRACKETED;
             for (PotionEffect effect : Info.mc.player.getActivePotionEffects()) {
-                String potStr = I18n.format((String)effect.getEffectName(), (Object[])new Object[0]) + (effect.getAmplifier() > 0 ? " " + (effect.getAmplifier() + 1) : "") + " " + color + (brackets ? TextFormatting.GRAY + "[" + TextFormatting.WHITE : "") + Potion.getPotionDurationString((PotionEffect)effect, (float)1.0f) + (brackets ? TextFormatting.GRAY + "]" : "");
+                String potStr = I18n.format(effect.getEffectName()) + (effect.getAmplifier() > 0 ? " " + (effect.getAmplifier() + 1) : "") + " " + color + (brackets ? TextFormatting.GRAY + "[" + TextFormatting.WHITE : "") + Potion.getPotionDurationString((PotionEffect)effect, (float)1.0f) + (brackets ? TextFormatting.GRAY + "]" : "");
                 int potionWidth = this.renderer.getStringWidth(potStr);
                 int xPosition = Math.max(width - potionWidth - 2, 2);
                 int potionColor = this.potions.getValue() != Potions.NONE ? effect.getPotion().getLiquidColor() : Global.getGlobalColor().getRGB();

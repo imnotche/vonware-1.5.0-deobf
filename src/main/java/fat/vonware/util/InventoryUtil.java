@@ -88,7 +88,7 @@ implements Util {
 
     public static int findSkullSlot() {
         int slot = -1;
-        NonNullList mainInventory = InventoryUtil.mc.player.inventory.mainInventory;
+        NonNullList<ItemStack> mainInventory = InventoryUtil.mc.player.inventory.mainInventory;
         for (int i = 0; i < 9; ++i) {
             ItemStack stack = (ItemStack)mainInventory.get(i);
             if (stack == ItemStack.EMPTY || !(stack.getItem() instanceof ItemSkull)) continue;

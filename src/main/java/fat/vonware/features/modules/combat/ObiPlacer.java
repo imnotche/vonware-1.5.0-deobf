@@ -179,21 +179,19 @@ extends Module {
 
     private BlockPos getPlaceTarget(Entity target) {
         for (BlockPos pos : BlockUtil.getBox(5.0f, EntityUtil.getEntityPos(target).down())) {
-            float f;
             if (!this.canPlaceCrystal(pos) || ObiPlacer.behindWall(pos) || !(ObiPlacer.mc.player.getDistance((double)pos.getX() + 0.5, (double)pos.getY() + 0.5, (double)pos.getZ() + 0.5) <= (double)this.placeRange.getValue().floatValue())) continue;
             float damage = DamageUtil.calculateDamage(pos.down(), target);
-            if (f <= this.minDmg.getValue().floatValue()) continue;
+            if (damage <= this.minDmg.getValue().floatValue()) continue;
             return null;
         }
         BlockPos bestPos = null;
         float bestDamage = 0.0f;
         for (BlockPos pos2 : BlockUtil.getBox(this.range.getValue().floatValue())) {
-            float f;
             if (!ObiPlacer.mc.world.isAirBlock(pos2) || !ObiPlacer.mc.world.isAirBlock(pos2.up()) || !ObiPlacer.mc.world.isAirBlock(pos2.up(2)) || !(ObiPlacer.mc.player.getDistance((double)pos2.getX() + 0.5, (double)pos2.getY() + 0.5, (double)pos2.getZ() + 0.5) <= (double)this.placeRange.getValue().floatValue()) || this.checkEntity(pos2.up()) || this.checkEntity(pos2.up(2)) || !BlockPlaceUtil.canPlace(pos2)) continue;
             BlockPos blockPos = new BlockPos(target.posX, target.posY + 0.5, target.posZ);
             if (!((double)pos2.getY() <= (double)blockPos.getY() - 0.5)) continue;
             float damage2 = DamageUtil.calculateDamage(pos2, target);
-            if (!(f >= this.minDmg.getValue().floatValue()) || ObiPlacer.mc.player.getDistanceSq(pos2) >= MathUtil.square(this.wallsRange.getValue().floatValue()) && BlockUtil.rayTracePlaceCheck(pos2, true, 1.0f)) continue;
+            if (!(damage2 >= this.minDmg.getValue().floatValue()) || ObiPlacer.mc.player.getDistanceSq(pos2) >= MathUtil.square(this.wallsRange.getValue().floatValue()) && BlockUtil.rayTracePlaceCheck(pos2, true, 1.0f)) continue;
             if (bestPos == null) {
                 bestDamage = damage2;
                 bestPos = pos2;

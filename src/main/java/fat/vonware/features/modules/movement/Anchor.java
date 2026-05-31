@@ -53,7 +53,7 @@ extends Module {
         IBlockState headState = Anchor.mc.world.getBlockState(playerPos.up());
         boolean head = false;
         if (headState.getBlock() != Blocks.AIR) {
-            boolean bl = head = headState.getBoundingBox((IBlockAccess)Anchor.mc.world, (BlockPos)playerPos).offset((BlockPos)playerPos).maxY > Anchor.mc.player.posY;
+            head = headState.getBoundingBox((IBlockAccess)Anchor.mc.world, (BlockPos)playerPos).offset((BlockPos)playerPos).maxY > Anchor.mc.player.posY;
         }
         if (EntityUtil.isInBurrow((EntityPlayer)Anchor.mc.player) || HoleUtil.isHole(PositionUtil.getPosition()) || head) {
             this.anchoring = false;

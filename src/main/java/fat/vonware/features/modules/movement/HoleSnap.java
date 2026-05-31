@@ -190,10 +190,9 @@ extends Module {
     }
 
     public double normalizeAngle(Double angleIn) {
-        double d;
         double angle = angleIn;
         angle %= 360.0;
-        if (d >= 180.0) {
+        if (angle >= 180.0) {
             angle -= 360.0;
         }
         if (angle < -180.0) {

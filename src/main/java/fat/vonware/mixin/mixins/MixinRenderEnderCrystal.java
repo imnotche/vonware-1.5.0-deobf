@@ -23,10 +23,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class MixinRenderEnderCrystal {
     @Redirect(method={"doRender(Lnet/minecraft/entity/item/EntityEnderCrystal;DDDFF)V"}, at=@At(value="INVOKE", target="Lnet/minecraft/client/model/ModelBase;render(Lnet/minecraft/entity/Entity;FFFFFF)V"))
     public void renderModelBaseHook(ModelBase model, Entity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, float scale) {
-        float newAgeInTicks;
         CrystalChams mod = CrystalChams.INSTANCE;
         float newLimbSwingAmount = mod.changeSpeed.getValue() != false ? limbSwingAmount * mod.spinSpeed.getValue().floatValue() : limbSwingAmount;
-        float f = newAgeInTicks = mod.changeSpeed.getValue() != false ? ageInTicks * mod.floatFactor.getValue().floatValue() : ageInTicks;
+        float newAgeInTicks = mod.changeSpeed.getValue() != false ? ageInTicks * mod.floatFactor.getValue().floatValue() : ageInTicks;
         if (mod.isOn()) {
             Color color;
             Color rainbowColor;

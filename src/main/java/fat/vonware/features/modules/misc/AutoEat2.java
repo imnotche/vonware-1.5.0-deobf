@@ -38,9 +38,8 @@ extends Module {
         }
         if (this.isToEat) {
             Item item;
-            boolean flagM;
             boolean flagO = this.newSlot == 40;
-            boolean bl = flagM = this.newSlot != 40;
+            boolean flagM = this.newSlot != 40;
             if (this.mode.getValue() == Mode.Health && !this.goldenApple.getValue().booleanValue() && AutoEat2.mc.player.getFoodStats().getFoodLevel() == 20) {
                 this.isToEat = false;
             }

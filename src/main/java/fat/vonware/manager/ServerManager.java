@@ -29,8 +29,6 @@ extends Feature {
     }
 
     public void update() {
-        double d;
-        float f;
         long currentTime = System.currentTimeMillis();
         if (this.lastUpdate == -1L) {
             this.lastUpdate = currentTime;
@@ -42,7 +40,7 @@ extends Feature {
             tickTime = 50.0f;
         }
         float tps = 1000.0f / tickTime;
-        if (f > 20.0f) {
+        if (tps > 20.0f) {
             tps = 20.0f;
         }
         System.arraycopy(this.tpsCounts, 0, this.tpsCounts, 1, this.tpsCounts.length - 1);
@@ -52,7 +50,7 @@ extends Feature {
             total += (double)f2;
         }
         total /= (double)this.tpsCounts.length;
-        if (d > 20.0) {
+        if (total > 20.0) {
             total = 20.0;
         }
         this.TPS = Float.parseFloat(this.format.format(total));

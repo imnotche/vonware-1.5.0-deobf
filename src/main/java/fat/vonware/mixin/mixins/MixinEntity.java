@@ -228,19 +228,19 @@ public abstract class MixinEntity {
                     d4 = z = z < 0.05 && z >= -0.05 ? 0.0 : (z > 0.0 ? (z = z - 0.05) : (z = z + 0.05));
                 }
             }
-            List list1 = this.world.getCollisionBoxes(_this, this.getEntityBoundingBox().expand(x, y, z));
+            List<AxisAlignedBB> list1 = this.world.getCollisionBoxes(_this, this.getEntityBoundingBox().expand(x, y, z));
             AxisAlignedBB axisalignedbb = this.getEntityBoundingBox();
             if (y != 0.0) {
                 int l = list1.size();
                 for (int k = 0; k < l; ++k) {
-                    y = ((AxisAlignedBB)list1.get(k)).calculateYOffset(this.getEntityBoundingBox(), y);
+                    y = list1.get(k).calculateYOffset(this.getEntityBoundingBox(), y);
                 }
                 this.setEntityBoundingBox(this.getEntityBoundingBox().offset(0.0, y, 0.0));
             }
             if (x != 0.0) {
                 int l5 = list1.size();
                 for (int j5 = 0; j5 < l5; ++j5) {
-                    x = ((AxisAlignedBB)list1.get(j5)).calculateXOffset(this.getEntityBoundingBox(), x);
+                    x = list1.get(j5).calculateXOffset(this.getEntityBoundingBox(), x);
                 }
                 if (x != 0.0) {
                     this.setEntityBoundingBox(this.getEntityBoundingBox().offset(x, 0.0, 0.0));
@@ -249,7 +249,7 @@ public abstract class MixinEntity {
             if (z != 0.0) {
                 int i6 = list1.size();
                 for (int k5 = 0; k5 < i6; ++k5) {
-                    z = ((AxisAlignedBB)list1.get(k5)).calculateZOffset(this.getEntityBoundingBox(), z);
+                    z = list1.get(k5).calculateZOffset(this.getEntityBoundingBox(), z);
                 }
                 if (z != 0.0) {
                     this.setEntityBoundingBox(this.getEntityBoundingBox().offset(0.0, 0.0, z));
@@ -266,44 +266,44 @@ public abstract class MixinEntity {
                 AxisAlignedBB axisalignedbb1 = this.getEntityBoundingBox();
                 this.setEntityBoundingBox(axisalignedbb);
                 y = preEvent.getHeight();
-                List list = this.world.getCollisionBoxes(_this, this.getEntityBoundingBox().expand(d2, y, d4));
+                List<AxisAlignedBB> list = this.world.getCollisionBoxes(_this, this.getEntityBoundingBox().expand(d2, y, d4));
                 AxisAlignedBB axisalignedbb2 = this.getEntityBoundingBox();
                 AxisAlignedBB axisalignedbb3 = axisalignedbb2.expand(d2, 0.0, d4);
                 double d8 = y;
                 int k1 = list.size();
                 for (int j1 = 0; j1 < k1; ++j1) {
-                    d8 = ((AxisAlignedBB)list.get(j1)).calculateYOffset(axisalignedbb3, d8);
+                    d8 = list.get(j1).calculateYOffset(axisalignedbb3, d8);
                 }
                 axisalignedbb2 = axisalignedbb2.offset(0.0, d8, 0.0);
                 double d18 = d2;
                 int i2 = list.size();
                 for (int l1 = 0; l1 < i2; ++l1) {
-                    d18 = ((AxisAlignedBB)list.get(l1)).calculateXOffset(axisalignedbb2, d18);
+                    d18 = list.get(l1).calculateXOffset(axisalignedbb2, d18);
                 }
                 axisalignedbb2 = axisalignedbb2.offset(d18, 0.0, 0.0);
                 double d19 = d4;
                 int k2 = list.size();
                 for (int j2 = 0; j2 < k2; ++j2) {
-                    d19 = ((AxisAlignedBB)list.get(j2)).calculateZOffset(axisalignedbb2, d19);
+                    d19 = list.get(j2).calculateZOffset(axisalignedbb2, d19);
                 }
                 axisalignedbb2 = axisalignedbb2.offset(0.0, 0.0, d19);
                 AxisAlignedBB axisalignedbb4 = this.getEntityBoundingBox();
                 double d20 = y;
                 int i3 = list.size();
                 for (int l2 = 0; l2 < i3; ++l2) {
-                    d20 = ((AxisAlignedBB)list.get(l2)).calculateYOffset(axisalignedbb4, d20);
+                    d20 = list.get(l2).calculateYOffset(axisalignedbb4, d20);
                 }
                 axisalignedbb4 = axisalignedbb4.offset(0.0, d20, 0.0);
                 double d21 = d2;
                 int k3 = list.size();
                 for (int j3 = 0; j3 < k3; ++j3) {
-                    d21 = ((AxisAlignedBB)list.get(j3)).calculateXOffset(axisalignedbb4, d21);
+                    d21 = list.get(j3).calculateXOffset(axisalignedbb4, d21);
                 }
                 axisalignedbb4 = axisalignedbb4.offset(d21, 0.0, 0.0);
                 double d22 = d4;
                 int i4 = list.size();
                 for (int l3 = 0; l3 < i4; ++l3) {
-                    d22 = ((AxisAlignedBB)list.get(l3)).calculateZOffset(axisalignedbb4, d22);
+                    d22 = list.get(l3).calculateZOffset(axisalignedbb4, d22);
                 }
                 axisalignedbb4 = axisalignedbb4.offset(0.0, 0.0, d22);
                 double d23 = d18 * d18 + d19 * d19;
@@ -321,7 +321,7 @@ public abstract class MixinEntity {
                 }
                 int k4 = list.size();
                 for (int j4 = 0; j4 < k4; ++j4) {
-                    y = ((AxisAlignedBB)list.get(j4)).calculateYOffset(this.getEntityBoundingBox(), y);
+                    y = list.get(j4).calculateYOffset(this.getEntityBoundingBox(), y);
                 }
                 this.setEntityBoundingBox(this.getEntityBoundingBox().offset(0.0, y, 0.0));
                 if (d14 * d14 + d7 * d7 >= x * x + z * z) {

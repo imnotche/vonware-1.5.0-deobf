@@ -287,7 +287,7 @@ extends Module {
 
     private int getOffset(int offset) {
         int fixedOffset;
-        int n = fixedOffset = this.armor.getValue() != false ? -26 : -27;
+        fixedOffset = this.armor.getValue() != false ? -26 : -27;
         if (offset > 4) {
             fixedOffset -= (offset - 4) * 8;
         }
@@ -341,7 +341,7 @@ extends Module {
         int lvlOffset;
         ResourceLocation resource = Enchantment.REGISTRY.getNameForObject(ench);
         String name = resource == null ? ench.getName() : resource.toString();
-        int n = lvlOffset = lvl > 1 ? 12 : 13;
+        lvlOffset = lvl > 1 ? 12 : 13;
         if (name.length() > lvlOffset) {
             name = name.substring(10, lvlOffset);
         }

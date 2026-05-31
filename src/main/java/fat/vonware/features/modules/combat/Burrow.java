@@ -65,11 +65,10 @@ extends Module {
             return;
         }
         if (this.autoCenter.getValue().booleanValue()) {
-            double base;
             double x = Math.floor(Burrow.mc.player.posX) + 0.5 - Burrow.mc.player.posX;
             double z = Math.floor(Burrow.mc.player.posZ) + 0.5 - Burrow.mc.player.posZ;
             double speed = Math.hypot(x, z);
-            double d = base = Burrow.mc.player.isSneaking() ? (double)0.057f : (double)0.287f;
+            double base = Burrow.mc.player.isSneaking() ? (double)0.057f : (double)0.287f;
             if (speed > base) {
                 x *= base / speed;
                 z *= base / speed;

@@ -271,7 +271,7 @@ extends Module {
             }
             return;
         }
-        int n = this.anvil.getValue() != false ? InventoryUtil.findHotbarBlock(Blocks.ANVIL) : (this.beacon.getValue() != false ? InventoryUtil.findHotbarBlock((Block)Blocks.BEACON) : (slot = this.echest.getValue() != false || NewBurrow.mc.world.getBlockState(pos.down()).getBlock() == Blocks.ENDER_CHEST ? InventoryUtil.findHotbarBlock(Blocks.ENDER_CHEST) : InventoryUtil.findHotbarBlock(BlockObsidian.class)));
+        slot = this.anvil.getValue() != false ? InventoryUtil.findHotbarBlock(Blocks.ANVIL) : (this.beacon.getValue() != false ? InventoryUtil.findHotbarBlock((Block)Blocks.BEACON) : (this.echest.getValue() != false || NewBurrow.mc.world.getBlockState(pos.down()).getBlock() == Blocks.ENDER_CHEST ? InventoryUtil.findHotbarBlock(Blocks.ENDER_CHEST) : InventoryUtil.findHotbarBlock(BlockObsidian.class)));
         if (slot == -1) {
             Command.sendMessage("No Block found!");
             return;
